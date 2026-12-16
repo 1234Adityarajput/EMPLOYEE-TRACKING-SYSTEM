@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 async def _heartbeat_sweep_loop() -> None:
     """Periodically check for expired device heartbeats and broadcast offline updates."""
     while True:
-        await asyncio.sleep(30)
+        await asyncio.sleep(60)
         try:
             session_factory = get_session_factory()
             with session_factory() as db:
@@ -43,7 +43,7 @@ async def _heartbeat_sweep_loop() -> None:
 async def _scheduled_reports_loop() -> None:
     """Periodically check for due scheduled reports and run generation/delivery."""
     while True:
-        await asyncio.sleep(60)
+        await asyncio.sleep(120)
         try:
             session_factory = get_session_factory()
             with session_factory() as db:

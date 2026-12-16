@@ -187,6 +187,69 @@ def api_register_device_workflow(
     return register_windows_device(db, current_user, payload, ip_address=_ip(request))
 
 
+@devices_router.get("/me", response_model=list[AdminDeviceRead], summary="Get Authenticated Employee Devices")
+def api_get_my_devices(
+    device_identifier: str | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[AdminDeviceRead]:
+    from app.services.monitoring_service import resolve_employee_for_user
+
+    employee = resolve_employee_for_user(db, current_user)
+    stmt = (
+        select(EmployeeDevice)
+        .where(EmployeeDevice.employee_id == employee.id)
+        .options(selectinload(EmployeeDevice.employee).selectinload(Employee.department))
+        .order_by(EmployeeDevice.created_at.desc())
+    )
+    if device_identifier and device_identifier.strip():
+        stmt = stmt.where(
+            func.lower(EmployeeDevice.device_identifier) == device_identifier.strip().lower()
+        )
+    return [_to_admin_device_read(db, d) for d in db.scalars(stmt).all()]
+
+
+@devices_router.get("/status", summary="Get Current Windows Device Approval & Credential Status")
+def api_get_device_status(
+    device_identifier: str = Query(..., min_length=3, max_length=128),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    from app.services.monitoring_service import resolve_employee_for_user
+    from app.services.phase13_service import ensure_org_settings
+
+    employee = resolve_employee_for_user(db, current_user)
+    dev = db.scalar(
+        select(EmployeeDevice)
+        .where(
+            EmployeeDevice.employee_id == employee.id,
+            func.lower(EmployeeDevice.device_identifier) == device_identifier.strip().lower(),
+        )
+        .options(selectinload(EmployeeDevice.employee).selectinload(Employee.department))
+    )
+    org = ensure_org_settings(db)
+    if dev is None:
+        return {
+            "found": False,
+            "device": None,
+            "approval_status": "not_registered",
+            "effective_status": "not_registered",
+            "has_active_credential": False,
+            "approval_required": org.require_device_approval,
+            "rejected_reason": None,
+        }
+    read = _to_admin_device_read(db, dev)
+    return {
+        "found": True,
+        "device": read.model_dump(mode="json"),
+        "approval_status": read.approval_status.value,
+        "effective_status": read.effective_status,
+        "has_active_credential": read.has_active_credential,
+        "approval_required": org.require_device_approval,
+        "rejected_reason": read.rejected_reason,
+    }
+
+
 @devices_router.get("/{device_id}", response_model=AdminDeviceRead, summary="Get Device Details")
 def api_get_device(
     device_id: uuid.UUID,
@@ -387,6 +450,111 @@ def api_download_agent_installer(
         media_type="application/octet-stream",
         headers={"X-Agent-SHA256": rel.sha256_checksum or ""},
     )
+
+
+@agent_mgmt_router.get("/version", summary="Check Latest Approved Windows Agent Version")
+def api_get_agent_latest_version(
+    current_version: str | None = Query(default=None),
+    _: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    published = list(
+        db.scalars(
+            select(AgentRelease)
+            .where(
+                AgentRelease.status == AgentReleaseStatus.PUBLISHED,
+                func.lower(AgentRelease.platform) == "windows",
+            )
+            .order_by(AgentRelease.published_at.desc(), AgentRelease.created_at.desc())
+        ).all()
+    )
+    stable = next((r for r in published if r.is_stable), published[0] if published else None)
+    latest = published[0] if published else None
+    recommended = stable or latest
+    update_available = bool(
+        recommended
+        and current_version
+        and recommended.version.strip() != current_version.strip()
+    )
+    return {
+        "platform": "windows",
+        "platform_scope": "Windows Only (Initial Scope)",
+        "latest_available_version": latest.version if latest else None,
+        "current_stable_version": stable.version if stable else None,
+        "recommended_release_id": str(recommended.id) if recommended else None,
+        "recommended_version": recommended.version if recommended else None,
+        "min_os_version": recommended.min_os_version if recommended else "Windows 10",
+        "release_notes": recommended.release_notes if recommended else None,
+        "sha256_checksum": recommended.sha256_checksum if recommended else None,
+        "installer_filename": recommended.installer_filename if recommended else None,
+        "installer_size_bytes": recommended.installer_size_bytes if recommended else 0,
+        "allow_auto_update": recommended.allow_auto_update if recommended else False,
+        "update_available": update_available,
+        "download_url": (
+            f"/api/v1/agent/releases/{recommended.id}/download"
+            if recommended and recommended.installer_storage_key
+            else None
+        ),
+    }
+
+
+@agent_mgmt_router.post("/update-status", summary="Report Windows Agent Update Status")
+def api_report_agent_update_status(
+    payload: dict,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    from app.models.phase13_admin_security import AgentUpdateState
+    from app.services.monitoring_service import resolve_employee_for_user
+
+    employee = resolve_employee_for_user(db, current_user)
+    device_identifier = str(payload.get("device_identifier") or "").strip()
+    dev = db.scalar(
+        select(EmployeeDevice).where(
+            EmployeeDevice.employee_id == employee.id,
+            func.lower(EmployeeDevice.device_identifier) == device_identifier.lower(),
+        )
+    )
+    if dev is None:
+        raise NotFoundError("Registered device not found for update status report.")
+    installed_ver = str(payload.get("installed_version") or dev.agent_version).strip()
+    target_ver = payload.get("target_version")
+    state_raw = str(payload.get("state") or "up_to_date").strip().lower()
+    err_msg = payload.get("error_message")
+    now_utc = datetime.now(UTC)
+    try:
+        state_enum = AgentUpdateState(state_raw)
+    except ValueError:
+        state_enum = AgentUpdateState.UP_TO_DATE
+
+    upd = db.scalar(
+        select(AgentUpdateStatus).where(AgentUpdateStatus.employee_device_id == dev.id)
+    )
+    if upd is None:
+        upd = AgentUpdateStatus(
+            employee_device_id=dev.id,
+            installed_version=installed_ver,
+            target_version=str(target_ver) if target_ver else installed_ver,
+            state=state_enum,
+            last_checked_at=now_utc,
+            last_updated_at=now_utc if state_enum == AgentUpdateState.UPDATED else None,
+            error_message=str(err_msg) if err_msg else None,
+        )
+        db.add(upd)
+    else:
+        upd.installed_version = installed_ver
+        if target_ver:
+            upd.target_version = str(target_ver)
+        upd.state = state_enum
+        upd.last_checked_at = now_utc
+        if state_enum == AgentUpdateState.UPDATED:
+            upd.last_updated_at = now_utc
+        upd.error_message = str(err_msg) if err_msg else None
+
+    dev.agent_version = installed_ver
+    dev.update_required = state_enum == AgentUpdateState.UPDATE_AVAILABLE
+    db.commit()
+    return {"ok": True, "state": state_enum.value, "installed_version": installed_ver}
 
 
 @agent_mgmt_router.get("/versions", response_model=AgentVersionsOverviewResponse)

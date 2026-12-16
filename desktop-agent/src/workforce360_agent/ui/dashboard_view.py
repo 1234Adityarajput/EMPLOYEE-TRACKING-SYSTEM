@@ -134,6 +134,7 @@ class DashboardView(QWidget):
         self._break_combo.addItem("Lunch Break", "lunch")
         self._break_combo.addItem("Tea Break", "tea")
         self._break_combo.addItem("Personal Break", "personal")
+        self._break_combo.addItem("Other Break", "other")
 
         self._start_break_btn = QPushButton("Start Break")
         self._start_break_btn.setObjectName("WarnButton")
@@ -226,6 +227,10 @@ class DashboardView(QWidget):
         self._screenshot_status_lbl.setObjectName("MutedText")
         self._sync_status_lbl = QLabel("Sync queue: 0 pending")
         self._sync_status_lbl.setObjectName("MutedText")
+        self._app_summary_hdr = QLabel("DAILY APPLICATION SUMMARY")
+        self._app_summary_hdr.setObjectName("CardLabel")
+        self._app_summary_list = QListWidget()
+        self._app_summary_list.setMaximumHeight(92)
         self._sync_btn = QPushButton("Synchronize Queue Now")
         self._sync_btn.setObjectName("SecondaryButton")
         self._sync_btn.clicked.connect(self.sync_requested.emit)
@@ -235,7 +240,8 @@ class DashboardView(QWidget):
         act_layout.addWidget(self._website_lbl)
         act_layout.addWidget(self._screenshot_status_lbl)
         act_layout.addWidget(self._sync_status_lbl)
-        act_layout.addStretch(1)
+        act_layout.addWidget(self._app_summary_hdr)
+        act_layout.addWidget(self._app_summary_list, 1)
         act_layout.addWidget(self._sync_btn)
 
         breaks_card = QFrame()
@@ -289,11 +295,21 @@ class DashboardView(QWidget):
     def apply_state(self, s: AgentStateSnapshot) -> None:
         self._emp_name_lbl.setText(s.employee_name or s.employee_email or "Authenticated Employee")
         self._emp_meta_lbl.setText(
-            f"Employee ID: {s.employee_code or '--'}  |  Department: {s.department_name or '--'}  |  Policy: {s.tracking_policy.upper()}"
+            f"ID: {s.employee_code or '--'}  |  Dept: {s.department_name or '--'}  |  "
+            f"Shift: {s.assigned_shift}  |  Break Allowance: {s.break_allowance_minutes}m"
         )
-        reg_text = "Registered" if s.device_registered else "Pending Registration"
+        approval_labels = {
+            "active": "Approved",
+            "pending": "Pending Approval",
+            "pending_approval": "Pending Approval",
+            "disabled": "Disabled by Admin",
+            "revoked": "Revoked by Admin",
+            "rejected": "Rejected",
+            "not_registered": "Not Registered",
+        }
+        reg_text = approval_labels.get(s.device_approval_status, s.device_approval_status.title())
         self._device_lbl.setText(
-            f"Device: {s.device_name} ({s.device_identifier})  |  Status: {reg_text}"
+            f"Device: {s.device_name} ({s.device_identifier})  |  Status: {reg_text}  |  Policy: {s.tracking_policy.upper()}"
         )
 
         self._session_timer_lbl.setText(_fmt_hms(s.session_seconds))
@@ -304,7 +320,7 @@ class DashboardView(QWidget):
         has_session = s.session_id is not None and s.work_status != "not_started"
         on_break = s.work_status == "on_break"
 
-        self._start_work_btn.setEnabled(not has_session)
+        self._start_work_btn.setEnabled(not has_session and s.device_registered)
         self._stop_work_btn.setEnabled(has_session)
         self._break_combo.setEnabled(has_session and not on_break)
         self._start_break_btn.setEnabled(has_session and not on_break)
@@ -364,13 +380,20 @@ class DashboardView(QWidget):
 
         # Status pills & visible awareness banner
         if not has_session:
-            self._work_status_pill.setText("Not Started")
-            self._work_status_pill.setObjectName("StatusPillPurple")
-            self._tracking_banner.setObjectName("BannerNotice")
-            self._banner_title.setText("Monitoring Inactive")
-            self._banner_desc.setText(
-                "No authorized work session is active. OS tracking is off."
-            )
+            if s.tracking_unavailable_reason:
+                self._work_status_pill.setText("Approval / Policy Hold")
+                self._work_status_pill.setObjectName("StatusPillError")
+                self._tracking_banner.setObjectName("TrackingBreakBanner")
+                self._banner_title.setText("Tracking Unavailable (Not Zero Activity)")
+                self._banner_desc.setText(s.tracking_unavailable_reason)
+            else:
+                self._work_status_pill.setText("Not Started")
+                self._work_status_pill.setObjectName("StatusPillPurple")
+                self._tracking_banner.setObjectName("BannerNotice")
+                self._banner_title.setText("Monitoring Inactive")
+                self._banner_desc.setText(
+                    "No authorized work session is active. OS tracking is off."
+                )
         elif on_break:
             self._work_status_pill.setText(f"On Break ({(s.current_break_type or 'break').title()})")
             self._work_status_pill.setObjectName("StatusPillWarn")
@@ -441,9 +464,21 @@ class DashboardView(QWidget):
             if s.last_synced_at
             else "Not synced yet"
         )
+        bdown = s.sync_status_breakdown or {}
+        err_suffix = f"  |  Error: {s.last_error_message}" if s.last_error_message else ""
         self._sync_status_lbl.setText(
-            f"Offline queue: {s.pending_sync_count} pending  |  {synced_text}"
+            f"Sync Queue: {s.pending_sync_count} pending (Failed: {bdown.get('failed', 0)}, Review: {bdown.get('requires_review', 0)})  |  {synced_text}{err_suffix}"
         )
+
+        self._app_summary_list.clear()
+        if not s.app_usage_summary:
+            self._app_summary_list.addItem("No completed application usage intervals recorded today.")
+        else:
+            for item in s.app_usage_summary[:6]:
+                dur = int(item.get("duration_seconds", 0))
+                cat = str(item.get("category", "unclassified")).title()
+                app = str(item.get("application_name", item.get("executable_name", "App")))
+                self._app_summary_list.addItem(f"{app}  |  {dur // 60}m {dur % 60}s  |  {cat}")
 
         self._breaks_list.clear()
         if not s.breaks_history:

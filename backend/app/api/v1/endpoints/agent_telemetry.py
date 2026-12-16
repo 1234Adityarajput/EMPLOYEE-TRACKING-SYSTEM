@@ -238,6 +238,47 @@ def _policy_for_employee(
             for rule in dept_web_rules:
                 merged_websites[rule.domain.lower()] = rule.productivity.value
 
+    assigned_shift = work_cfg.work_schedule if work_cfg else "Mon-Fri 09:00-18:00"
+    break_allowance = 60
+    session_timeout_min = 600
+    missed_logout_handling = "flag_and_cap_shift"
+    if db is not None:
+        from app.models.schedule import EmployeeShiftAssignment
+        from app.services.phase13_service import ensure_org_settings, get_monitoring_policy_response
+
+        org_set = ensure_org_settings(db)
+        break_allowance = org_set.default_break_minutes
+        try:
+            pol_resp = get_monitoring_policy_response(db)
+            act = pol_resp.active_version
+            break_allowance = act.permitted_break_minutes
+            session_timeout_min = act.session_timeout_minutes
+            missed_logout_handling = act.missed_logout_handling
+            if not act.domain_tracking_enabled:
+                track_websites = False
+            if not act.app_tracking_enabled:
+                policy = TrackingPolicy.DISABLED
+        except Exception:
+            pass
+
+        shift_assign = db.scalar(
+            select(EmployeeShiftAssignment)
+            .where(
+                EmployeeShiftAssignment.employee_id == employee.id,
+                EmployeeShiftAssignment.is_active.is_(True),
+            )
+            .options(selectinload(EmployeeShiftAssignment.shift))
+            .order_by(EmployeeShiftAssignment.effective_from.desc())
+        )
+        if shift_assign is not None and shift_assign.shift is not None:
+            assigned_shift = (
+                f"{shift_assign.shift.name} "
+                f"({shift_assign.shift.start_time.strftime('%H:%M')}-"
+                f"{shift_assign.shift.end_time.strftime('%H:%M')})"
+            )
+        elif org_set.default_shift_name:
+            assigned_shift = org_set.default_shift_name
+
     return AgentTrackingPolicyResponse(
         employee_id=employee.id,
         employee_code=employee.employee_code,
@@ -246,7 +287,11 @@ def _policy_for_employee(
         department_name=employee.department.name if employee.department else "Unassigned",
         tracking_policy=policy,
         work_schedule=work_cfg.work_schedule if work_cfg else "Mon-Fri 09:00-18:00",
+        assigned_shift=assigned_shift,
         daily_working_hours=float(work_cfg.daily_working_hours) if work_cfg else 8.0,
+        break_allowance_minutes=break_allowance,
+        session_timeout_minutes=session_timeout_min,
+        missed_logout_handling=missed_logout_handling,
         timezone=work_cfg.timezone if work_cfg else "UTC",
         idle_threshold_seconds=idle_threshold,
         heartbeat_interval_seconds=settings.HEARTBEAT_INTERVAL_SECONDS,
@@ -665,6 +710,7 @@ async def receive_agent_heartbeat(
 )
 async def receive_activity_event(
     payload: AgentActivityEventRequest,
+    x_device_credential: str | None = Header(default=None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> AgentActivityEventResponse:
@@ -682,6 +728,9 @@ async def receive_activity_event(
             device_id=payload.device_id,
             device_identifier=payload.device_identifier,
         )
+        from app.services.phase13_service import validate_device_credential
+
+        validate_device_credential(db, x_device_credential, device)
 
         if payload.client_event_id:
             existing_event = db.scalar(
@@ -1205,6 +1254,7 @@ def get_agent_screenshot_upload_status(
 )
 async def sync_offline_events(
     payload: AgentSyncEventsRequest,
+    x_device_credential: str | None = Header(default=None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> AgentSyncEventsResponse:
@@ -1217,6 +1267,10 @@ async def sync_offline_events(
             device_id=payload.device_id,
             device_identifier=payload.device_identifier,
         )
+        from app.services.phase13_service import validate_device_credential
+
+        validate_device_credential(db, x_device_credential, device)
+        device.last_sync_at = now
 
         ordered = sorted(
             payload.events,

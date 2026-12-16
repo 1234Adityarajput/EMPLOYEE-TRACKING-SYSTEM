@@ -25,6 +25,7 @@ def get_engine() -> Engine:
         if not is_sqlite:
             engine_kwargs["pool_size"] = settings.DB_POOL_SIZE
             engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
+            engine_kwargs["pool_recycle"] = 300
         _engine = create_engine(settings.DATABASE_URL, **engine_kwargs)
     return _engine
 

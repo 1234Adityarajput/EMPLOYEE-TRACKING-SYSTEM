@@ -150,6 +150,15 @@ class LocalStore:
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_pending_task_time_synced ON pending_task_time_entries(synced)"
             )
+            for tbl in (
+                "pending_events",
+                "pending_app_usage",
+                "pending_website_usage",
+                "pending_screenshots",
+                "pending_task_time_entries",
+            ):
+                self._ensure_column(conn, tbl, "sync_status", "TEXT NOT NULL DEFAULT 'pending'")
+                self._ensure_column(conn, tbl, "error_message", "TEXT")
             conn.commit()
 
     def _ensure_column(
@@ -577,7 +586,70 @@ class LocalStore:
         placeholders = ",".join("?" for _ in entry_uuids)
         with self._connect() as conn:
             conn.execute(
-                f"UPDATE pending_task_time_entries SET synced = 1 WHERE entry_uuid IN ({placeholders})",
+                f"UPDATE pending_task_time_entries SET synced = 1, sync_status = 'synchronized', error_message = NULL WHERE entry_uuid IN ({placeholders})",
                 tuple(entry_uuids),
             )
             conn.commit()
+
+    def mark_queue_status(
+        self,
+        table: str,
+        key_column: str,
+        keys: list[str],
+        sync_status: str,
+        error_message: str | None = None,
+    ) -> None:
+        allowed_tables = {
+            "pending_events",
+            "pending_app_usage",
+            "pending_website_usage",
+            "pending_screenshots",
+            "pending_task_time_entries",
+        }
+        allowed_cols = {"client_event_id", "entry_uuid"}
+        if table not in allowed_tables or key_column not in allowed_cols or not keys:
+            return
+        placeholders = ",".join("?" for _ in keys)
+        with self._connect() as conn:
+            conn.execute(
+                f"UPDATE {table} SET sync_status = ?, error_message = ? WHERE {key_column} IN ({placeholders})",
+                (sync_status, error_message, *keys),
+            )
+            conn.commit()
+
+    def get_sync_status_breakdown(self) -> dict[str, int]:
+        counts = {
+            "pending": 0,
+            "uploading": 0,
+            "synchronized": 0,
+            "failed": 0,
+            "requires_review": 0,
+        }
+        with self._connect() as conn:
+            tables = {
+                row[0]
+                for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+            }
+            for tbl in (
+                "pending_events",
+                "pending_app_usage",
+                "pending_website_usage",
+                "pending_screenshots",
+                "pending_task_time_entries",
+            ):
+                if tbl not in tables:
+                    continue
+                rows = conn.execute(
+                    f"SELECT synced, sync_status, COUNT(*) AS cnt FROM {tbl} GROUP BY synced, sync_status"
+                ).fetchall()
+                for row in rows:
+                    if int(row["synced"]) == 1:
+                        counts["synchronized"] += int(row["cnt"])
+                    else:
+                        st = str(row["sync_status"] or "pending")
+                        if st not in counts:
+                            st = "pending"
+                        counts[st] += int(row["cnt"])
+        return counts

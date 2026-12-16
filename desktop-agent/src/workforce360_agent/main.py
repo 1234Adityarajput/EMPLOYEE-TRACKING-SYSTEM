@@ -32,7 +32,7 @@ def run() -> int:
     )
 
     app = QApplication(sys.argv)
-    app.setApplicationName("Workforce360 Agent")
+    app.setApplicationName("Workforce360 Employee Tracker")
     app.setOrganizationName("Workforce360")
     app.setStyleSheet(DARK_ENTERPRISE_QSS)
 
@@ -46,7 +46,6 @@ def run() -> int:
     )
 
     if QSystemTrayIcon.isSystemTrayAvailable():
-        app.setQuitOnLastWindowClosed(False)
         tray = AgentTrayIcon()
         window.attach_tray(tray)
         tray.open_requested.connect(window._show_and_focus)
@@ -57,6 +56,7 @@ def run() -> int:
             app.quit()
 
         tray.quit_requested.connect(_quit_app)
+        app.aboutToQuit.connect(tray.hide)
         tray.show()
 
     window.show()

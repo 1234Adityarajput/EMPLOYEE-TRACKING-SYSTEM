@@ -52,6 +52,8 @@ class BackendClient:
         self._config = config
         self._transport = transport
         self._access_token: str | None = None
+        self._refresh_token: str | None = None
+        self._device_credential: str | None = None
         self._lock = threading.RLock()
 
     def set_access_token(self, token: str | None) -> None:
@@ -62,6 +64,22 @@ class BackendClient:
         with self._lock:
             return self._access_token
 
+    def set_refresh_token(self, token: str | None) -> None:
+        with self._lock:
+            self._refresh_token = token
+
+    def get_refresh_token(self) -> str | None:
+        with self._lock:
+            return self._refresh_token
+
+    def set_device_credential(self, token: str | None) -> None:
+        with self._lock:
+            self._device_credential = token
+
+    def get_device_credential(self) -> str | None:
+        with self._lock:
+            return self._device_credential
+
     def _headers(self) -> dict[str, str]:
         headers = {
             "Accept": "application/json",
@@ -70,6 +88,8 @@ class BackendClient:
         with self._lock:
             if self._access_token:
                 headers["Authorization"] = f"Bearer {self._access_token}"
+            if self._device_credential:
+                headers["X-Device-Credential"] = self._device_credential
         return headers
 
     def _new_client(self) -> httpx.Client:
@@ -209,7 +229,35 @@ class BackendClient:
         if not token:
             raise AgentApiError("Login response missing access token.")
         self.set_access_token(token)
+        if isinstance(data, dict) and data.get("refresh_token"):
+            self.set_refresh_token(str(data["refresh_token"]))
         return data
+
+    def refresh_session(self, refresh_token: str | None = None) -> dict[str, Any]:
+        rtok = refresh_token or self.get_refresh_token()
+        if not rtok:
+            raise AgentApiError("No refresh token available.", status_code=401, is_auth_expired=True)
+        data = self._request_json(
+            "POST",
+            "/auth/refresh",
+            json_body={"refresh_token": rtok},
+            max_retries=0,
+        )
+        token = data.get("access_token") if isinstance(data, dict) else None
+        if not token:
+            raise AgentApiError("Refresh response missing access token.", status_code=401, is_auth_expired=True)
+        self.set_access_token(token)
+        if data.get("refresh_token"):
+            self.set_refresh_token(str(data["refresh_token"]))
+        return data
+
+    def logout(self) -> None:
+        try:
+            self._request_json("POST", "/auth/logout", max_retries=0)
+        except AgentApiError:
+            pass
+        self.set_access_token(None)
+        self.set_refresh_token(None)
 
     def get_me(self) -> dict[str, Any]:
         return self._request_json("GET", "/auth/me", max_retries=1)
@@ -232,6 +280,106 @@ class BackendClient:
                 "agent_version": agent_version,
             },
         )
+
+    def register_windows_device(
+        self,
+        *,
+        device_identifier: str,
+        identity: DeviceIdentity,
+        agent_version: str,
+    ) -> dict[str, Any]:
+        return self._request_json(
+            "POST",
+            "/devices/register",
+            json_body={
+                "device_identifier": device_identifier,
+                "device_name": identity.hostname,
+                "os_name": identity.os_name,
+                "os_version": identity.os_version,
+                "agent_version": agent_version,
+            },
+            max_retries=1,
+        )
+
+    def get_device_status(self, device_identifier: str) -> dict[str, Any]:
+        return self._request_json(
+            "GET",
+            "/devices/status",
+            params={"device_identifier": device_identifier},
+            max_retries=1,
+        )
+
+    def get_my_devices(self, device_identifier: str | None = None) -> list[dict[str, Any]]:
+        params = {"device_identifier": device_identifier} if device_identifier else None
+        res = self._request_json("GET", "/devices/me", params=params, max_retries=1)
+        return res if isinstance(res, list) else []
+
+    def get_agent_latest_version(self, current_version: str) -> dict[str, Any]:
+        return self._request_json(
+            "GET",
+            "/agent/version",
+            params={"current_version": current_version},
+            max_retries=1,
+        )
+
+    def report_update_status(
+        self,
+        *,
+        device_identifier: str,
+        installed_version: str,
+        target_version: str | None,
+        state: str,
+        error_message: str | None = None,
+    ) -> dict[str, Any]:
+        return self._request_json(
+            "POST",
+            "/agent/update-status",
+            json_body={
+                "device_identifier": device_identifier,
+                "installed_version": installed_version,
+                "target_version": target_version,
+                "state": state,
+                "error_message": error_message,
+            },
+            max_retries=1,
+        )
+
+    def download_verified_installer(
+        self,
+        *,
+        release_id: str,
+        dest_path: Path,
+        expected_sha256: str | None = None,
+    ) -> str:
+        import hashlib
+
+        url = f"{self._config.api_base}/agent/releases/{release_id}/download"
+        try:
+            with self._lock, self._new_client() as client:
+                resp = client.get(url, headers=self._headers())
+            if resp.status_code >= 400:
+                raise self._extract_error(resp)
+            raw = resp.content
+        except AgentApiError:
+            raise
+        except (httpx.TimeoutException, httpx.ConnectError, httpx.RequestError) as exc:
+            raise AgentApiError(
+                f"Download failed ({exc.__class__.__name__}).",
+                code="NETWORK_UNAVAILABLE",
+                is_network_error=True,
+            ) from exc
+
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        server_hdr_sha = resp.headers.get("X-Agent-SHA256")
+        check_sha = (expected_sha256 or server_hdr_sha or "").strip().lower()
+        if check_sha and actual_sha.lower() != check_sha:
+            raise AgentApiError(
+                "Installer integrity check (SHA-256) failed. Download aborted.",
+                code="INSTALLER_CHECKSUM_MISMATCH",
+            )
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        dest_path.write_bytes(raw)
+        return actual_sha
 
     def get_policy(self) -> dict[str, Any]:
         return self._request_json("GET", "/agent/policy")

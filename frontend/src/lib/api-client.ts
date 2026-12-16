@@ -13,7 +13,7 @@ import type {
 async function requestWithProbe<T>(
   path: string,
   options: RequestInit = {},
-  timeoutMs = 6000
+  timeoutMs = 25000
 ): Promise<ProbeResult<T>> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

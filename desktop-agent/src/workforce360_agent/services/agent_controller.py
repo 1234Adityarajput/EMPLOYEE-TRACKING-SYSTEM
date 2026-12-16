@@ -42,6 +42,11 @@ class AgentStateSnapshot:
     employee_email: str = ""
     department_name: str = ""
     tracking_policy: str = "standard"
+    assigned_shift: str = "General Shift"
+    break_allowance_minutes: int = 60
+    device_approval_status: str = "not_registered"
+    device_credential_loaded: bool = False
+    device_rejection_reason: str | None = None
     idle_threshold_seconds: int = 300
     heartbeat_interval_seconds: int = 30
     screenshots_enabled: bool = True
@@ -65,8 +70,19 @@ class AgentStateSnapshot:
     current_website_classification: str = "unclassified"
     track_websites: bool = True
     pending_sync_count: int = 0
+    sync_status_breakdown: dict[str, int] = field(default_factory=dict)
+    app_usage_summary: list[dict[str, Any]] = field(default_factory=list)
     last_synced_at: str | None = None
     last_screenshot_status: str = "Inactive outside work session"
+    latest_available_version: str | None = None
+    recommended_release_id: str | None = None
+    update_available: bool = False
+    update_release_notes: str | None = None
+    update_sha256: str | None = None
+    update_installer_filename: str | None = None
+    update_status_text: str = "Up to date"
+    last_error_message: str | None = None
+    tracking_unavailable_reason: str | None = None
     breaks_history: list[dict[str, Any]] = field(default_factory=list)
     notifications_enabled: bool = True
     autostart_enabled: bool = False
@@ -92,6 +108,7 @@ class AgentController(QObject):
     notify_user = Signal(str, str)  # title, message
     health_checked = Signal(object)
     logs_updated = Signal()
+    update_ready = Signal(str, str)  # local_installer_path, version
     _bg_result = Signal(object)
 
     def __init__(
@@ -137,6 +154,8 @@ class AgentController(QObject):
         self._task_segment_started_at: str | None = None
         self._sync_in_flight = False
         self._was_offline = False
+        self._refreshing_token = False
+        self._today_app_totals: dict[str, dict[str, Any]] = {}
 
         self._tick_timer = QTimer(self)
         self._tick_timer.setInterval(1000)
@@ -169,6 +188,12 @@ class AgentController(QObject):
             + stats.pending_screenshots_count
             + stats.pending_task_time_count
         )
+        self.state.sync_status_breakdown = self._store.get_sync_status_breakdown()
+        self.state.app_usage_summary = sorted(
+            self._today_app_totals.values(),
+            key=lambda x: int(x.get("duration_seconds", 0)),
+            reverse=True,
+        )[:10]
         self._persist_session_snapshot()
         self.state_changed.emit(self.state)
 
@@ -236,13 +261,24 @@ class AgentController(QObject):
         self._run_bg(work, done)
 
     def try_restore_authentication(self) -> bool:
-        """Restore DPAPI-encrypted session token and active work session on startup."""
+        """Restore DPAPI-encrypted session/refresh/device tokens and active work session on startup."""
         enc_token = self._store.get_kv("auth_token_dpapi")
         token = unprotect_secret(enc_token)
         if not token:
             return False
 
+        enc_refresh = self._store.get_kv("refresh_token_dpapi")
+        refresh_tok = unprotect_secret(enc_refresh)
+        enc_dev_cred = self._store.get_kv("device_credential_dpapi")
+        dev_cred = unprotect_secret(enc_dev_cred)
+
         self._client.set_access_token(token)
+        if refresh_tok:
+            self._client.set_refresh_token(refresh_tok)
+        if dev_cred:
+            self._client.set_device_credential(dev_cred)
+            self.state.device_credential_loaded = True
+
         snap = self._store.get_json("session_snapshot") or {}
         if snap:
             self.state.employee_name = snap.get("employee_name", "")
@@ -287,15 +323,30 @@ class AgentController(QObject):
         return True
 
     def login(self, email: str, password: str, remember_me: bool) -> None:
+        if "windows" not in self._identity.os_name.lower():
+            self.auth_failed.emit(
+                "Unsupported OS: Initial Workforce360 desktop release supports Windows only."
+            )
+            return
+
         def work() -> tuple[bool, str | None]:
             try:
-                self._client.login(email, password)
+                enc_dev_cred = self._store.get_kv("device_credential_dpapi")
+                dev_cred = unprotect_secret(enc_dev_cred)
+                if dev_cred:
+                    self._client.set_device_credential(dev_cred)
+
+                data = self._client.login(email, password)
                 if remember_me:
                     token = self._client.get_access_token() or ""
+                    rtok = data.get("refresh_token") if isinstance(data, dict) else None
                     self._store.set_kv("auth_token_dpapi", protect_secret(token))
+                    if rtok:
+                        self._store.set_kv("refresh_token_dpapi", protect_secret(str(rtok)))
                     self._store.set_kv("remembered_email", email.strip())
                 else:
                     self._store.delete_kv("auth_token_dpapi")
+                    self._store.delete_kv("refresh_token_dpapi")
                     self._store.delete_kv("remembered_email")
                 return True, None
             except AgentApiError as exc:
@@ -304,8 +355,10 @@ class AgentController(QObject):
         def done(res: tuple[bool, str | None]) -> None:
             ok, err = res
             if not ok:
-                self.auth_failed.emit(err or "Authentication failed.")
+                self.state.last_error_message = err or "Authentication failed."
+                self.auth_failed.emit(self.state.last_error_message)
                 return
+            self.state.last_error_message = None
             self.state.authenticated = True
             self.state.employee_email = email.strip()
             self._tick_timer.start()
@@ -318,11 +371,31 @@ class AgentController(QObject):
         def work() -> dict[str, Any]:
             out: dict[str, Any] = {"ok": False}
             try:
-                device = self._client.register_device(
-                    device_identifier=self.state.device_identifier,
-                    identity=self._identity,
-                    agent_version=self._config.agent_version,
-                )
+                # Prefer Phase 13 /devices/status + /devices/register workflow; fall back gracefully on 404
+                reg_payload: dict[str, Any]
+                try:
+                    dev_status = self._client.get_device_status(self.state.device_identifier)
+                    approval_st = str(dev_status.get("approval_status") or "not_registered")
+                    if approval_st == "not_registered" or (
+                        approval_st == "active" and not self._client.get_device_credential()
+                    ):
+                        reg_payload = self._client.register_windows_device(
+                            device_identifier=self.state.device_identifier,
+                            identity=self._identity,
+                            agent_version=self._config.agent_version,
+                        )
+                    else:
+                        reg_payload = dev_status
+                except AgentApiError as exc:
+                    if exc.status_code == 404:
+                        reg_payload = self._client.register_device(
+                            device_identifier=self.state.device_identifier,
+                            identity=self._identity,
+                            agent_version=self._config.agent_version,
+                        )
+                    else:
+                        raise
+
                 policy = self._client.get_policy()
                 active = self._client.get_active_session()
                 breaks = self._client.get_breaks(
@@ -332,14 +405,21 @@ class AgentController(QObject):
                     tasks = self._client.get_agent_tasks()
                 except AgentApiError:
                     tasks = []
+                try:
+                    version_info = self._client.get_agent_latest_version(
+                        self._config.agent_version
+                    )
+                except AgentApiError:
+                    version_info = None
                 out.update(
                     {
                         "ok": True,
-                        "device": device,
+                        "device": reg_payload,
                         "policy": policy,
                         "active": active,
                         "breaks": breaks,
                         "tasks": tasks,
+                        "version_info": version_info,
                     }
                 )
             except AgentApiError as exc:
@@ -355,18 +435,67 @@ class AgentController(QObject):
                 if err and err.is_network_error:
                     self._mark_offline()
                 else:
-                    logger.warning("Device/policy bootstrap failed: %s", err)
+                    msg = err.message if err else "Bootstrap error"
+                    self.state.last_error_message = msg
+                    if err and err.status_code in (403, 422):
+                        if "revoked" in msg.lower():
+                            self.state.device_approval_status = "revoked"
+                            self.state.device_registered = False
+                        elif "disabled" in msg.lower():
+                            self.state.device_approval_status = "disabled"
+                            self.state.device_registered = False
+                    logger.warning("Device/policy bootstrap failed: %s", msg)
+                    self._emit_state()
                 return
 
             self._mark_online()
+            self.state.last_error_message = None
+
+            reg_payload = res["device"] or {}
+            dev_obj = reg_payload.get("device") if isinstance(reg_payload.get("device"), dict) else reg_payload
+            approval_st = str(
+                dev_obj.get("effective_status")
+                or dev_obj.get("approval_status")
+                or dev_obj.get("registration_status")
+                or reg_payload.get("effective_status")
+                or reg_payload.get("approval_status")
+                or "active"
+            ).lower()
+            if approval_st == "pending":
+                approval_st = "pending_approval"
+            self.state.device_approval_status = approval_st
+            self.state.device_rejection_reason = dev_obj.get("rejected_reason") or reg_payload.get("rejected_reason")
+            cred_tok = reg_payload.get("device_credential_token")
+            if cred_tok:
+                self._client.set_device_credential(str(cred_tok))
+                self._store.set_kv("device_credential_dpapi", protect_secret(str(cred_tok)))
+                self.state.device_credential_loaded = True
+
+            self.state.device_registered = approval_st == "active"
+            if approval_st != "active":
+                self.state.tracking_unavailable_reason = (
+                    f"Device is {approval_st.replace('_', ' ').title()}. Tracking requires administrator approval."
+                )
+                if approval_st in ("revoked", "disabled", "rejected") and self.state.session_id:
+                    logger.warning("Device status became %s; pausing local tracking state.", approval_st)
+                    self.state.work_status = "not_started"
+                    self.state.session_id = None
+            else:
+                self.state.tracking_unavailable_reason = None
+
             policy = res["policy"]
             old_policy = self.state.tracking_policy
-            self.state.device_registered = True
             self.state.employee_name = policy.get("full_name", "")
             self.state.employee_code = policy.get("employee_code", "")
             self.state.employee_email = policy.get("email", self.state.employee_email)
             self.state.department_name = policy.get("department_name", "")
             self.state.tracking_policy = policy.get("tracking_policy", "standard")
+            self.state.assigned_shift = str(
+                policy.get("assigned_shift") or policy.get("work_schedule") or "General Shift"
+            )
+            self.state.break_allowance_minutes = int(
+                policy.get("break_allowance_minutes", 60)
+            )
             self.state.idle_threshold_seconds = int(
                 policy.get("idle_threshold_seconds", 300)
             )
@@ -408,8 +537,24 @@ class AgentController(QObject):
             if isinstance(active, dict):
                 self._apply_backend_session(active)
                 logger.info("Restored active session %s from backend.", active.get("id"))
-            elif self.state.session_id is None:
+            else:
+                if self.state.session_id is not None and self.state.work_status != "not_started":
+                    # Previous local session ended/interrupted externally (crash, missed-logout policy, etc.)
+                    interrupted_sid = self.state.session_id
+                    logger.warning("Detected interrupted prior local session %s; clearing local active state.", interrupted_sid)
+                    self._queue_activity_event(
+                        "DEVICE_DISCONNECTED",
+                        interrupted_sid,
+                        metadata={"reason": "session_interrupted_recovery"},
+                    )
+                    self.state.session_id = None
+                    self.state.session_started_at = None
                 self.state.work_status = "not_started"
+
+            v_info = res.get("version_info")
+            if isinstance(v_info, dict):
+                self._apply_version_info(v_info)
+
             if isinstance(res.get("tasks"), list):
                 self.state.assigned_tasks = list(res["tasks"])
 
@@ -445,6 +590,18 @@ class AgentController(QObject):
             self.state.session_started_at = None
 
     def start_work(self) -> None:
+        if not self.state.device_registered or self.state.device_approval_status in (
+            "pending_approval",
+            "disabled",
+            "revoked",
+            "rejected",
+        ):
+            self.notify_user.emit(
+                "Device Approval Required",
+                self.state.tracking_unavailable_reason
+                or "This Windows device is not active/approved for tracking.",
+            )
+            return
         if self.state.session_id is not None and self.state.work_status != "not_started":
             return
 
@@ -652,8 +809,13 @@ class AgentController(QObject):
 
     def logout(self) -> None:
         self._tick_timer.stop()
-        self._client.set_access_token(None)
+        # Revoke backend session in background cleanly without blocking UI
+        def do_logout() -> None:
+            self._client.logout()
+
+        self._run_bg(do_logout, None)
         self._store.delete_kv("auth_token_dpapi")
+        self._store.delete_kv("refresh_token_dpapi")
         self._store.delete_kv("session_snapshot")
         self.state.authenticated = False
         self.state.session_id = None
@@ -665,6 +827,8 @@ class AgentController(QObject):
         self.state.break_seconds = 0
         self.state.current_application = None
         self.state.assigned_tasks = []
+        self._today_app_totals = {}
+        self.state.app_usage_summary = []
         self.state.active_task_id = None
         self.state.active_task_title = None
         self.state.active_task_project_id = None
@@ -843,12 +1007,165 @@ class AgentController(QObject):
             self._emit_state()
 
     def _handle_expired_token(self) -> None:
+        if self._refreshing_token:
+            return
+        rtok = self._client.get_refresh_token() or unprotect_secret(
+            self._store.get_kv("refresh_token_dpapi")
+        )
+        if rtok:
+            self._refreshing_token = True
+
+            def try_refresh() -> dict[str, Any] | None:
+                try:
+                    return self._client.refresh_session(rtok)
+                except AgentApiError:
+                    return None
+
+            def done_refresh(tok: dict[str, Any] | None) -> None:
+                self._refreshing_token = False
+                if tok and tok.get("access_token"):
+                    if self._store.get_kv("remembered_email"):
+                        self._store.set_kv(
+                            "auth_token_dpapi", protect_secret(str(tok["access_token"]))
+                        )
+                        if tok.get("refresh_token"):
+                            self._store.set_kv(
+                                "refresh_token_dpapi",
+                                protect_secret(str(tok["refresh_token"])),
+                            )
+                    self._bootstrap_session_from_backend()
+                    return
+                self._finalize_expired_session()
+
+            self._run_bg(try_refresh, done_refresh)
+            return
+        self._finalize_expired_session()
+
+    def _finalize_expired_session(self) -> None:
         self._tick_timer.stop()
         self._client.set_access_token(None)
+        self._client.set_refresh_token(None)
         self._store.delete_kv("auth_token_dpapi")
+        self._store.delete_kv("refresh_token_dpapi")
         self.state.authenticated = False
-        self.session_expired.emit("Your login session expired. Please sign in again.")
+        self.state.last_error_message = "Your login session expired. Please sign in again."
+        self.session_expired.emit(self.state.last_error_message)
         self._emit_state()
+
+    def _apply_version_info(self, info: dict[str, Any]) -> None:
+        latest = info.get("recommended_version") or info.get("latest_available_version")
+        self.state.latest_available_version = str(latest) if latest else None
+        self.state.recommended_release_id = (
+            str(info["recommended_release_id"]) if info.get("recommended_release_id") else None
+        )
+        self.state.update_available = bool(info.get("update_available", False))
+        self.state.update_release_notes = info.get("release_notes")
+        self.state.update_sha256 = info.get("sha256_checksum")
+        self.state.update_installer_filename = info.get("installer_filename")
+        if self.state.update_available and self.state.latest_available_version:
+            self.state.update_status_text = (
+                f"Update available: v{self.state.latest_available_version}"
+            )
+        else:
+            self.state.update_status_text = f"Up to date (v{self._config.agent_version})"
+
+    def check_for_updates(self) -> None:
+        if not self.state.authenticated:
+            return
+
+        def work() -> dict[str, Any] | None:
+            try:
+                info = self._client.get_agent_latest_version(self._config.agent_version)
+                if self.state.device_registered and isinstance(info, dict):
+                    try:
+                        self._client.report_update_status(
+                            device_identifier=self.state.device_identifier,
+                            installed_version=self._config.agent_version,
+                            target_version=info.get("recommended_version")
+                            or self._config.agent_version,
+                            state=(
+                                "update_available"
+                                if info.get("update_available")
+                                else "up_to_date"
+                            ),
+                        )
+                    except AgentApiError:
+                        pass
+                return info
+            except AgentApiError as exc:
+                self.state.last_error_message = exc.message
+                return None
+
+        def done(info: dict[str, Any] | None) -> None:
+            if isinstance(info, dict):
+                self._apply_version_info(info)
+                self._emit_notification("Agent Update Check", self.state.update_status_text)
+            self._emit_state()
+
+        self._run_bg(work, done)
+
+    def download_and_prepare_update(self) -> None:
+        rel_id = self.state.recommended_release_id
+        if not rel_id:
+            self.notify_user.emit(
+                "No Approved Release",
+                "No downloadable Windows installer is published for your target version yet.",
+            )
+            return
+        fname = (
+            self.state.update_installer_filename
+            or f"Workforce360EmployeeTrackerSetup-{self.state.latest_available_version or 'latest'}.exe"
+        )
+        dest = self._config.local_db_path.parent / "updates" / fname
+        expected_sha = self.state.update_sha256
+        target_ver = self.state.latest_available_version
+
+        self.state.update_status_text = "Downloading & verifying SHA-256..."
+        self._emit_state()
+
+        def work() -> tuple[bool, str]:
+            try:
+                sha = self._client.download_verified_installer(
+                    release_id=rel_id,
+                    dest_path=dest,
+                    expected_sha256=expected_sha,
+                )
+                try:
+                    self._client.report_update_status(
+                        device_identifier=self.state.device_identifier,
+                        installed_version=self._config.agent_version,
+                        target_version=target_ver,
+                        state="downloading",
+                    )
+                except AgentApiError:
+                    pass
+                return True, sha
+            except AgentApiError as exc:
+                try:
+                    self._client.report_update_status(
+                        device_identifier=self.state.device_identifier,
+                        installed_version=self._config.agent_version,
+                        target_version=target_ver,
+                        state="failed",
+                        error_message=exc.message,
+                    )
+                except AgentApiError:
+                    pass
+                return False, exc.message
+
+        def done(res: tuple[bool, str]) -> None:
+            ok, msg = res
+            if not ok:
+                self.state.update_status_text = f"Update failed: {msg}"
+                self.state.last_error_message = msg
+                self.notify_user.emit("Agent Update Failed", msg)
+                self._emit_state()
+                return
+            self.state.update_status_text = f"Verified SHA-256 ({msg[:12]}...) — ready to install"
+            self._emit_state()
+            self.update_ready.emit(str(dest), target_ver or "latest")
+
+        self._run_bg(work, done)
 
     def _mark_offline(self) -> None:
         if not self._was_offline:
@@ -953,7 +1270,8 @@ class AgentController(QObject):
         hb_interval = max(10, self.state.heartbeat_interval_seconds)
         if self._heartbeat_elapsed >= hb_interval:
             self._heartbeat_elapsed = 0
-            self._send_heartbeat()
+            if self.state.device_registered:
+                self._send_heartbeat()
 
         self._sync_elapsed += 1
         if self._sync_elapsed >= 20:
@@ -966,7 +1284,8 @@ class AgentController(QObject):
             self._policy_refresh_elapsed = 0
             self._bootstrap_session_from_backend()
 
-        self._emit_state()
+        if self.state.session_id is not None and self.state.work_status != "not_started":
+            self._emit_state()
 
     def _flush_current_app_segment(self) -> None:
         seg = self._app_tracker.flush()
@@ -1054,6 +1373,15 @@ class AgentController(QObject):
     def _send_or_queue_app_segment(self, seg: Any) -> None:
         cid = f"app-{uuid.uuid4()}"
         sid = self.state.session_id
+        exe_lower = str(seg.executable_name).strip().lower()
+        cat = self.state.app_classifications.get(exe_lower, "unclassified")
+        prev = self._today_app_totals.get(exe_lower)
+        self._today_app_totals[exe_lower] = {
+            "executable_name": exe_lower,
+            "application_name": seg.application_name,
+            "category": cat,
+            "duration_seconds": (prev["duration_seconds"] if prev else 0) + int(seg.duration_seconds),
+        }
         item = {
             "client_event_id": cid,
             "application_name": seg.application_name,
@@ -1254,6 +1582,8 @@ class AgentController(QObject):
 
         events = self._store.list_unsynced_activity_events(limit=100)
         if events:
+            ev_cids = [e["client_event_id"] for e in events]
+            self._store.mark_queue_status("pending_events", "client_event_id", ev_cids, "uploading")
             payload_events = [
                 {
                     "client_event_id": e["client_event_id"],
@@ -1267,16 +1597,23 @@ class AgentController(QObject):
                 }
                 for e in events
             ]
-            res = self._client.sync_offline_events(
-                device_identifier=self.state.device_identifier,
-                events=payload_events,
-            )
-            synced_ids = list(res.get("synced_event_ids", []))
-            self._store.mark_activity_events_synced(synced_ids)
-            synced_total += len(synced_ids)
+            try:
+                res = self._client.sync_offline_events(
+                    device_identifier=self.state.device_identifier,
+                    events=payload_events,
+                )
+                synced_ids = list(res.get("synced_event_ids", []))
+                self._store.mark_activity_events_synced(synced_ids)
+                synced_total += len(synced_ids)
+            except AgentApiError as exc:
+                next_st = "requires_review" if (exc.status_code and 400 <= exc.status_code < 500 and not exc.is_auth_expired) else "failed"
+                self._store.mark_queue_status("pending_events", "client_event_id", ev_cids, next_st, exc.message)
+                raise
 
         apps = self._store.list_unsynced_app_usage(limit=100)
         if apps:
+            app_cids = [a["client_event_id"] for a in apps]
+            self._store.mark_queue_status("pending_app_usage", "client_event_id", app_cids, "uploading")
             items = [
                 {
                     "client_event_id": a["client_event_id"],
@@ -1289,13 +1626,18 @@ class AgentController(QObject):
                 }
                 for a in apps
             ]
-            self._client.send_app_usage_batch(
-                device_identifier=self.state.device_identifier,
-                session_id=self.state.session_id,
-                items=items,
-            )
-            self._store.mark_app_usage_synced([a["client_event_id"] for a in apps])
-            synced_total += len(apps)
+            try:
+                self._client.send_app_usage_batch(
+                    device_identifier=self.state.device_identifier,
+                    session_id=self.state.session_id,
+                    items=items,
+                )
+                self._store.mark_app_usage_synced(app_cids)
+                synced_total += len(apps)
+            except AgentApiError as exc:
+                next_st = "requires_review" if (exc.status_code and 400 <= exc.status_code < 500 and not exc.is_auth_expired) else "failed"
+                self._store.mark_queue_status("pending_app_usage", "client_event_id", app_cids, next_st, exc.message)
+                raise
 
         websites = self._store.list_unsynced_website_usage(limit=100)
         if websites:

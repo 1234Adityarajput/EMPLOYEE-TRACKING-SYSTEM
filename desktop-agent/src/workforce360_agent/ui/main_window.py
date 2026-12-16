@@ -1,4 +1,6 @@
 import logging
+import os
+import subprocess
 
 from PySide6.QtCore import QTimer
 from PySide6.QtGui import QCloseEvent
@@ -7,6 +9,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QStackedWidget,
     QSystemTrayIcon,
@@ -54,7 +57,7 @@ class MainWindow(QMainWindow):
             local_store=local_store,
         )
 
-        self.setWindowTitle("Workforce360 Agent")
+        self.setWindowTitle("Workforce360 Employee Tracker")
         self.setWindowIcon(create_agent_icon())
         self.resize(1020, 680)
         self.setMinimumSize(860, 560)
@@ -185,6 +188,12 @@ class MainWindow(QMainWindow):
             self.controller.set_notifications_enabled
         )
         self._settings_view.health_check_requested.connect(self.trigger_health_check)
+        self._settings_view.check_updates_requested.connect(
+            self.controller.check_for_updates
+        )
+        self._settings_view.install_update_requested.connect(
+            self.controller.download_and_prepare_update
+        )
         self._settings_view.refresh_logs_requested.connect(self._refresh_logs)
         self._settings_view.logout_requested.connect(self._handle_logout)
 
@@ -194,6 +203,7 @@ class MainWindow(QMainWindow):
         self.controller.state_changed.connect(self._on_state_changed)
         self.controller.health_checked.connect(self._on_health_checked)
         self.controller.notify_user.connect(self._on_notify_user)
+        self.controller.update_ready.connect(self._on_update_ready)
 
     def _switch_app_page(self, index: int) -> None:
         self._app_stack.setCurrentIndex(index)
@@ -253,6 +263,21 @@ class MainWindow(QMainWindow):
         if self._tray is not None:
             self._tray.show_notification(title, message)
 
+    def _on_update_ready(self, installer_path: str, version: str) -> None:
+        ans = QMessageBox.question(
+            self,
+            "Verified Windows Update Ready",
+            f"Workforce360 Employee Tracker v{version} passed SHA-256 integrity verification.\n"
+            f"Launch installer now?\n\n{installer_path}",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if ans == QMessageBox.StandardButton.Yes and os.name == "nt":
+            try:
+                subprocess.Popen([installer_path])
+            except OSError as exc:
+                logger.warning("Failed to launch verified installer: %s", exc)
+
     def _refresh_logs(self) -> None:
         self._settings_view.set_logs(self._ring_handler.snapshot())
 
@@ -272,18 +297,24 @@ class MainWindow(QMainWindow):
         self.close()
 
     def closeEvent(self, event: QCloseEvent) -> None:
-        if (
-            not self._force_exit
-            and self._tray is not None
-            and QSystemTrayIcon.isSystemTrayAvailable()
-        ):
-            event.ignore()
-            self.hide()
-            if not self._minimized_notice_shown:
-                self._minimized_notice_shown = True
-                self._tray.show_notification(
-                    "Workforce360 Agent",
-                    "Running in the Windows system tray. Right-click the tray icon to reopen or exit.",
-                )
-            return
+        has_active_session = (
+            self.controller.state.session_id is not None
+            and self.controller.state.work_status != "not_started"
+        )
+        if not self._force_exit and has_active_session:
+            ans = QMessageBox.question(
+                self,
+                "Close Workforce360 Employee Tracker",
+                "A work session is still open. Closing this app will stop local desktop tracking and exit completely. Continue?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.Yes,
+            )
+            if ans != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+
+        self.controller._tick_timer.stop()
+        if self._tray is not None:
+            self._tray.hide()
+        event.accept()
         super().closeEvent(event)

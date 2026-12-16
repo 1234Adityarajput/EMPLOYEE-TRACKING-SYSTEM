@@ -13,15 +13,18 @@ from PySide6.QtWidgets import (
 )
 
 from workforce360_agent.core.config import AgentConfig, DeviceIdentity
+from workforce360_agent.core.logging import get_agent_log_path
 from workforce360_agent.services.agent_controller import AgentStateSnapshot
 
 
 class SettingsView(QWidget):
-    """Agent settings, device registration info, privacy policy, logs, and logout."""
+    """Agent settings, device registration info, updates, privacy policy, logs, and logout."""
 
     autostart_toggled = Signal(bool)
     notifications_toggled = Signal(bool)
     health_check_requested = Signal()
+    check_updates_requested = Signal()
+    install_update_requested = Signal()
     refresh_logs_requested = Signal()
     logout_requested = Signal()
 
@@ -58,14 +61,26 @@ class SettingsView(QWidget):
         grid.addWidget(probe_btn, 0, 2)
 
         grid.addWidget(QLabel("AGENT VERSION"), 1, 0)
-        grid.addWidget(QLabel(f"v{self._config.agent_version} ({self._config.environment})"), 1, 1, 1, 2)
+        self._ver_lbl = QLabel(f"v{self._config.agent_version} ({self._config.environment}) · Windows")
+        grid.addWidget(self._ver_lbl, 1, 1)
+        update_btns = QHBoxLayout()
+        self._check_upd_btn = QPushButton("Check Updates")
+        self._check_upd_btn.setObjectName("SecondaryButton")
+        self._check_upd_btn.clicked.connect(self.check_updates_requested.emit)
+        self._install_upd_btn = QPushButton("Download Update")
+        self._install_upd_btn.setObjectName("PrimaryButton")
+        self._install_upd_btn.setEnabled(False)
+        self._install_upd_btn.clicked.connect(self.install_update_requested.emit)
+        update_btns.addWidget(self._check_upd_btn)
+        update_btns.addWidget(self._install_upd_btn)
+        grid.addLayout(update_btns, 1, 2)
 
         grid.addWidget(QLabel("WINDOWS DEVICE"), 2, 0)
         self._dev_lbl = QLabel(f"{self._identity.hostname} ({self._identity.os_name} {self._identity.os_version})")
         grid.addWidget(self._dev_lbl, 2, 1, 1, 2)
 
-        grid.addWidget(QLabel("LOCAL DATABASE"), 3, 0)
-        grid.addWidget(QLabel(str(self._config.local_db_path)), 3, 1, 1, 2)
+        grid.addWidget(QLabel("LOCAL DB & LOGS"), 3, 0)
+        grid.addWidget(QLabel(f"{self._config.local_db_path}  |  Log: {get_agent_log_path()}"), 3, 1, 1, 2)
         layout.addWidget(info_card)
 
         # Preferences & Privacy Card
@@ -141,9 +156,14 @@ class SettingsView(QWidget):
 
     def apply_state(self, s: AgentStateSnapshot) -> None:
         self._has_active_session = s.session_id is not None and s.work_status != "not_started"
+        cred_tag = "Credential Verified" if s.device_credential_loaded else "No Credential"
         self._dev_lbl.setText(
-            f"{s.device_name} | ID: {s.device_identifier} | {self._identity.os_name} {self._identity.os_version}"
+            f"{s.device_name} | ID: {s.device_identifier} | Approval: {s.device_approval_status} | {cred_tag}"
         )
+        self._ver_lbl.setText(
+            f"v{self._config.agent_version} ({self._config.environment}) · {s.update_status_text}"
+        )
+        self._install_upd_btn.setEnabled(bool(s.update_available and s.recommended_release_id))
         self._autostart_cb.blockSignals(True)
         self._autostart_cb.setChecked(s.autostart_enabled)
         self._autostart_cb.blockSignals(False)

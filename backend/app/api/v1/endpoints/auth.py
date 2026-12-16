@@ -2,6 +2,7 @@ import hashlib
 import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy import func, select
@@ -50,17 +51,22 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
 def _issue_user_session_tokens(
-    db: Session, user: User, request: Request | None = None
+    db: Session,
+    user: User,
+    request: Request | None = None,
+    org_settings: Any | None = None,
 ) -> TokenResponse:
     settings = get_settings()
-    org = ensure_org_settings(db)
+    org = org_settings or ensure_org_settings(db)
     exp_mins = org.session_expiration_minutes or settings.ACCESS_TOKEN_EXPIRE_MINUTES
     now_utc = datetime.now(UTC)
     jti = uuid.uuid4().hex
+    sess_id = uuid.uuid4()
     raw_refresh = f"wf360_rt_{secrets.token_urlsafe(32)}"
     refresh_hash = hashlib.sha256(raw_refresh.encode("utf-8")).hexdigest()
 
     sess = UserSession(
+        id=sess_id,
         user_id=user.id,
         session_jti=jti,
         refresh_token_hash=refresh_hash,
@@ -72,7 +78,6 @@ def _issue_user_session_tokens(
         is_active=True,
     )
     db.add(sess)
-    db.flush()
 
     token = create_access_token(
         subject=str(user.id),
@@ -259,7 +264,7 @@ def login(
             occurred_at=now_utc,
         )
     )
-    tok = _issue_user_session_tokens(db, user, request)
+    tok = _issue_user_session_tokens(db, user, request, org_settings=org)
     record_audit_log(
         db,
         actor=user,
@@ -271,7 +276,6 @@ def login(
         details=f"Authenticated {user.email}",
     )
     db.commit()
-    db.refresh(user)
     tok.user = UserRead.model_validate(user)
     return tok
 

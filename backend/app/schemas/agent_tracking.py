@@ -46,7 +46,11 @@ class AgentTrackingPolicyResponse(BaseModel):
     department_name: str
     tracking_policy: TrackingPolicy
     work_schedule: str
+    assigned_shift: str = "General Shift"
     daily_working_hours: float
+    break_allowance_minutes: int = 60
+    session_timeout_minutes: int = 600
+    missed_logout_handling: str = "flag_and_cap_shift"
     timezone: str
     idle_threshold_seconds: int
     heartbeat_interval_seconds: int
