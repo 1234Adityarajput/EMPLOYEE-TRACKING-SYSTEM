@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { AdminAuthModal } from "@/components/auth/AdminAuthModal";
 import type { LatencySample } from "@/components/charts/TelemetryChart";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -79,6 +80,7 @@ interface SystemTelemetryContextValue {
   isDemoMode: boolean;
   setDemoMode: (enabled: boolean) => void;
   openAuthModal: () => void;
+  authenticate: (token: string, user: UserRead) => void;
   signOut: () => void;
   // Session-persisted Demo Mode stores (explicitly separated from live DB)
   demoEmployees: EmployeeDetailRead[];
@@ -146,6 +148,8 @@ export function useSystemTelemetry(): SystemTelemetryContextValue {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isLoginRoute = pathname === "/login";
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -424,6 +428,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         isDemoMode,
         setDemoMode: setIsDemoMode,
         openAuthModal: () => setAuthModalOpen(true),
+        authenticate: handleAuthenticated,
         signOut,
         demoEmployees,
         setDemoEmployees,
@@ -454,32 +459,36 @@ export function AppShell({ children }: { children: ReactNode }) {
         refreshNotifications,
       }}
     >
-      <div className="flex min-h-screen bg-[#09090b] text-zinc-100">
-        <Sidebar
-          open={sidebarOpen}
-          collapsed={sidebarCollapsed}
-          onClose={() => setSidebarOpen(false)}
-          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar
-            onMenuClick={() => setSidebarOpen(true)}
-            healthProbe={healthProbe}
-            loading={loading}
-            onRefresh={() => void refresh()}
-            notifications={notifications}
-            isDemoMode={isDemoMode}
-            wsNotifStatus={wsNotifStatus}
-            onMarkNotificationRead={handleMarkNotificationRead}
-            onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
-            onDeleteNotification={handleDeleteNotification}
-            currentUser={currentUser}
-            onOpenAuthModal={() => setAuthModalOpen(true)}
-            onSignOut={signOut}
+      {isLoginRoute ? (
+        <div className="min-h-screen bg-[#09090b] text-zinc-100">{children}</div>
+      ) : (
+        <div className="flex min-h-screen bg-[#09090b] text-zinc-100">
+          <Sidebar
+            open={sidebarOpen}
+            collapsed={sidebarCollapsed}
+            onClose={() => setSidebarOpen(false)}
+            onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           />
-          <main className="flex-1 px-4 py-6 lg:px-7">{children}</main>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <Topbar
+              onMenuClick={() => setSidebarOpen(true)}
+              healthProbe={healthProbe}
+              loading={loading}
+              onRefresh={() => void refresh()}
+              notifications={notifications}
+              isDemoMode={isDemoMode}
+              wsNotifStatus={wsNotifStatus}
+              onMarkNotificationRead={handleMarkNotificationRead}
+              onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+              onDeleteNotification={handleDeleteNotification}
+              currentUser={currentUser}
+              onOpenAuthModal={() => setAuthModalOpen(true)}
+              onSignOut={signOut}
+            />
+            <main className="flex-1 px-4 py-6 lg:px-7">{children}</main>
+          </div>
         </div>
-      </div>
+      )}
 
       <AdminAuthModal
         open={authModalOpen}

@@ -59,8 +59,8 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle("Workforce360 Employee Tracker")
         self.setWindowIcon(create_agent_icon())
-        self.resize(1020, 680)
-        self.setMinimumSize(860, 560)
+        self.resize(1060, 780)
+        self.setMinimumSize(880, 620)
 
         self._build_ui()
         self._wire_signals()

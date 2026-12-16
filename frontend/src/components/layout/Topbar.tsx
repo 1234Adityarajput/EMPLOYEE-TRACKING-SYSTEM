@@ -526,17 +526,27 @@ export function Topbar({
                     <span>Sign Out</span>
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileOpen(false);
-                      onOpenAuthModal();
-                    }}
-                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-violet-300 hover:bg-zinc-900"
-                  >
-                    <KeyRound className="h-3.5 w-3.5" />
-                    <span>Sign In / Admin Setup</span>
-                  </button>
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2 rounded px-2.5 py-1.5 text-violet-300 hover:bg-zinc-900"
+                    >
+                      <KeyRound className="h-3.5 w-3.5" />
+                      <span>Login Page</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        onOpenAuthModal();
+                      }}
+                      className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-zinc-300 hover:bg-zinc-900"
+                    >
+                      <KeyRound className="h-3.5 w-3.5 text-zinc-400" />
+                      <span>Quick Sign In Modal</span>
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"

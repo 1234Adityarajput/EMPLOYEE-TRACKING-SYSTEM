@@ -688,7 +688,15 @@ class AgentController(QObject):
                         "Work Session Stopped Offline",
                         "Session end queued for synchronization.",
                     )
+                elif err.status_code == 404:
+                    self.state.last_error_message = None
+                    self._emit_notification(
+                        "Session Synced",
+                        "No open backend session remained; local session closed.",
+                    )
                 else:
+                    self.state.last_error_message = f"Stop Work failed: {err.message}"
+                    self._emit_state()
                     self.notify_user.emit("Stop Work Error", err.message)
                     return
             else:
@@ -698,6 +706,7 @@ class AgentController(QObject):
                     "Monitoring stopped and events synchronized.",
                 )
 
+            self.state.last_error_message = None
             self.state.session_id = None
             self.state.session_started_at = None
             self.state.work_status = "not_started"

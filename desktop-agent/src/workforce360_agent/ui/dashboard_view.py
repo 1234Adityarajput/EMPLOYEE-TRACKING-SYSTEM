@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QMessageBox,
     QPushButton,
+    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -44,9 +45,27 @@ class DashboardView(QWidget):
         self._build_ui()
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(14)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+
+        container = QWidget()
+        container.setStyleSheet("background: transparent;")
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 6, 0)
+        layout.setSpacing(12)
+        scroll.setWidget(container)
+        outer.addWidget(scroll)
+
+        self._error_banner = QLabel("")
+        self._error_banner.setObjectName("StatusPillError")
+        self._error_banner.setWordWrap(True)
+        self._error_banner.hide()
+        layout.addWidget(self._error_banner)
 
         # Visible Transparency / Tracking Indicator Banner
         self._tracking_banner = QFrame()
@@ -212,6 +231,7 @@ class DashboardView(QWidget):
 
         activity_card = QFrame()
         activity_card.setObjectName("Card")
+        activity_card.setMinimumHeight(250)
         act_layout = QVBoxLayout(activity_card)
         act_layout.setContentsMargins(14, 14, 14, 14)
         act_layout.setSpacing(8)
@@ -230,7 +250,8 @@ class DashboardView(QWidget):
         self._app_summary_hdr = QLabel("DAILY APPLICATION SUMMARY")
         self._app_summary_hdr.setObjectName("CardLabel")
         self._app_summary_list = QListWidget()
-        self._app_summary_list.setMaximumHeight(92)
+        self._app_summary_list.setMinimumHeight(76)
+        self._app_summary_list.setMaximumHeight(110)
         self._sync_btn = QPushButton("Synchronize Queue Now")
         self._sync_btn.setObjectName("SecondaryButton")
         self._sync_btn.clicked.connect(self.sync_requested.emit)
@@ -246,6 +267,7 @@ class DashboardView(QWidget):
 
         breaks_card = QFrame()
         breaks_card.setObjectName("Card")
+        breaks_card.setMinimumHeight(250)
         brk_layout = QVBoxLayout(breaks_card)
         brk_layout.setContentsMargins(14, 14, 14, 14)
         brk_layout.setSpacing(6)
@@ -293,6 +315,12 @@ class DashboardView(QWidget):
             self.stop_work_requested.emit()
 
     def apply_state(self, s: AgentStateSnapshot) -> None:
+        if s.last_error_message:
+            self._error_banner.setText(s.last_error_message)
+            self._error_banner.show()
+        else:
+            self._error_banner.hide()
+
         self._emp_name_lbl.setText(s.employee_name or s.employee_email or "Authenticated Employee")
         self._emp_meta_lbl.setText(
             f"ID: {s.employee_code or '--'}  |  Dept: {s.department_name or '--'}  |  "
