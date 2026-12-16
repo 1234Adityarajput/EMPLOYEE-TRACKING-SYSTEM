@@ -35,11 +35,22 @@ def get_current_user(
         if not subject or token_type != "access":
             raise AuthenticationError("Invalid authentication token payload.")
         user_id = uuid.UUID(subject)
+        token_jti = payload.get("jti")
     except (jwt.PyJWTError, ValueError) as exc:
         raise AuthenticationError("Invalid or expired authentication token.") from exc
 
     try:
         user = db.scalar(select(User).where(User.id == user_id))
+        if user is not None and token_jti:
+            from app.models.phase13_admin_security import UserSession
+
+            sess = db.scalar(
+                select(UserSession).where(UserSession.session_jti == str(token_jti))
+            )
+            if sess is not None and not sess.is_active:
+                raise AuthenticationError("Session has been revoked or signed out.")
+    except AuthenticationError:
+        raise
     except SQLAlchemyError as exc:
         raise DatabaseUnavailableError(
             "Unable to verify user session against the database."

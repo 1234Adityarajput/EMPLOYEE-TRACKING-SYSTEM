@@ -20,12 +20,16 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { attendanceApi } from "@/lib/attendance-service";
 import { employeeApi } from "@/lib/employee-service";
+import { phase11Service } from "@/lib/phase11-service";
 import type {
   HolidayPayload,
   HolidayRead,
   HolidayType,
 } from "@/types/attendance-management";
 import type { DepartmentRead } from "@/types/employee-management";
+import type { LeaveApplicationRead, WeeklyOffConfigRead } from "@/types/phase11";
+
+const WEEKDAY_CODES = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
 export default function HolidaysPage() {
   const {
@@ -36,16 +40,23 @@ export default function HolidaysPage() {
     openAuthModal,
     demoDepartments,
     demoHolidays,
+    demoLeaves,
     setDemoHolidays,
   } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   const now = new Date();
-  const [viewMode, setViewMode] = useState<"calendar" | "list">("list");
+  const [viewMode, setViewMode] = useState<"calendar" | "list">("calendar");
   const [year, setYear] = useState(now.getUTCFullYear());
   const [month, setMonth] = useState(now.getUTCMonth() + 1);
 
   const [liveHolidays, setLiveHolidays] = useState<HolidayRead[]>([]);
+  const [liveWeeklyOffs, setLiveWeeklyOffs] = useState<WeeklyOffConfigRead[]>(
+    []
+  );
+  const [liveApprovedLeaves, setLiveApprovedLeaves] = useState<
+    LeaveApplicationRead[]
+  >([]);
   const [liveDepartments, setLiveDepartments] = useState<DepartmentRead[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -72,12 +83,18 @@ export default function HolidaysPage() {
     if (!authToken || !backendOnline || !dbReady) return;
     setLoading(true);
     try {
-      const [hols, depts] = await Promise.all([
+      const [hols, depts, woffs, apLeaves] = await Promise.all([
         attendanceApi.listHolidays(authToken, year),
         employeeApi.listDepartments(authToken, { page_size: 100 }),
+        phase11Service.listWeeklyOffs(authToken).catch(() => []),
+        phase11Service
+          .listLeaveApplications(authToken, "approved")
+          .catch(() => []),
       ]);
       setLiveHolidays(hols);
       setLiveDepartments(depts.items);
+      setLiveWeeklyOffs(woffs);
+      setLiveApprovedLeaves(apLeaves);
     } catch (err) {
       pushToast({
         type: "error",
@@ -220,15 +237,46 @@ export default function HolidaysPage() {
     }
   }
 
+  const approvedLeaves = useMemo(
+    () =>
+      isDemoMode
+        ? demoLeaves.filter((l) => l.approval_status === "approved")
+        : canUseLiveApi
+          ? liveApprovedLeaves
+          : [],
+    [isDemoMode, demoLeaves, canUseLiveApi, liveApprovedLeaves]
+  );
+
+  const orgWeeklyOffDays = useMemo(() => {
+    const active = liveWeeklyOffs.filter((w) => w.is_active);
+    if (active.length === 0) return new Set(["sat", "sun"]);
+    const days = new Set<string>();
+    for (const w of active) {
+      for (const d of w.weekly_off_days) days.add(d.toLowerCase());
+    }
+    return days;
+  }, [liveWeeklyOffs]);
+
   const monthDays = useMemo(() => {
     const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
     const prefix = `${year}-${String(month).padStart(2, "0")}`;
     return Array.from({ length: count }).map((_, i) => {
       const iso = `${prefix}-${String(i + 1).padStart(2, "0")}`;
+      const dow = WEEKDAY_CODES[new Date(`${iso}T00:00:00Z`).getUTCDay()];
       const dayHols = holidays.filter((h) => h.holiday_date === iso);
-      return { day: i + 1, iso, holidays: dayHols };
+      const isWeeklyOff = orgWeeklyOffDays.has(dow);
+      const dayLeaves = approvedLeaves.filter(
+        (l) => l.start_date <= iso && l.end_date >= iso
+      );
+      return {
+        day: i + 1,
+        iso,
+        holidays: dayHols,
+        isWeeklyOff,
+        leaves: dayLeaves,
+      };
     });
-  }, [year, month, holidays]);
+  }, [year, month, holidays, orgWeeklyOffDays, approvedLeaves]);
 
   const leadingEmpty = useMemo(() => {
     const first = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
@@ -425,33 +473,49 @@ export default function HolidaysPage() {
         <Card>
           <CardHeader
             title={monthTitle}
-            subtitle="Monthly holiday overview."
+            subtitle="Monthly holiday, weekly off, and approved employee leave calendar."
             action={
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (month === 1) {
-                      setYear((y) => y - 1);
-                      setMonth(12);
-                    } else setMonth((m) => m - 1);
-                  }}
-                  className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (month === 12) {
-                      setYear((y) => y + 1);
-                      setMonth(1);
-                    } else setMonth((m) => m + 1);
-                  }}
-                  className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="hidden items-center gap-2 text-[11px] sm:flex">
+                  <span className="inline-flex items-center gap-1 text-violet-300">
+                    <span className="h-2 w-2 rounded-full bg-violet-400" />
+                    Holiday
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-zinc-400">
+                    <span className="h-2 w-2 rounded-full bg-zinc-500" />
+                    Weekly Off
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-emerald-300">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    Approved Leave
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (month === 1) {
+                        setYear((y) => y - 1);
+                        setMonth(12);
+                      } else setMonth((m) => m - 1);
+                    }}
+                    className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (month === 12) {
+                        setYear((y) => y + 1);
+                        setMonth(1);
+                      } else setMonth((m) => m + 1);
+                    }}
+                    className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             }
           />
@@ -463,27 +527,51 @@ export default function HolidaysPage() {
             </div>
             <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: leadingEmpty }).map((_, i) => (
-                <div key={`e-${i}`} className="h-20 rounded bg-zinc-950/30" />
+                <div key={`e-${i}`} className="h-24 rounded bg-zinc-950/30" />
               ))}
               {monthDays.map((cell) => (
                 <div
                   key={cell.iso}
-                  className={`flex h-20 flex-col justify-between rounded-md border p-2 text-xs ${
+                  className={`flex h-24 flex-col justify-between rounded-md border p-2 text-xs ${
                     cell.holidays.length > 0
                       ? "border-violet-500/40 bg-violet-500/10"
-                      : "border-zinc-800/70 bg-zinc-950/60"
+                      : cell.isWeeklyOff
+                        ? "border-zinc-800 bg-zinc-900/40"
+                        : "border-zinc-800/70 bg-zinc-950/60"
                   }`}
                 >
-                  <span className="font-mono text-zinc-300">{cell.day}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-zinc-300">{cell.day}</span>
+                    {cell.isWeeklyOff ? (
+                      <span className="rounded bg-zinc-800 px-1 py-0.5 text-[9px] text-zinc-400">
+                        OFF
+                      </span>
+                    ) : null}
+                  </div>
                   <div className="space-y-0.5 overflow-hidden">
                     {cell.holidays.map((h) => (
                       <div
                         key={h.id}
                         className="truncate rounded bg-violet-600/30 px-1 py-0.5 text-[10px] text-violet-200"
+                        title={h.name}
                       >
                         {h.name}
                       </div>
                     ))}
+                    {cell.leaves.slice(0, 2).map((lv) => (
+                      <div
+                        key={lv.id}
+                        className="truncate rounded bg-emerald-500/20 px-1 py-0.5 text-[10px] text-emerald-300"
+                        title={`${lv.employee_name} (${lv.leave_type})`}
+                      >
+                        {lv.employee_name.split(" ")[0]} · {lv.leave_type}
+                      </div>
+                    ))}
+                    {cell.leaves.length > 2 ? (
+                      <div className="text-[9px] text-zinc-400">
+                        +{cell.leaves.length - 2} more leave
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               ))}

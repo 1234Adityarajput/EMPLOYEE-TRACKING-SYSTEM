@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Header, Query, UploadFile, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
@@ -13,6 +13,7 @@ from app.api.deps import get_current_user
 from app.core.config import get_settings
 from app.core.exceptions import (
     AppException,
+    AuthenticationError,
     AuthorizationError,
     ConflictError,
     DatabaseUnavailableError,
@@ -350,6 +351,30 @@ def _apply_activity_event_to_state(
             session.idle_seconds += max(idle_seconds, duration_seconds)
             session.last_activity_at = occurred_at
             live.idle_seconds = session.idle_seconds
+            from app.models.phase12_notifications_alerts import AlertEventCategory, AlertRule
+            from app.services.phase12_service import ensure_default_alert_rules, trigger_operational_alert
+
+            ensure_default_alert_rules(db)
+            rule = db.scalar(
+                select(AlertRule).where(
+                    AlertRule.event_category == AlertEventCategory.LONG_IDLE,
+                    AlertRule.is_enabled.is_(True),
+                )
+            )
+            thr_sec = (rule.threshold_value if rule else 20.0) * 60.0
+            if session.idle_seconds >= thr_sec:
+                trigger_operational_alert(
+                    db,
+                    event_category=AlertEventCategory.LONG_IDLE,
+                    title=f"Long Idle Period ({employee.first_name} {employee.last_name})",
+                    description=f"Accumulated {session.idle_seconds // 60}m idle in active session (threshold {int(thr_sec // 60)}m; tracked separately from breaks).",
+                    employee=employee,
+                    device_id=device.id,
+                    work_session_id=session.id,
+                    related_entity_type="work_session",
+                    related_entity_id=str(session.id),
+                    commit=False,
+                )
     elif event_type == ActivityEventType.BREAK_STARTED:
         live.status = LiveWorkStatus.ON_BREAK
         device.connection_status = EmployeeDeviceConnectionStatus.CONNECTED
@@ -364,6 +389,30 @@ def _apply_activity_event_to_state(
             session.break_seconds += duration_seconds
             session.break_started_at = None
             live.break_seconds = session.break_seconds
+            from app.models.phase12_notifications_alerts import AlertEventCategory, AlertRule
+            from app.services.phase12_service import ensure_default_alert_rules, trigger_operational_alert
+
+            ensure_default_alert_rules(db)
+            brk_rule = db.scalar(
+                select(AlertRule).where(
+                    AlertRule.event_category == AlertEventCategory.EXCESSIVE_BREAK,
+                    AlertRule.is_enabled.is_(True),
+                )
+            )
+            brk_thr_sec = (brk_rule.threshold_value if brk_rule else 60.0) * 60.0
+            if session.break_seconds >= brk_thr_sec:
+                trigger_operational_alert(
+                    db,
+                    event_category=AlertEventCategory.EXCESSIVE_BREAK,
+                    title=f"Excessive Break Duration ({employee.first_name} {employee.last_name})",
+                    description=f"Declared break duration reached {session.break_seconds // 60}m (allowance {int(brk_thr_sec // 60)}m).",
+                    employee=employee,
+                    device_id=device.id,
+                    work_session_id=session.id,
+                    related_entity_type="work_session",
+                    related_entity_id=str(session.id),
+                    commit=False,
+                )
     elif event_type == ActivityEventType.DEVICE_CONNECTED:
         device.connection_status = EmployeeDeviceConnectionStatus.CONNECTED
         if session is not None:
@@ -405,6 +454,20 @@ async def register_agent_device(
                     "This device identifier is registered to another employee account."
                 )
             if existing.registration_status == EmployeeDeviceRegistrationStatus.REVOKED:
+                from app.models.phase12_notifications_alerts import AlertEventCategory
+                from app.services.phase12_service import trigger_operational_alert
+
+                trigger_operational_alert(
+                    db,
+                    event_category=AlertEventCategory.DEVICE_REG_FAILED,
+                    title=f"Revoked Device Registration Attempt ({employee.first_name} {employee.last_name})",
+                    description=f"Device '{existing.device_name}' ({identifier}) attempted re-registration while revoked.",
+                    employee=employee,
+                    device_id=existing.id,
+                    related_entity_type="device",
+                    related_entity_id=str(existing.id),
+                    commit=True,
+                )
                 raise AuthorizationError(
                     "This device registration has been revoked by an administrator."
                 )
@@ -441,7 +504,7 @@ async def register_agent_device(
         db.commit()
         db.refresh(device)
         board_item = build_live_board_item(employee, live, now)
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         db.rollback()
@@ -476,7 +539,7 @@ def get_agent_tracking_policy(
     try:
         employee = resolve_employee_for_user(db, current_user)
         return _policy_for_employee(employee, db=db)
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         raise DatabaseUnavailableError(
@@ -492,6 +555,7 @@ def get_agent_tracking_policy(
 )
 async def receive_agent_heartbeat(
     payload: AgentHeartbeatRequest,
+    x_device_credential: str | None = Header(default=None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> AgentHeartbeatResponse:
@@ -509,12 +573,16 @@ async def receive_agent_heartbeat(
             device_id=payload.device_id,
             device_identifier=payload.device_identifier,
         )
+        from app.services.phase13_service import validate_device_credential
+
+        validate_device_credential(db, x_device_credential, device)
 
         session = _resolve_session_for_employee(
             db, employee.id, payload.current_session_id
         )
 
         device.last_seen_at = now
+        device.last_sync_at = now
         device.agent_version = payload.agent_version.strip()
         device.connection_status = payload.connection_status
 
@@ -550,7 +618,7 @@ async def receive_agent_heartbeat(
 
         db.commit()
         board_item = build_live_board_item(employee, live, now)
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         db.rollback()
@@ -654,7 +722,7 @@ async def receive_activity_event(
 
         board_item = build_live_board_item(employee, live, now)
         session_read = build_session_read(session, now) if session else None
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         db.rollback()
@@ -771,7 +839,7 @@ async def _handle_app_usage_batch(
 
         db.commit()
         board_item = build_live_board_item(employee, live, now)
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         db.rollback()
@@ -982,6 +1050,21 @@ async def upload_agent_screenshot(
 
         raw = await file.read()
         if not raw:
+            from app.models.phase12_notifications_alerts import AlertEventCategory
+            from app.services.phase12_service import trigger_operational_alert
+
+            trigger_operational_alert(
+                db,
+                event_category=AlertEventCategory.SCREENSHOT_UPLOAD_FAILED,
+                title=f"Screenshot Upload Failed ({employee.first_name} {employee.last_name})",
+                description="Desktop agent uploaded an empty screenshot payload.",
+                employee=employee,
+                device_id=device.id,
+                work_session_id=session.id,
+                related_entity_type="work_session",
+                related_entity_id=str(session.id),
+                commit=True,
+            )
             raise AppException(
                 "Uploaded screenshot file is empty.",
                 code="INVALID_SCREENSHOT",
@@ -1177,7 +1260,7 @@ async def sync_offline_events(
 
         db.commit()
         board_item = build_live_board_item(employee, live, now)
-    except (NotFoundError, AuthorizationError):
+    except (NotFoundError, AuthorizationError, AuthenticationError):
         raise
     except SQLAlchemyError as exc:
         db.rollback()

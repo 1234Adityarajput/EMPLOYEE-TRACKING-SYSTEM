@@ -3,6 +3,7 @@ import uuid
 from datetime import date, datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     Date,
     DateTime,
@@ -44,15 +45,54 @@ class TaskStatus(str, enum.Enum):
     REJECTED = "rejected"
 
 
+class NotificationPriority(str, enum.Enum):
+    INFO = "info"
+    WARNING = "warning"
+    CRITICAL = "critical"
+
+
 class NotificationCategory(str, enum.Enum):
     TASK_ASSIGNED = "task_assigned"
     TASK_REASSIGNED = "task_reassigned"
     DEADLINE_UPCOMING = "deadline_upcoming"
     TASK_OVERDUE = "task_overdue"
+    TASK_COMPLETED = "task_completed"
     TASK_SUBMITTED = "task_submitted"
     TASK_APPROVED = "task_approved"
     TASK_REJECTED = "task_rejected"
+    TASK_PRIORITY_CHANGED = "task_priority_changed"
     TASK_COMMENT = "task_comment"
+    PROJECT_ASSIGNED = "project_assigned"
+    PROJECT_STATUS_CHANGED = "project_status_changed"
+    LEAVE_SUBMITTED = "leave_submitted"
+    LEAVE_APPROVED = "leave_approved"
+    LEAVE_REJECTED = "leave_rejected"
+    LEAVE_CANCELLED = "leave_cancelled"
+    LEAVE_INFO_REQUESTED = "leave_info_requested"
+    LEAVE_UPCOMING = "leave_upcoming"
+    CORRECTION_SUBMITTED = "correction_submitted"
+    CORRECTION_APPROVED = "correction_approved"
+    CORRECTION_REJECTED = "correction_rejected"
+    SHIFT_CHANGED = "shift_changed"
+    UPCOMING_SHIFT = "upcoming_shift"
+    LATE_LOGIN_ALERT = "late_login_alert"
+    ATTENDANCE_EARLY_LOGOUT = "attendance_early_logout"
+    ATTENDANCE_MISSING = "attendance_missing"
+    ATTENDANCE_HALF_DAY = "attendance_half_day"
+    ATTENDANCE_ABSENT = "attendance_absent"
+    MARKED_ON_LEAVE = "marked_on_leave"
+    MISSED_LOGOUT_ALERT = "missed_logout_alert"
+    LONG_IDLE_ALERT = "long_idle_alert"
+    EXCESSIVE_BREAK_ALERT = "excessive_break_alert"
+    INACTIVE_SESSION_ALERT = "inactive_session_alert"
+    AGENT_OFFLINE_ALERT = "agent_offline_alert"
+    AGENT_SYNC_STALLED = "agent_sync_stalled"
+    SESSION_INTERRUPTED = "session_interrupted"
+    DEVICE_REGISTRATION_FAILED = "device_registration_failed"
+    SCREENSHOT_CAPTURE_FAILED = "screenshot_capture_failed"
+    SCREENSHOT_UPLOAD_FAILED = "screenshot_upload_failed"
+    SYSTEM_HEALTH = "system_health"
+    SECURITY_ALERT = "security_alert"
 
 
 class Project(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -352,6 +392,23 @@ class AppNotification(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
         nullable=False,
     )
+    priority: Mapped[NotificationPriority] = mapped_column(
+        Enum(NotificationPriority, name="app_notification_priority", native_enum=False),
+        default=NotificationPriority.INFO,
+        index=True,
+        nullable=False,
+    )
+    department_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("departments.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
+    related_entity_type: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    related_entity_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    action_url: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    is_mandatory: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, index=True, nullable=False)
+    metadata_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     title: Mapped[str] = mapped_column(String(160), nullable=False)
     message: Mapped[str] = mapped_column(String(400), nullable=False)
     dedup_key: Mapped[str | None] = mapped_column(

@@ -27,9 +27,13 @@ import type {
   AttendanceRecordItem,
   AttendanceStatus,
   DatePreset,
+  DepartmentAttendanceComparisonItem,
   TrendRange,
 } from "@/types/attendance-management";
-import type { DepartmentRead } from "@/types/employee-management";
+import type {
+  DepartmentRead,
+  EmployeeListItem,
+} from "@/types/employee-management";
 
 function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
@@ -89,6 +93,7 @@ export default function AttendancePage() {
   // Table filter controls
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("");
+  const [employeeFilter, setEmployeeFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState<AttendanceStatus | "">("");
   const [sortBy, setSortBy] = useState("attendance_date");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
@@ -100,6 +105,10 @@ export default function AttendancePage() {
     useState<AttendanceDashboardSummary | null>(null);
   const [liveRecords, setLiveRecords] = useState<AttendanceRecordItem[]>([]);
   const [liveDepartments, setLiveDepartments] = useState<DepartmentRead[]>([]);
+  const [liveEmployees, setLiveEmployees] = useState<EmployeeListItem[]>([]);
+  const [liveDeptComparison, setLiveDeptComparison] = useState<
+    DepartmentAttendanceComparisonItem[]
+  >([]);
   const [liveTotal, setLiveTotal] = useState(0);
   const [liveTotalPages, setLiveTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -120,16 +129,19 @@ export default function AttendancePage() {
     setLoading(true);
     setBackendError(null);
     try {
-      const [sumRes, listRes, deptRes] = await Promise.all([
+      const [sumRes, listRes, deptRes, empRes, analyticsRes] = await Promise.all([
         attendanceApi.getSummary(authToken, {
           preset: datePreset,
           start_date: activeStart,
           end_date: activeEnd,
           trend_range: trendRange,
+          department_id: departmentFilter || undefined,
+          employee_id: employeeFilter || undefined,
         }),
         attendanceApi.listAttendance(authToken, {
           search,
           department_id: departmentFilter || undefined,
+          employee_id: employeeFilter || undefined,
           status: statusFilter || undefined,
           start_date: activeStart,
           end_date: activeEnd,
@@ -139,12 +151,24 @@ export default function AttendancePage() {
           page_size: pageSize,
         }),
         employeeApi.listDepartments(authToken, { page_size: 100 }),
+        employeeApi.listEmployees(authToken, { page_size: 100 }),
+        attendanceApi
+          .getAnalytics(authToken, {
+            date_range: "custom",
+            start_date: activeStart,
+            end_date: activeEnd,
+            department_id: departmentFilter || undefined,
+            employee_id: employeeFilter || undefined,
+          })
+          .catch(() => ({ department_comparison: [] })),
       ]);
       setLiveSummary(sumRes);
       setLiveRecords(listRes.items);
       setLiveTotal(listRes.total);
       setLiveTotalPages(listRes.total_pages);
       setLiveDepartments(deptRes.items);
+      setLiveEmployees(empRes.items);
+      setLiveDeptComparison(analyticsRes.department_comparison ?? []);
     } catch (err) {
       setBackendError(
         err instanceof Error ? err.message : "Failed to load attendance data."
@@ -162,6 +186,7 @@ export default function AttendancePage() {
     trendRange,
     search,
     departmentFilter,
+    employeeFilter,
     statusFilter,
     sortBy,
     sortOrder,
@@ -261,9 +286,30 @@ export default function AttendancePage() {
         r.employee_code.toLowerCase().includes(q);
       const matchDept =
         !departmentFilter || r.department_id === departmentFilter;
+      const matchEmp = !employeeFilter || r.employee_id === employeeFilter;
       const matchStatus = !statusFilter || r.status === statusFilter;
-      return matchQ && matchDept && matchStatus;
+      return matchQ && matchDept && matchEmp && matchStatus;
     });
+
+    const deptComparison: DepartmentAttendanceComparisonItem[] =
+      demoDepartments.map((d) => {
+        const dRecs = rangeRecords.filter((r) => r.department_id === d.id);
+        const p = dRecs.filter((r) =>
+          ["present", "late", "half_day"].includes(r.status)
+        ).length;
+        const totalD = Math.max(1, dRecs.length);
+        const empCnt = demoEmployees.filter(
+          (e) => e.department_id === d.id
+        ).length;
+        return {
+          department_id: d.id,
+          department_name: d.name,
+          employee_count: empCnt,
+          attendance_percentage: dRecs.length
+            ? Math.round((p / totalD) * 1000) / 10
+            : 100,
+        };
+      });
 
     const sorted = [...filtered].sort((a, b) => {
       const dir = sortOrder === "asc" ? 1 : -1;
@@ -300,15 +346,18 @@ export default function AttendancePage() {
       total,
       totalPages,
       safePage,
+      deptComparison,
     };
   }, [
     demoAttendance,
-    demoEmployees.length,
+    demoEmployees,
+    demoDepartments,
     activeStart,
     activeEnd,
     trendRange,
     search,
     departmentFilter,
+    employeeFilter,
     statusFilter,
     sortBy,
     sortOrder,
@@ -331,6 +380,16 @@ export default function AttendancePage() {
     ? demoDepartments
     : canUseLiveApi
       ? liveDepartments
+      : [];
+  const activeEmployees = isDemoMode
+    ? demoEmployees
+    : canUseLiveApi
+      ? liveEmployees
+      : [];
+  const activeDeptComparison = isDemoMode
+    ? demoComputed.deptComparison
+    : canUseLiveApi
+      ? liveDeptComparison
       : [];
 
   function handleSort(col: string) {
@@ -457,6 +516,18 @@ export default function AttendancePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/attendance/corrections"
+            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          >
+            Corrections
+          </Link>
+          <Link
+            href="/attendance/settings"
+            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          >
+            Rules & Settings
+          </Link>
           <Link
             href="/schedules"
             className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
@@ -608,8 +679,8 @@ export default function AttendancePage() {
         )}
       </Card>
 
-      {/* 6 KPI Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* 7 Phase 11 KPI Cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         <Card className="p-4">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Total Employees</span>
@@ -675,14 +746,27 @@ export default function AttendancePage() {
 
         <Card className="p-4">
           <div className="flex items-center justify-between text-xs text-zinc-400">
-            <span>Avg Working Hours</span>
+            <span>Half Day</span>
+            <Clock className="h-4 w-4 text-amber-300" />
+          </div>
+          <div className="mt-2.5 text-2xl font-semibold text-amber-300">
+            {activeSummary?.half_day ?? 0}
+          </div>
+          <div className="mt-1 text-[11px] text-zinc-500">
+            Half-day threshold met
+          </div>
+        </Card>
+
+        <Card className="p-4">
+          <div className="flex items-center justify-between text-xs text-zinc-400">
+            <span>Attendance %</span>
             <CalendarCheck className="h-4 w-4 text-emerald-400" />
           </div>
           <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
-            {activeSummary?.average_working_hours ?? 0}h
+            {activeSummary?.attendance_percentage ?? presentPct}%
           </div>
           <div className="mt-1 text-[11px] text-zinc-500">
-            Excludes breaks
+            Avg {activeSummary?.average_working_hours ?? 0}h / day
           </div>
         </Card>
       </div>
@@ -692,6 +776,7 @@ export default function AttendancePage() {
         <AttendanceChartsPanel
           distribution={activeSummary.distribution}
           dailyTrend={activeSummary.daily_trend}
+          departmentComparison={activeDeptComparison}
           trendRange={trendRange}
           onTrendRangeChange={setTrendRange}
           isDemoMode={usingDemo}
@@ -702,6 +787,7 @@ export default function AttendancePage() {
       <AttendanceRecordsTable
         records={activeRecords}
         departments={activeDepartments}
+        employees={activeEmployees}
         total={isDemoMode ? demoComputed.total : liveTotal}
         page={isDemoMode ? demoComputed.safePage : page}
         pageSize={pageSize}
@@ -710,6 +796,7 @@ export default function AttendancePage() {
         isDemoMode={usingDemo}
         search={search}
         departmentFilter={departmentFilter}
+        employeeFilter={employeeFilter}
         statusFilter={statusFilter}
         startDate={activeStart}
         endDate={activeEnd}
@@ -721,6 +808,10 @@ export default function AttendancePage() {
         }}
         onDepartmentChange={(v) => {
           setDepartmentFilter(v);
+          setPage(1);
+        }}
+        onEmployeeChange={(v) => {
+          setEmployeeFilter(v);
           setPage(1);
         }}
         onStatusChange={(v) => {

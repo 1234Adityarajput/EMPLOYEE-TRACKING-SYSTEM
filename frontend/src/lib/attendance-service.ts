@@ -72,6 +72,7 @@ async function apiReq<T>(
 export interface AttendanceQueryParams {
   search?: string;
   department_id?: string;
+  employee_id?: string;
   status?: AttendanceStatus | "";
   start_date?: string;
   end_date?: string;
@@ -85,6 +86,7 @@ function buildAttendanceQs(params: AttendanceQueryParams): string {
   const qs = new URLSearchParams();
   if (params.search?.trim()) qs.set("search", params.search.trim());
   if (params.department_id) qs.set("department_id", params.department_id);
+  if (params.employee_id) qs.set("employee_id", params.employee_id);
   if (params.status) qs.set("status", params.status);
   if (params.start_date) qs.set("start_date", params.start_date);
   if (params.end_date) qs.set("end_date", params.end_date);
@@ -104,6 +106,8 @@ export const attendanceApi = {
       start_date?: string;
       end_date?: string;
       trend_range: TrendRange;
+      department_id?: string;
+      employee_id?: string;
     }
   ) => {
     const qs = new URLSearchParams({
@@ -112,10 +116,39 @@ export const attendanceApi = {
     });
     if (params.start_date) qs.set("start_date", params.start_date);
     if (params.end_date) qs.set("end_date", params.end_date);
+    if (params.department_id) qs.set("department_id", params.department_id);
+    if (params.employee_id) qs.set("employee_id", params.employee_id);
     return apiReq<AttendanceDashboardSummary>(
       `/attendance/summary?${qs.toString()}`,
       token
     );
+  },
+
+  getAnalytics: (
+    token: string,
+    params: {
+      date_range?: string;
+      start_date?: string;
+      end_date?: string;
+      department_id?: string;
+      employee_id?: string;
+    }
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.date_range) qs.set("date_range", params.date_range);
+    if (params.start_date) qs.set("start_date", params.start_date);
+    if (params.end_date) qs.set("end_date", params.end_date);
+    if (params.department_id) qs.set("department_id", params.department_id);
+    if (params.employee_id) qs.set("employee_id", params.employee_id);
+    const str = qs.toString();
+    return apiReq<{
+      department_comparison?: Array<{
+        department_id: string;
+        department_name: string;
+        employee_count: number;
+        attendance_percentage: number;
+      }>;
+    }>(`/attendance/analytics${str ? `?${str}` : ""}`, token);
   },
 
   listAttendance: (token: string, params: AttendanceQueryParams) =>

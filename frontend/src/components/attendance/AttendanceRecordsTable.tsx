@@ -17,11 +17,12 @@ import type {
   AttendanceRecordItem,
   AttendanceStatus,
 } from "@/types/attendance-management";
-import type { DepartmentRead } from "@/types/employee-management";
+import type { DepartmentRead, EmployeeListItem } from "@/types/employee-management";
 
 interface AttendanceRecordsTableProps {
   records: AttendanceRecordItem[];
   departments: DepartmentRead[];
+  employees?: EmployeeListItem[];
   total: number;
   page: number;
   pageSize: number;
@@ -30,6 +31,7 @@ interface AttendanceRecordsTableProps {
   isDemoMode: boolean;
   search: string;
   departmentFilter: string;
+  employeeFilter?: string;
   statusFilter: AttendanceStatus | "";
   startDate: string;
   endDate: string;
@@ -37,6 +39,7 @@ interface AttendanceRecordsTableProps {
   sortOrder: "asc" | "desc";
   onSearchChange: (v: string) => void;
   onDepartmentChange: (v: string) => void;
+  onEmployeeChange?: (v: string) => void;
   onStatusChange: (v: AttendanceStatus | "") => void;
   onStartDateChange: (v: string) => void;
   onEndDateChange: (v: string) => void;
@@ -55,6 +58,8 @@ const STATUS_BADGE: Record<
   half_day: { label: "Half Day", variant: "amber" },
   on_leave: { label: "On Leave", variant: "purple" },
   holiday: { label: "Holiday", variant: "neutral" },
+  weekly_off: { label: "Weekly Off", variant: "neutral" },
+  pending_verification: { label: "Pending Verif.", variant: "amber" },
 };
 
 function fmtTime(iso: string | null): string {
@@ -74,6 +79,7 @@ function fmtMinutes(mins: number): string {
 export function AttendanceRecordsTable({
   records,
   departments,
+  employees = [],
   total,
   page,
   pageSize,
@@ -82,6 +88,7 @@ export function AttendanceRecordsTable({
   isDemoMode,
   search,
   departmentFilter,
+  employeeFilter = "",
   statusFilter,
   startDate,
   endDate,
@@ -89,6 +96,7 @@ export function AttendanceRecordsTable({
   sortOrder,
   onSearchChange,
   onDepartmentChange,
+  onEmployeeChange,
   onStatusChange,
   onStartDateChange,
   onEndDateChange,
@@ -161,6 +169,22 @@ export function AttendanceRecordsTable({
               ))}
             </select>
 
+            {onEmployeeChange ? (
+              <select
+                aria-label="Filter by employee"
+                value={employeeFilter}
+                onChange={(e) => onEmployeeChange(e.target.value)}
+                className="h-8.5 max-w-[190px] rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+              >
+                <option value="">All Employees</option>
+                {employees.map((emp) => (
+                  <option key={emp.id} value={emp.id}>
+                    {emp.first_name} {emp.last_name} ({emp.employee_code})
+                  </option>
+                ))}
+              </select>
+            ) : null}
+
             <select
               aria-label="Filter by attendance status"
               value={statusFilter}
@@ -176,6 +200,8 @@ export function AttendanceRecordsTable({
               <option value="half_day">Half Day</option>
               <option value="on_leave">On Leave</option>
               <option value="holiday">Holiday</option>
+              <option value="weekly_off">Weekly Off</option>
+              <option value="pending_verification">Pending Verification</option>
             </select>
 
             <div className="flex items-center gap-1.5">
@@ -214,16 +240,19 @@ export function AttendanceRecordsTable({
                 <th className="px-4 py-3">
                   {renderSort("department", "Department")}
                 </th>
+                <th className="px-4 py-3 font-medium">Shift</th>
                 <th className="px-4 py-3">
                   {renderSort("attendance_date", "Date")}
                 </th>
                 <th className="px-4 py-3">
-                  {renderSort("check_in_at", "Check-In")}
+                  {renderSort("check_in_at", "First Login")}
                 </th>
-                <th className="px-4 py-3 font-medium">Check-Out</th>
+                <th className="px-4 py-3 font-medium">Last Logout</th>
                 <th className="px-4 py-3">
-                  {renderSort("total_working_minutes", "Working Hours")}
+                  {renderSort("total_working_minutes", "Working")}
                 </th>
+                <th className="px-4 py-3 font-medium">Active</th>
+                <th className="px-4 py-3 font-medium">Idle</th>
                 <th className="px-4 py-3 font-medium">Break</th>
                 <th className="px-4 py-3 font-medium">Late</th>
                 <th className="px-4 py-3">{renderSort("status", "Status")}</th>
@@ -234,7 +263,7 @@ export function AttendanceRecordsTable({
               {loading ? (
                 <tr>
                   <td
-                    colSpan={11}
+                    colSpan={14}
                     className="px-5 py-10 text-center text-zinc-500"
                   >
                     Loading attendance records...
@@ -243,7 +272,7 @@ export function AttendanceRecordsTable({
               ) : records.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={11}
+                    colSpan={14}
                     className="px-5 py-10 text-center text-zinc-500"
                   >
                     No attendance records match the current filters.
@@ -251,13 +280,16 @@ export function AttendanceRecordsTable({
                 </tr>
               ) : (
                 records.map((rec) => {
-                  const cfg = STATUS_BADGE[rec.status];
+                  const cfg = STATUS_BADGE[rec.status] ?? {
+                    label: rec.status,
+                    variant: "neutral" as const,
+                  };
                   return (
                     <tr key={rec.id} className="hover:bg-zinc-900/50">
                       <td className="px-5 py-3 font-medium text-zinc-100">
                         <div className="flex items-center gap-1.5">
                           <Link
-                            href={`/attendance/employees/${rec.employee_id}`}
+                            href={`/attendance/detail?employeeId=${rec.employee_id}&date=${rec.attendance_date}`}
                             className="hover:text-violet-300"
                           >
                             {rec.employee_name}
@@ -272,6 +304,11 @@ export function AttendanceRecordsTable({
                               NIGHT
                             </span>
                           ) : null}
+                          {rec.is_regularized ? (
+                            <span className="rounded bg-emerald-500/15 px-1 py-0.5 text-[9px] font-semibold text-emerald-300">
+                              REG
+                            </span>
+                          ) : null}
                         </div>
                       </td>
                       <td className="px-4 py-3 font-mono text-zinc-300">
@@ -279,6 +316,9 @@ export function AttendanceRecordsTable({
                       </td>
                       <td className="px-4 py-3 text-zinc-300">
                         {rec.department_name}
+                      </td>
+                      <td className="px-4 py-3 text-zinc-400">
+                        {rec.shift_name || rec.schedule_name || "General"}
                       </td>
                       <td className="px-4 py-3 font-mono text-zinc-300">
                         {rec.attendance_date}
@@ -291,6 +331,12 @@ export function AttendanceRecordsTable({
                       </td>
                       <td className="px-4 py-3 font-mono text-emerald-400">
                         {fmtMinutes(rec.total_working_minutes)}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-zinc-200">
+                        {fmtMinutes(rec.active_minutes ?? rec.total_working_minutes)}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-zinc-400">
+                        {fmtMinutes(rec.idle_minutes ?? 0)}
                       </td>
                       <td className="px-4 py-3 font-mono text-zinc-400">
                         {fmtMinutes(rec.break_duration_minutes)}
@@ -307,11 +353,18 @@ export function AttendanceRecordsTable({
                       </td>
                       <td className="px-5 py-3 text-right">
                         <div className="inline-flex items-center gap-1">
+                          <Link
+                            href={`/attendance/detail?employeeId=${rec.employee_id}&date=${rec.attendance_date}`}
+                            className="rounded border border-violet-500/30 bg-violet-500/10 px-2 py-1 text-[11px] font-medium text-violet-300 hover:bg-violet-500/20"
+                            title="Full Timeline & Regularization Detail"
+                          >
+                            Timeline
+                          </Link>
                           <button
                             type="button"
                             onClick={() => setInspectRecord(rec)}
                             className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
-                            title="View Attendance Details"
+                            title="Quick Inspect"
                           >
                             <Eye className="h-3.5 w-3.5" />
                           </button>
@@ -434,13 +487,22 @@ export function AttendanceRecordsTable({
             </div>
 
             <div className="flex items-center justify-between border-t border-zinc-800 px-5 py-3 text-xs">
-              <Link
-                href={`/attendance/employees/${inspectRecord.employee_id}`}
-                onClick={() => setInspectRecord(null)}
-                className="text-violet-400 hover:text-violet-300"
-              >
-                Open Full Monthly Calendar →
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  href={`/attendance/detail?employeeId=${inspectRecord.employee_id}&date=${inspectRecord.attendance_date}`}
+                  onClick={() => setInspectRecord(null)}
+                  className="font-medium text-emerald-400 hover:text-emerald-300"
+                >
+                  Open Chronological Timeline →
+                </Link>
+                <Link
+                  href={`/attendance/employees/${inspectRecord.employee_id}`}
+                  onClick={() => setInspectRecord(null)}
+                  className="text-violet-400 hover:text-violet-300"
+                >
+                  Monthly Calendar →
+                </Link>
+              </div>
               <button
                 type="button"
                 onClick={() => setInspectRecord(null)}

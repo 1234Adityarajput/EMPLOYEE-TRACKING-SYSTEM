@@ -5,10 +5,12 @@ import {
   Building2,
   Clock,
   Edit3,
+  History,
   KeyRound,
   Moon,
   Plus,
   Power,
+  Trash2,
   Users,
   WifiOff,
   X,
@@ -19,15 +21,19 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
 import { attendanceApi } from "@/lib/attendance-service";
 import { employeeApi } from "@/lib/employee-service";
+import { phase11Service } from "@/lib/phase11-service";
 import type {
   ScheduleAssignmentRead,
   ShiftAssignmentRead,
-  ShiftPayload,
   ShiftRead,
   ShiftType,
   WorkSchedulePayload,
   WorkScheduleRead,
 } from "@/types/attendance-management";
+import type {
+  ShiftAssignmentRead11,
+  ShiftRead11,
+} from "@/types/phase11";
 import type {
   DepartmentRead,
   EmployeeListItem,
@@ -70,10 +76,11 @@ export default function SchedulesAndShiftsPage() {
   const [liveSchedAssigns, setLiveSchedAssigns] = useState<
     ScheduleAssignmentRead[]
   >([]);
-  const [liveShifts, setLiveShifts] = useState<ShiftRead[]>([]);
+  const [liveShifts, setLiveShifts] = useState<ShiftRead11[]>([]);
   const [liveShiftAssigns, setLiveShiftAssigns] = useState<
-    ShiftAssignmentRead[]
+    ShiftAssignmentRead11[]
   >([]);
+  const [showShiftHistory, setShowShiftHistory] = useState(false);
   const [liveEmployees, setLiveEmployees] = useState<EmployeeListItem[]>([]);
   const [liveDepartments, setLiveDepartments] = useState<DepartmentRead[]>([]);
   const [loading, setLoading] = useState(false);
@@ -105,24 +112,40 @@ export default function SchedulesAndShiftsPage() {
 
   // Shift Modal
   const [shiftModalOpen, setShiftModalOpen] = useState(false);
-  const [editingShift, setEditingShift] = useState<ShiftRead | null>(null);
+  const [editingShift, setEditingShift] = useState<
+    (ShiftRead & Partial<ShiftRead11>) | null
+  >(null);
   const [shiftName, setShiftName] = useState("");
+  const [shiftCode, setShiftCode] = useState("");
   const [shiftType, setShiftType] = useState<ShiftType>("general");
+  const [shiftFlexible, setShiftFlexible] = useState(false);
   const [shiftStart, setShiftStart] = useState("09:00");
   const [shiftEnd, setShiftEnd] = useState("18:00");
   const [shiftBreak, setShiftBreak] = useState(45);
   const [shiftGrace, setShiftGrace] = useState(10);
+  const [shiftWeeklyOffs, setShiftWeeklyOffs] = useState<string[]>(["sat", "sun"]);
+  const [shiftDeptId, setShiftDeptId] = useState("");
+  const [shiftActive, setShiftActive] = useState(true);
   const [shiftTz, setShiftTz] = useState("UTC");
 
   // Assignment Modals
   const [assignSchedTarget, setAssignSchedTarget] =
     useState<WorkScheduleRead | null>(null);
-  const [assignShiftTarget, setAssignShiftTarget] =
-    useState<ShiftRead | null>(null);
+  const [assignShiftTarget, setAssignShiftTarget] = useState<
+    (ShiftRead & Partial<ShiftRead11>) | null
+  >(null);
+  const [assignShiftDeptTarget, setAssignShiftDeptTarget] = useState<
+    (ShiftRead & Partial<ShiftRead11>) | null
+  >(null);
   const [assignDeptModalSched, setAssignDeptModalSched] =
     useState<WorkScheduleRead | null>(null);
   const [selectedEmpIds, setSelectedEmpIds] = useState<string[]>([]);
   const [selectedDeptId, setSelectedDeptId] = useState("");
+  const [assignEffectiveFrom, setAssignEffectiveFrom] = useState(
+    new Date().toISOString().slice(0, 10)
+  );
+  const [assignEffectiveTo, setAssignEffectiveTo] = useState("");
+  const [assignNotes, setAssignNotes] = useState("");
   const [saving, setSaving] = useState(false);
 
   const backendOnline = Boolean(healthProbe?.ok);
@@ -136,8 +159,8 @@ export default function SchedulesAndShiftsPage() {
       const [s, sa, sh, sha, emps, depts] = await Promise.all([
         attendanceApi.listSchedules(authToken),
         attendanceApi.listScheduleAssignments(authToken),
-        attendanceApi.listShifts(authToken),
-        attendanceApi.listShiftAssignments(authToken),
+        phase11Service.listShifts(authToken),
+        phase11Service.listShiftAssignments(authToken, showShiftHistory),
         employeeApi.listEmployees(authToken, { page_size: 100 }),
         employeeApi.listDepartments(authToken, { page_size: 100 }),
       ]);
@@ -156,7 +179,7 @@ export default function SchedulesAndShiftsPage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, backendOnline, dbReady, pushToast]);
+  }, [authToken, backendOnline, dbReady, showShiftHistory, pushToast]);
 
   useEffect(() => {
     if (canUseLiveApi && !isDemoMode) {
@@ -170,8 +193,12 @@ export default function SchedulesAndShiftsPage() {
     : canUseLiveApi
       ? liveSchedAssigns
       : [];
-  const shifts = isDemoMode ? demoShifts : canUseLiveApi ? liveShifts : [];
-  const shiftAssignments = isDemoMode
+  const shifts: Array<ShiftRead & Partial<ShiftRead11>> = isDemoMode
+    ? demoShifts
+    : canUseLiveApi
+      ? liveShifts
+      : [];
+  const shiftAssignments: Array<ShiftAssignmentRead & Partial<ShiftAssignmentRead11>> = isDemoMode
     ? demoShiftAssignments
     : canUseLiveApi
       ? liveShiftAssigns
@@ -403,23 +430,33 @@ export default function SchedulesAndShiftsPage() {
   function openNewShift() {
     setEditingShift(null);
     setShiftName("");
+    setShiftCode("");
     setShiftType("general");
+    setShiftFlexible(false);
     setShiftStart("09:00");
     setShiftEnd("18:00");
     setShiftBreak(45);
     setShiftGrace(10);
+    setShiftWeeklyOffs(["sat", "sun"]);
+    setShiftDeptId("");
+    setShiftActive(true);
     setShiftTz("UTC");
     setShiftModalOpen(true);
   }
 
-  function openEditShift(sh: ShiftRead) {
+  function openEditShift(sh: ShiftRead & Partial<ShiftRead11>) {
     setEditingShift(sh);
     setShiftName(sh.name);
+    setShiftCode(sh.shift_code ?? "");
     setShiftType(sh.shift_type);
+    setShiftFlexible(Boolean(sh.is_flexible || sh.shift_type === "flexible"));
     setShiftStart(sh.start_time.slice(0, 5));
     setShiftEnd(sh.end_time.slice(0, 5));
     setShiftBreak(sh.break_duration_minutes);
     setShiftGrace(sh.grace_period_minutes);
+    setShiftWeeklyOffs(sh.weekly_off_days ?? ["sat", "sun"]);
+    setShiftDeptId(sh.department_id ?? "");
+    setShiftActive(sh.is_active);
     setShiftTz(sh.timezone);
     setShiftModalOpen(true);
   }
@@ -428,17 +465,22 @@ export default function SchedulesAndShiftsPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const isOvernight = shiftEnd <= shiftStart;
-      const payload: ShiftPayload = {
+      const isFlex = shiftFlexible || shiftType === "flexible";
+      const isOvernight = !isFlex && shiftEnd <= shiftStart;
+      const payload = {
         name: shiftName.trim(),
+        shift_code: shiftCode.trim() || null,
         shift_type: shiftType,
         start_time: `${shiftStart}:00`,
         end_time: `${shiftEnd}:00`,
         is_overnight: isOvernight,
+        is_flexible: isFlex,
         break_duration_minutes: Number(shiftBreak),
         grace_period_minutes: Number(shiftGrace),
+        weekly_off_days: shiftWeeklyOffs,
+        department_id: shiftDeptId || null,
         timezone: shiftTz,
-        is_active: true,
+        is_active: shiftActive,
       };
       if (isDemoMode) {
         const now = new Date().toISOString();
@@ -472,10 +514,10 @@ export default function SchedulesAndShiftsPage() {
 
       if (!authToken) return;
       if (editingShift) {
-        await attendanceApi.updateShift(authToken, editingShift.id, payload);
+        await phase11Service.updateShift(authToken, editingShift.id, payload);
         pushToast({ type: "success", title: "Shift updated" });
       } else {
-        await attendanceApi.createShift(authToken, payload);
+        await phase11Service.createShift(authToken, payload);
         pushToast({ type: "success", title: "Shift created" });
       }
       setShiftModalOpen(false);
@@ -491,11 +533,31 @@ export default function SchedulesAndShiftsPage() {
     }
   }
 
+  async function handleDeleteShift(sh: ShiftRead & Partial<ShiftRead11>) {
+    if (isDemoMode) {
+      setDemoShifts((prev) => prev.filter((x) => x.id !== sh.id));
+      pushToast({ type: "success", title: "Shift deleted (Demo)" });
+      return;
+    }
+    if (!authToken) return;
+    try {
+      await phase11Service.deleteShift(authToken, sh.id);
+      pushToast({ type: "success", title: "Unused shift deleted" });
+      await fetchLive();
+    } catch (err) {
+      pushToast({
+        type: "error",
+        title: "Cannot delete shift",
+        message: err instanceof Error ? err.message : undefined,
+      });
+    }
+  }
+
   async function handleAssignShiftEmployees() {
     if (!assignShiftTarget || selectedEmpIds.length === 0) return;
     setSaving(true);
     try {
-      const today = new Date().toISOString().slice(0, 10);
+      const effFrom = assignEffectiveFrom || new Date().toISOString().slice(0, 10);
       if (isDemoMode) {
         const newRows: ShiftAssignmentRead[] = selectedEmpIds.map((eid) => {
           const emp = employees.find((e) => e.id === eid)!;
@@ -509,8 +571,8 @@ export default function SchedulesAndShiftsPage() {
             shift_name: assignShiftTarget.name,
             shift_type: assignShiftTarget.shift_type,
             is_overnight: assignShiftTarget.is_overnight,
-            effective_from: today,
-            effective_to: null,
+            effective_from: effFrom,
+            effective_to: assignEffectiveTo || null,
             is_active: true,
           };
         });
@@ -528,15 +590,53 @@ export default function SchedulesAndShiftsPage() {
       }
 
       if (!authToken) return;
-      await attendanceApi.assignShiftToEmployees(
-        authToken,
-        assignShiftTarget.id,
-        { employee_ids: selectedEmpIds, effective_from: today }
-      );
+      await phase11Service.assignShift(authToken, {
+        shift_id: assignShiftTarget.id,
+        employee_ids: selectedEmpIds,
+        effective_from: effFrom,
+        effective_to: assignEffectiveTo || null,
+        notes: assignNotes.trim() || null,
+      });
       pushToast({ type: "success", title: "Shift assignments updated" });
       setAssignShiftTarget(null);
       setSelectedEmpIds([]);
+      setAssignEffectiveTo("");
+      setAssignNotes("");
       await fetchLive();
+    } catch (err) {
+      pushToast({
+        type: "error",
+        title: "Shift assignment failed",
+        message: err instanceof Error ? err.message : undefined,
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleAssignShiftDepartment() {
+    if (!assignShiftDeptTarget || !selectedDeptId || !authToken) return;
+    setSaving(true);
+    try {
+      await phase11Service.assignShift(authToken, {
+        shift_id: assignShiftDeptTarget.id,
+        department_id: selectedDeptId,
+        effective_from:
+          assignEffectiveFrom || new Date().toISOString().slice(0, 10),
+        effective_to: assignEffectiveTo || null,
+        notes: assignNotes.trim() || null,
+      });
+      pushToast({ type: "success", title: "Shift assigned to department" });
+      setAssignShiftDeptTarget(null);
+      setAssignEffectiveTo("");
+      setAssignNotes("");
+      await fetchLive();
+    } catch (err) {
+      pushToast({
+        type: "error",
+        title: "Department shift assignment failed",
+        message: err instanceof Error ? err.message : undefined,
+      });
     } finally {
       setSaving(false);
     }
@@ -820,7 +920,13 @@ export default function SchedulesAndShiftsPage() {
                       <h2 className="text-sm font-semibold text-zinc-100">
                         {sh.name}
                       </h2>
+                      {sh.shift_code ? (
+                        <Badge variant="neutral">{sh.shift_code}</Badge>
+                      ) : null}
                       <Badge variant="purple">{sh.shift_type}</Badge>
+                      {sh.is_flexible || sh.shift_type === "flexible" ? (
+                        <Badge variant="emerald">Flexible</Badge>
+                      ) : null}
                       {sh.is_overnight ? (
                         <Badge variant="amber">
                           <Moon className="h-3 w-3" />
@@ -830,35 +936,81 @@ export default function SchedulesAndShiftsPage() {
                     </div>
                     <p className="mt-1 font-mono text-xs text-zinc-400">
                       {sh.start_time.slice(0, 5)} → {sh.end_time.slice(0, 5)} ·{" "}
-                      {sh.timezone} · {sh.grace_period_minutes}m grace
+                      {sh.timezone} · {sh.grace_period_minutes}m grace ·{" "}
+                      {sh.assigned_employees_count} assigned
+                    </p>
+                    <p className="mt-1 text-[11px] text-zinc-500">
+                      Dept: {sh.department_name || "All Departments"} · Off:{" "}
+                      {(sh.weekly_off_days && sh.weekly_off_days.length > 0
+                        ? sh.weekly_off_days
+                        : ["sat", "sun"]
+                      )
+                        .map((d) => d.toUpperCase())
+                        .join(", ")}
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openEditShift(sh)}
-                    className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
-                    title="Edit Shift"
-                  >
-                    <Edit3 className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => openEditShift(sh)}
+                      className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                      title="Edit Shift"
+                    >
+                      <Edit3 className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteShift(sh)}
+                      className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                      title="Delete Unused Shift"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-3 text-xs">
                   <span className="text-zinc-500">
-                    Break: {sh.break_duration_minutes}m
+                    Break: {sh.break_duration_minutes}m · Status:{" "}
+                    {sh.is_active ? "Active" : "Inactive"}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedEmpIds([]);
-                      setAssignShiftTarget(sh);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
-                  >
-                    <Users className="h-3.5 w-3.5 text-violet-400" />
-                    <span>Assign / Change Shift</span>
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedEmpIds([]);
+                        setAssignEffectiveFrom(
+                          new Date().toISOString().slice(0, 10)
+                        );
+                        setAssignEffectiveTo("");
+                        setAssignNotes("");
+                        setAssignShiftTarget(sh);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                    >
+                      <Users className="h-3.5 w-3.5 text-violet-400" />
+                      <span>Bulk Assign</span>
+                    </button>
+                    {!isDemoMode ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDeptId(departments[0]?.id ?? "");
+                          setAssignEffectiveFrom(
+                            new Date().toISOString().slice(0, 10)
+                          );
+                          setAssignEffectiveTo("");
+                          setAssignNotes("");
+                          setAssignShiftDeptTarget(sh);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                      >
+                        <Building2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <span>Dept Assign</span>
+                      </button>
+                    ) : null}
+                  </div>
                 </div>
               </Card>
             ))}
@@ -866,8 +1018,30 @@ export default function SchedulesAndShiftsPage() {
 
           <Card>
             <CardHeader
-              title="Active Shift Assignments"
-              subtitle="Current shifts including overnight operations."
+              title={
+                showShiftHistory
+                  ? "Shift Assignment History"
+                  : "Active Shift Assignments"
+              }
+              subtitle="Current & scheduled shift assignments without overwriting historical attendance."
+              action={
+                !isDemoMode ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowShiftHistory((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
+                      showShiftHistory
+                        ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
+                        : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900"
+                    }`}
+                  >
+                    <History className="h-3.5 w-3.5" />
+                    <span>
+                      {showShiftHistory ? "Showing All History" : "Show History"}
+                    </span>
+                  </button>
+                ) : undefined
+              }
             />
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
@@ -877,7 +1051,9 @@ export default function SchedulesAndShiftsPage() {
                     <th className="px-4 py-3 font-medium">Department</th>
                     <th className="px-4 py-3 font-medium">Shift</th>
                     <th className="px-4 py-3 font-medium">Type</th>
-                    <th className="px-5 py-3 font-medium">Effective From</th>
+                    <th className="px-4 py-3 font-medium">Effective From</th>
+                    <th className="px-4 py-3 font-medium">Effective Until</th>
+                    <th className="px-5 py-3 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-800/60">
@@ -894,6 +1070,11 @@ export default function SchedulesAndShiftsPage() {
                       </td>
                       <td className="px-4 py-3 text-zinc-100">
                         {a.shift_name}{" "}
+                        {a.shift_code ? (
+                          <span className="font-mono text-[10px] text-zinc-500">
+                            [{a.shift_code}]
+                          </span>
+                        ) : null}{" "}
                         {a.is_overnight ? (
                           <Badge variant="amber">Overnight</Badge>
                         ) : null}
@@ -901,8 +1082,16 @@ export default function SchedulesAndShiftsPage() {
                       <td className="px-4 py-3 capitalize text-zinc-400">
                         {a.shift_type}
                       </td>
-                      <td className="px-5 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-zinc-400">
                         {a.effective_from}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-zinc-500">
+                        {a.effective_to || "Ongoing"}
+                      </td>
+                      <td className="px-5 py-3">
+                        <Badge variant={a.is_active ? "emerald" : "neutral"}>
+                          {a.is_active ? "Active" : "Historical"}
+                        </Badge>
                       </td>
                     </tr>
                   ))}
@@ -1117,17 +1306,31 @@ export default function SchedulesAndShiftsPage() {
             </div>
             <form
               onSubmit={(e) => void saveShift(e)}
-              className="space-y-4 p-5 text-xs"
+              className="max-h-[82vh] space-y-4 overflow-y-auto p-5 text-xs"
             >
-              <div>
-                <label className="mb-1 block text-zinc-300">Shift Name *</label>
-                <input
-                  type="text"
-                  required
-                  value={shiftName}
-                  onChange={(e) => setShiftName(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
-                />
+              <div className="grid grid-cols-3 gap-3">
+                <div className="col-span-2">
+                  <label className="mb-1 block text-zinc-300">
+                    Shift Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shiftName}
+                    onChange={(e) => setShiftName(e.target.value)}
+                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-zinc-300">Shift Code</label>
+                  <input
+                    type="text"
+                    value={shiftCode}
+                    onChange={(e) => setShiftCode(e.target.value)}
+                    placeholder="GEN-01"
+                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -1135,13 +1338,18 @@ export default function SchedulesAndShiftsPage() {
                   <label className="mb-1 block text-zinc-300">Shift Type</label>
                   <select
                     value={shiftType}
-                    onChange={(e) => setShiftType(e.target.value as ShiftType)}
+                    onChange={(e) => {
+                      const val = e.target.value as ShiftType;
+                      setShiftType(val);
+                      if (val === "flexible") setShiftFlexible(true);
+                    }}
                     className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
                   >
                     <option value="general">General Shift</option>
                     <option value="morning">Morning Shift</option>
                     <option value="evening">Evening Shift</option>
                     <option value="night">Night Shift</option>
+                    <option value="flexible">Flexible Shift</option>
                     <option value="custom">Custom Shift</option>
                   </select>
                 </div>
@@ -1200,7 +1408,78 @@ export default function SchedulesAndShiftsPage() {
                 </div>
               </div>
 
-              {shiftEnd <= shiftStart ? (
+              <div>
+                <label className="mb-1 block text-zinc-300">
+                  Applicable Department
+                </label>
+                <select
+                  value={shiftDeptId}
+                  onChange={(e) => setShiftDeptId(e.target.value)}
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                >
+                  <option value="">Organization-Wide</option>
+                  {departments.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block font-medium text-zinc-300">
+                  Weekly Off Days
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {ALL_WEEKDAYS.map(([code, lbl]) => {
+                    const active = shiftWeeklyOffs.includes(code);
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() =>
+                          setShiftWeeklyOffs((prev) =>
+                            active
+                              ? prev.filter((d) => d !== code)
+                              : [...prev, code]
+                          )
+                        }
+                        className={`rounded border px-2 py-1 font-medium ${
+                          active
+                            ? "border-amber-500/50 bg-amber-500/20 text-amber-200"
+                            : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-5">
+                <label className="inline-flex items-center gap-2 text-zinc-300">
+                  <input
+                    type="checkbox"
+                    checked={shiftFlexible || shiftType === "flexible"}
+                    onChange={(e) => setShiftFlexible(e.target.checked)}
+                    className="h-4 w-4 accent-violet-500"
+                  />
+                  <span>Flexible Start/End (Duration-Based)</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-zinc-300">
+                  <input
+                    type="checkbox"
+                    checked={shiftActive}
+                    onChange={(e) => setShiftActive(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-500"
+                  />
+                  <span>Shift Active</span>
+                </label>
+              </div>
+
+              {!(shiftFlexible || shiftType === "flexible") &&
+              shiftEnd <= shiftStart ? (
                 <div className="rounded border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-amber-200">
                   Overnight shift detected: end time crosses midnight into the
                   following day.
@@ -1251,6 +1530,41 @@ export default function SchedulesAndShiftsPage() {
               </button>
             </div>
             <div className="max-h-72 space-y-2 overflow-y-auto p-5 text-xs">
+              {assignShiftTarget ? (
+                <div className="mb-3 space-y-2 rounded border border-zinc-800 bg-zinc-950/80 p-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] text-zinc-400">
+                        Effective From *
+                      </label>
+                      <input
+                        type="date"
+                        value={assignEffectiveFrom}
+                        onChange={(e) => setAssignEffectiveFrom(e.target.value)}
+                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-zinc-100"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] text-zinc-400">
+                        Effective Until (Optional)
+                      </label>
+                      <input
+                        type="date"
+                        value={assignEffectiveTo}
+                        onChange={(e) => setAssignEffectiveTo(e.target.value)}
+                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-zinc-100"
+                      />
+                    </div>
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Schedule change notes (optional)"
+                    value={assignNotes}
+                    onChange={(e) => setAssignNotes(e.target.value)}
+                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-100"
+                  />
+                </div>
+              ) : null}
               {employees.map((emp) => {
                 const checked = selectedEmpIds.includes(emp.id);
                 return (
@@ -1304,6 +1618,83 @@ export default function SchedulesAndShiftsPage() {
                 className="rounded-md bg-violet-600 px-3.5 py-1.5 font-medium text-white disabled:opacity-40"
               >
                 Assign ({selectedEmpIds.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Assign Shift to Department Modal */}
+      {assignShiftDeptTarget ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
+            <h3 className="text-sm font-semibold text-zinc-100">
+              Assign {assignShiftDeptTarget.name} to Department
+            </h3>
+            <div className="mt-4 space-y-3">
+              <div>
+                <label className="mb-1 block text-zinc-300">Department</label>
+                <select
+                  value={selectedDeptId}
+                  onChange={(e) => setSelectedDeptId(e.target.value)}
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                >
+                  {departments.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="mb-1 block text-zinc-300">
+                    Effective From
+                  </label>
+                  <input
+                    type="date"
+                    value={assignEffectiveFrom}
+                    onChange={(e) => setAssignEffectiveFrom(e.target.value)}
+                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-zinc-300">
+                    Effective Until
+                  </label>
+                  <input
+                    type="date"
+                    value={assignEffectiveTo}
+                    onChange={(e) => setAssignEffectiveTo(e.target.value)}
+                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="mb-1 block text-zinc-300">Notes</label>
+                <input
+                  type="text"
+                  value={assignNotes}
+                  onChange={(e) => setAssignNotes(e.target.value)}
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                />
+              </div>
+            </div>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setAssignShiftDeptTarget(null)}
+                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={saving || !selectedDeptId}
+                onClick={() => void handleAssignShiftDepartment()}
+                className="rounded-md bg-violet-600 px-3.5 py-1.5 font-medium text-white"
+              >
+                {saving ? "Assigning..." : "Assign Department"}
               </button>
             </div>
           </div>

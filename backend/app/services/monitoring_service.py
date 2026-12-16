@@ -340,6 +340,26 @@ def sweep_expired_heartbeats(
                     "connection_status": EmployeeDeviceConnectionStatus.OFFLINE.value,
                 }
             )
+            from app.models.phase12_notifications_alerts import AlertEventCategory
+            from app.services.phase12_service import trigger_operational_alert
+
+            emp_obj = db.scalar(select(Employee).where(Employee.id == live.employee_id))
+            if emp_obj is not None:
+                trigger_operational_alert(
+                    db,
+                    event_category=AlertEventCategory.AGENT_OFFLINE,
+                    title=f"Tracking Agent Disconnected ({emp_obj.first_name} {emp_obj.last_name})",
+                    description=(
+                        f"Workstation agent for {emp_obj.first_name} {emp_obj.last_name} "
+                        f"({emp_obj.employee_code}) stopped sending heartbeats within timeout window."
+                    ),
+                    employee=emp_obj,
+                    device_id=live.current_device_id,
+                    work_session_id=live.current_session_id,
+                    related_entity_type="device",
+                    related_entity_id=str(live.current_device_id) if live.current_device_id else None,
+                    commit=False,
+                )
 
     if changes:
         db.commit()

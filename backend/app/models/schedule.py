@@ -23,6 +23,7 @@ class ShiftType(str, enum.Enum):
     MORNING = "morning"
     EVENING = "evening"
     NIGHT = "night"
+    FLEXIBLE = "flexible"
     CUSTOM = "custom"
 
 
@@ -88,6 +89,7 @@ class Shift(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "shifts"
 
     name: Mapped[str] = mapped_column(String(120), unique=True, index=True, nullable=False)
+    shift_code: Mapped[str | None] = mapped_column(String(32), unique=True, index=True, nullable=True)
     shift_type: Mapped[ShiftType] = mapped_column(
         Enum(ShiftType, name="shift_type", native_enum=False),
         default=ShiftType.GENERAL,
@@ -96,11 +98,23 @@ class Shift(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     start_time: Mapped[time] = mapped_column(Time, nullable=False)
     end_time: Mapped[time] = mapped_column(Time, nullable=False)
     is_overnight: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_flexible: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     break_duration_minutes: Mapped[int] = mapped_column(Integer, default=45, nullable=False)
     grace_period_minutes: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
+    weekly_off_days: Mapped[list[str]] = mapped_column(
+        JSON,
+        default=lambda: ["sat", "sun"],
+        nullable=False,
+    )
+    department_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("departments.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
     timezone: Mapped[str] = mapped_column(String(64), default="UTC", nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
+    department = relationship("Department")
     employee_assignments = relationship(
         "EmployeeShiftAssignment",
         back_populates="shift",
@@ -126,6 +140,12 @@ class EmployeeShiftAssignment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     effective_from: Mapped[date] = mapped_column(Date, nullable=False)
     effective_to: Mapped[date | None] = mapped_column(Date, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    assigned_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    notes: Mapped[str | None] = mapped_column(String(250), nullable=True)
 
     employee = relationship("Employee")
     shift = relationship("Shift", back_populates="employee_assignments")
+    assigned_by = relationship("User")

@@ -114,10 +114,13 @@ export function Sidebar({
                 <nav className="space-y-0.5">
                   {items.map((item) => {
                     const Icon = item.icon;
-                    const isActive =
-                      item.href === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(item.href);
+                    const bestHref =
+                      SIDEBAR_NAV_ITEMS.filter((nav) =>
+                        nav.href === "/"
+                          ? pathname === "/"
+                          : pathname === nav.href || pathname.startsWith(`${nav.href}/`)
+                      ).sort((a, b) => b.href.length - a.href.length)[0]?.href ?? "/";
+                    const isActive = item.href === bestHref;
 
                     return (
                       <Link

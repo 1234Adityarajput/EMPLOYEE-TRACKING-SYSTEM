@@ -98,9 +98,12 @@ export interface NotificationItem {
   title: string;
   description: string;
   severity: "info" | "warning" | "critical";
+  category?: string;
   timestampLabel: string;
   read: boolean;
   targetHref: string;
+  isMandatory?: boolean;
+  isDemo?: boolean;
 }
 
 export interface ScreenshotAuditItem {

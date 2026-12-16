@@ -4,7 +4,9 @@ export type AttendanceStatus =
   | "late"
   | "half_day"
   | "on_leave"
-  | "holiday";
+  | "holiday"
+  | "weekly_off"
+  | "pending_verification";
 
 export type DatePreset =
   | "today"
@@ -15,10 +17,10 @@ export type DatePreset =
 
 export type TrendRange = "7d" | "30d" | "90d";
 
-export type ShiftType = "general" | "morning" | "evening" | "night" | "custom";
+export type ShiftType = "general" | "morning" | "evening" | "night" | "flexible" | "custom";
 export type HolidayType = "public" | "company" | "regional" | "optional";
-export type LeaveType = "casual" | "sick" | "paid" | "unpaid" | "other";
-export type LeaveApprovalStatus = "pending" | "approved" | "rejected";
+export type LeaveType = "casual" | "sick" | "earned" | "paid" | "unpaid" | "emergency" | "other";
+export type LeaveApprovalStatus = "pending" | "approved" | "rejected" | "info_requested" | "cancelled";
 
 export interface AttendanceDistribution {
   present: number;
@@ -27,6 +29,8 @@ export interface AttendanceDistribution {
   on_leave: number;
   half_day: number;
   holiday: number;
+  weekly_off?: number;
+  pending_verification?: number;
 }
 
 export interface DailyAttendanceTrendPoint {
@@ -39,6 +43,13 @@ export interface DailyAttendanceTrendPoint {
   attendance_percentage: number;
 }
 
+export interface DepartmentAttendanceComparisonItem {
+  department_id: string;
+  department_name: string;
+  employee_count: number;
+  attendance_percentage: number;
+}
+
 export interface AttendanceDashboardSummary {
   total_employees: number;
   present_today: number;
@@ -46,6 +57,9 @@ export interface AttendanceDashboardSummary {
   late_arrivals: number;
   on_leave: number;
   half_day: number;
+  weekly_off?: number;
+  pending_verification?: number;
+  attendance_percentage?: number;
   average_working_hours: number;
   distribution: AttendanceDistribution;
   daily_trend: DailyAttendanceTrendPoint[];
@@ -62,12 +76,17 @@ export interface AttendanceRecordItem {
   check_in_at: string | null;
   check_out_at: string | null;
   total_working_minutes: number;
+  active_minutes?: number;
+  idle_minutes?: number;
   break_duration_minutes: number;
   late_duration_minutes: number;
+  early_departure_minutes?: number;
   status: AttendanceStatus;
   schedule_name: string | null;
   shift_name: string | null;
   is_overnight: boolean;
+  is_verified?: boolean;
+  is_regularized?: boolean;
   notes: string | null;
   is_demo?: boolean;
 }

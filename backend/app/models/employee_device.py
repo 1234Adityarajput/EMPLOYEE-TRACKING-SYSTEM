@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
@@ -18,6 +18,8 @@ class EmployeeDeviceRegistrationStatus(str, enum.Enum):
     ACTIVE = "active"
     PENDING = "pending"
     REVOKED = "revoked"
+    DISABLED = "disabled"
+    REJECTED = "rejected"
 
 
 class EmployeeDevice(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -42,6 +44,20 @@ class EmployeeDevice(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     last_seen_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    last_sync_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    registered_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    update_required: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    approved_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    approved_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    rejected_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     connection_status: Mapped[EmployeeDeviceConnectionStatus] = mapped_column(
         Enum(
             EmployeeDeviceConnectionStatus,

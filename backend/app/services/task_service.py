@@ -128,22 +128,27 @@ def create_notification_once(
 ) -> None:
     if recipient_user_id is None:
         return
-    if dedup_key:
-        existing = db.scalar(
-            select(AppNotification.id).where(AppNotification.dedup_key == dedup_key)
-        )
-        if existing is not None:
-            return
-    db.add(
-        AppNotification(
-            recipient_user_id=recipient_user_id,
-            employee_id=employee_id,
-            task_id=task_id,
-            category=category,
-            title=title[:160],
-            message=message[:400],
-            dedup_key=dedup_key[:160] if dedup_key else None,
-        )
+    from app.services.phase12_service import (
+        dispatch_notification,
+        is_task_event_enabled_for_org,
+    )
+
+    if category.value.startswith(("task_", "project_", "deadline_")) and not is_task_event_enabled_for_org(
+        db, category.value
+    ):
+        return
+
+    dispatch_notification(
+        db,
+        recipient_user_id=recipient_user_id,
+        category=category,
+        title=title,
+        message=message,
+        employee_id=employee_id,
+        task_id=task_id,
+        related_entity_type="task" if task_id else None,
+        related_entity_id=str(task_id) if task_id else None,
+        dedup_key=dedup_key,
     )
 
 
@@ -324,6 +329,17 @@ def create_project(
                 assigned_at=now,
             )
         )
+        mem_emp = db.scalar(select(Employee).where(Employee.id == eid))
+        mem_uid = _employee_user_id(db, mem_emp)
+        create_notification_once(
+            db,
+            recipient_user_id=mem_uid,
+            employee_id=eid,
+            category=NotificationCategory.PROJECT_ASSIGNED,
+            title=f"Project Assigned: {p.code}",
+            message=f"You were added to project '{p.name}'.",
+            dedup_key=f"proj_assign:{p.id}:{eid}:{int(now.timestamp())}",
+        )
     db.commit()
     return get_project_detail(db, p.id).project
 
@@ -348,6 +364,7 @@ def update_project(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         )
 
+    prev_status = p.status
     for field in (
         "name",
         "description",
@@ -362,6 +379,21 @@ def update_project(
         val = getattr(payload, field)
         if val is not None:
             setattr(p, field, val.strip() if isinstance(val, str) else val)
+
+    if payload.status is not None and payload.status != prev_status:
+        now = datetime.now(UTC)
+        for m in p.members:
+            mem_emp = db.scalar(select(Employee).where(Employee.id == m.employee_id))
+            mem_uid = _employee_user_id(db, mem_emp)
+            create_notification_once(
+                db,
+                recipient_user_id=mem_uid,
+                employee_id=m.employee_id,
+                category=NotificationCategory.PROJECT_STATUS_CHANGED,
+                title=f"Project Status Changed: {p.code}",
+                message=f"Project '{p.name}' moved from {prev_status.value} to {p.status.value}.",
+                dedup_key=f"proj_status:{p.id}:{p.status.value}:{m.employee_id}:{int(now.timestamp())}",
+            )
 
     if payload.assigned_employee_ids is not None:
         existing_map = {m.employee_id: m for m in p.members}
@@ -620,6 +652,7 @@ def update_task(
         )
 
     prev_emp_id = task.assigned_employee_id
+    prev_priority = task.priority
     for field in (
         "title",
         "description",
@@ -638,6 +671,19 @@ def update_task(
         val = getattr(payload, field)
         if val is not None:
             setattr(task, field, val.strip() if isinstance(val, str) else val)
+
+    if payload.priority is not None and payload.priority != prev_priority and task.assigned_employee:
+        emp_uid = _employee_user_id(db, task.assigned_employee)
+        create_notification_once(
+            db,
+            recipient_user_id=emp_uid,
+            employee_id=task.assigned_employee_id,
+            task_id=task.id,
+            category=NotificationCategory.TASK_PRIORITY_CHANGED,
+            title=f"Priority Updated: {task.task_code}",
+            message=f"'{task.title}' priority changed from {prev_priority.value} to {task.priority.value}.",
+            dedup_key=f"task_prio:{task.id}:{task.priority.value}:{int(datetime.now(UTC).timestamp())}",
+        )
 
     if (
         payload.assigned_employee_id is not None

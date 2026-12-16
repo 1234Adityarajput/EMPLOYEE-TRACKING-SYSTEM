@@ -27,6 +27,8 @@ class AttendanceStatus(str, enum.Enum):
     HALF_DAY = "half_day"
     ON_LEAVE = "on_leave"
     HOLIDAY = "holiday"
+    WEEKLY_OFF = "weekly_off"
+    PENDING_VERIFICATION = "pending_verification"
 
 
 class HolidayType(str, enum.Enum):
@@ -39,8 +41,10 @@ class HolidayType(str, enum.Enum):
 class LeaveType(str, enum.Enum):
     CASUAL = "casual"
     SICK = "sick"
+    EARNED = "earned"
     PAID = "paid"
     UNPAID = "unpaid"
+    EMERGENCY = "emergency"
     OTHER = "other"
 
 
@@ -48,6 +52,8 @@ class LeaveApprovalStatus(str, enum.Enum):
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"
+    INFO_REQUESTED = "info_requested"
+    CANCELLED = "cancelled"
 
 
 class Attendance(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -75,8 +81,11 @@ class Attendance(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         DateTime(timezone=True), nullable=True
     )
     total_working_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    active_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    idle_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     break_duration_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     late_duration_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    early_departure_minutes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     status: Mapped[AttendanceStatus] = mapped_column(
         Enum(AttendanceStatus, name="attendance_status", native_enum=False),
         default=AttendanceStatus.PRESENT,
@@ -85,6 +94,8 @@ class Attendance(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     schedule_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     shift_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     is_overnight: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_verified: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    is_regularized: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     employee = relationship("Employee")
@@ -129,10 +140,19 @@ class LeaveRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         Enum(LeaveType, name="leave_type", native_enum=False),
         nullable=False,
     )
+    leave_type_config_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("leave_types.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
     start_date: Mapped[date] = mapped_column(Date, index=True, nullable=False)
     end_date: Mapped[date] = mapped_column(Date, index=True, nullable=False)
     number_of_days: Mapped[float] = mapped_column(Float, nullable=False)
+    is_half_day: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    half_day_session: Mapped[str | None] = mapped_column(String(20), nullable=True)
     reason: Mapped[str] = mapped_column(Text, nullable=False)
+    attachment_key: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    attachment_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     request_date: Mapped[date] = mapped_column(Date, nullable=False)
     approval_status: Mapped[LeaveApprovalStatus] = mapped_column(
         Enum(LeaveApprovalStatus, name="leave_approval_status", native_enum=False),
@@ -141,6 +161,7 @@ class LeaveRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         nullable=False,
     )
     admin_comments: Mapped[str | None] = mapped_column(Text, nullable=True)
+    info_requested_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     reviewed_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
@@ -148,6 +169,15 @@ class LeaveRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     reviewed_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    cancelled_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     employee = relationship("Employee")
     reviewed_by = relationship("User")
+    leave_type_config = relationship("LeaveTypeConfig")
+    approvals = relationship(
+        "LeaveApproval",
+        back_populates="leave_request",
+        cascade="all, delete-orphan",
+    )

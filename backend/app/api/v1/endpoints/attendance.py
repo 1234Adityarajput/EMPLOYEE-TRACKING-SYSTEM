@@ -5,13 +5,13 @@ import math
 import uuid
 from datetime import UTC, date, datetime, timedelta
 
-from fastapi import APIRouter, Depends, Query
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, File, Query, UploadFile, status
+from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
-from app.api.deps import require_roles
+from app.api.deps import get_current_user, require_roles
 from app.core.exceptions import (
     AppException,
     DatabaseUnavailableError,
@@ -26,6 +26,10 @@ from app.models.attendance import (
 )
 from app.models.department import Department
 from app.models.employee import Employee
+from app.models.phase11_attendance_leave import (
+    AttendanceCorrectionRequest,
+    CorrectionStatus,
+)
 from app.models.user import User, UserRole
 from app.schemas.attendance import (
     AttendanceCalendarDay,
@@ -39,10 +43,46 @@ from app.schemas.attendance import (
     EmployeeAttendanceHistoryResponse,
     EmployeeAttendanceHistorySummary,
 )
+from app.schemas.common import MessageResponse
+from app.schemas.phase11_attendance_leave import (
+    AttendanceAuditLogRead,
+    AttendanceCorrectionCreate,
+    AttendanceCorrectionDecision,
+    AttendanceCorrectionRead,
+    AttendanceDetailViewResponse,
+    AttendanceDirectCorrectionRequest,
+    AttendancePolicyCreate,
+    AttendancePolicyRead,
+    AttendancePolicyUpdate,
+    WeeklyOffConfigCreate,
+    WeeklyOffConfigRead,
+)
 from app.services.attendance_calculator import (
     find_applicable_holiday,
     find_approved_leave,
     recalculate_attendance_for_employee_date,
+)
+from app.services.phase11_service import (
+    _safe_doc_path,
+    apply_direct_attendance_correction,
+    create_attendance_policy,
+    create_weekly_off_config,
+    decide_correction_request,
+    delete_attendance_policy,
+    delete_weekly_off_config,
+    get_attendance_detail_view,
+    list_attendance_audit_logs,
+    list_attendance_policies,
+    list_correction_requests,
+    list_weekly_off_configs,
+    submit_correction_request,
+    update_attendance_policy,
+    upload_correction_attachment,
+)
+from app.services.productivity_engine import (
+    assert_employee_access,
+    build_attendance_report,
+    resolve_access_scope,
 )
 
 router = APIRouter(prefix="/attendance", tags=["Attendance"])
@@ -62,12 +102,17 @@ def _to_attendance_read(att: Attendance) -> AttendanceRecordRead:
         check_in_at=att.check_in_at,
         check_out_at=att.check_out_at,
         total_working_minutes=att.total_working_minutes,
+        active_minutes=getattr(att, "active_minutes", 0),
+        idle_minutes=getattr(att, "idle_minutes", 0),
         break_duration_minutes=att.break_duration_minutes,
         late_duration_minutes=att.late_duration_minutes,
+        early_departure_minutes=getattr(att, "early_departure_minutes", 0),
         status=att.status,
         schedule_name=att.schedule_name,
         shift_name=att.shift_name,
         is_overnight=att.is_overnight,
+        is_verified=getattr(att, "is_verified", True),
+        is_regularized=getattr(att, "is_regularized", False),
         notes=att.notes,
     )
 
@@ -134,6 +179,8 @@ def get_attendance_summary(
     start_date: date | None = Query(default=None),
     end_date: date | None = Query(default=None),
     trend_range: str = Query(default="7d", pattern="^(7d|30d|90d)$"),
+    department_id: uuid.UUID | None = Query(default=None),
+    employee_id: uuid.UUID | None = Query(default=None),
     _: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
     db: Session = Depends(get_db),
 ) -> AttendanceDashboardSummary:
@@ -143,21 +190,30 @@ def get_attendance_summary(
     trend_start = trend_end - timedelta(days=trend_days - 1)
 
     try:
-        total_employees = int(
-            db.scalar(
-                select(func.count())
-                .select_from(Employee)
-                .where(Employee.is_account_active.is_(True))
-            )
-            or 0
+        emp_count_stmt = (
+            select(func.count())
+            .select_from(Employee)
+            .where(Employee.is_account_active.is_(True))
         )
+        if department_id is not None:
+            emp_count_stmt = emp_count_stmt.where(Employee.department_id == department_id)
+        if employee_id is not None:
+            emp_count_stmt = emp_count_stmt.where(Employee.id == employee_id)
+        total_employees = int(db.scalar(emp_count_stmt) or 0)
 
-        records = db.scalars(
-            select(Attendance).where(
+        rec_stmt = (
+            select(Attendance)
+            .join(Employee, Attendance.employee_id == Employee.id)
+            .where(
                 Attendance.attendance_date >= range_start,
                 Attendance.attendance_date <= range_end,
             )
-        ).all()
+        )
+        if department_id is not None:
+            rec_stmt = rec_stmt.where(Employee.department_id == department_id)
+        if employee_id is not None:
+            rec_stmt = rec_stmt.where(Attendance.employee_id == employee_id)
+        records = db.scalars(rec_stmt).all()
 
         present = sum(1 for r in records if r.status == AttendanceStatus.PRESENT)
         late = sum(1 for r in records if r.status == AttendanceStatus.LATE)
@@ -165,6 +221,18 @@ def get_attendance_summary(
         on_leave = sum(1 for r in records if r.status == AttendanceStatus.ON_LEAVE)
         half_day = sum(1 for r in records if r.status == AttendanceStatus.HALF_DAY)
         holiday = sum(1 for r in records if r.status == AttendanceStatus.HOLIDAY)
+        weekly_off = sum(1 for r in records if r.status == AttendanceStatus.WEEKLY_OFF)
+        pending_verif = sum(
+            1 for r in records if r.status == AttendanceStatus.PENDING_VERIFICATION
+        )
+
+        pres_units = present + late + 0.5 * half_day
+        sched_denom = present + late + half_day + absent
+        att_pct = (
+            round((pres_units / sched_denom) * 100.0, 1)
+            if sched_denom > 0
+            else 0.0
+        )
 
         worked_minutes = [
             r.total_working_minutes for r in records if r.total_working_minutes > 0
@@ -175,13 +243,19 @@ def get_attendance_summary(
             else 0.0
         )
 
-        # Build daily trend buckets
-        trend_records = db.scalars(
-            select(Attendance).where(
+        trend_stmt = (
+            select(Attendance)
+            .join(Employee, Attendance.employee_id == Employee.id)
+            .where(
                 Attendance.attendance_date >= trend_start,
                 Attendance.attendance_date <= trend_end,
             )
-        ).all()
+        )
+        if department_id is not None:
+            trend_stmt = trend_stmt.where(Employee.department_id == department_id)
+        if employee_id is not None:
+            trend_stmt = trend_stmt.where(Attendance.employee_id == employee_id)
+        trend_records = db.scalars(trend_stmt).all()
 
         by_day: dict[date, list[Attendance]] = {}
         for rec in trend_records:
@@ -226,6 +300,9 @@ def get_attendance_summary(
         late_arrivals=late,
         on_leave=on_leave,
         half_day=half_day,
+        weekly_off=weekly_off,
+        pending_verification=pending_verif,
+        attendance_percentage=att_pct,
         average_working_hours=avg_hours,
         distribution=AttendanceDistribution(
             present=present,
@@ -234,6 +311,8 @@ def get_attendance_summary(
             on_leave=on_leave,
             half_day=half_day,
             holiday=holiday,
+            weekly_off=weekly_off,
+            pending_verification=pending_verif,
         ),
         daily_trend=trend_points,
     )
@@ -645,3 +724,372 @@ def get_employee_attendance_by_date(
         ) from exc
 
     return _to_attendance_read(rec)
+
+
+# ==================== PHASE 11: ANALYTICS, POLICIES, REGULARIZATION & SELF-SERVICE ====================
+
+
+@router.get(
+    "/analytics",
+    summary="Department-Wise & Monthly Attendance Analytics",
+)
+def get_attendance_analytics(
+    date_range: str = Query(default="30d"),
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    department_id: uuid.UUID | None = Query(default=None),
+    employee_id: uuid.UUID | None = Query(default=None),
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+):
+    scope = resolve_access_scope(db, current_user)
+    preset = date_range if date_range in ("today", "yesterday", "7d", "30d", "this_month", "previous_month", "custom") else "30d"
+    return build_attendance_report(
+        db,
+        scope,
+        date_range=preset,  # type: ignore[arg-type]
+        start_date=start_date,
+        end_date=end_date,
+        department_id=department_id,
+        employee_id=employee_id,
+    )
+
+
+@router.get(
+    "/my",
+    response_model=EmployeeAttendanceHistoryResponse,
+    summary="Employee Self-Service: My Attendance History",
+)
+def get_my_attendance(
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> EmployeeAttendanceHistoryResponse:
+    scope = resolve_access_scope(db, current_user)
+    if scope.self_employee_id is None:
+        raise NotFoundError("No employee profile linked to your user account.")
+    emp = db.scalar(
+        select(Employee)
+        .where(Employee.id == scope.self_employee_id)
+        .options(selectinload(Employee.department))
+    )
+    if emp is None:
+        raise NotFoundError("Employee profile not found.")
+    stmt = (
+        select(Attendance)
+        .where(Attendance.employee_id == emp.id)
+        .options(selectinload(Attendance.employee).selectinload(Employee.department))
+    )
+    if start_date is not None:
+        stmt = stmt.where(Attendance.attendance_date >= start_date)
+    if end_date is not None:
+        stmt = stmt.where(Attendance.attendance_date <= end_date)
+    records = list(db.scalars(stmt.order_by(Attendance.attendance_date.desc())).all())
+    return EmployeeAttendanceHistoryResponse(
+        summary=_build_employee_history_summary(emp, records),
+        records=[_to_attendance_read(r) for r in records],
+    )
+
+
+@router.get(
+    "/policies",
+    response_model=list[AttendancePolicyRead],
+    summary="List Configurable Attendance Rules & Policies",
+)
+def api_list_attendance_policies(
+    _: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> list[AttendancePolicyRead]:
+    return list_attendance_policies(db)
+
+
+@router.post(
+    "/policies",
+    response_model=AttendancePolicyRead,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create Attendance Policy",
+)
+def api_create_attendance_policy(
+    payload: AttendancePolicyCreate,
+    current_user: User = Depends(require_roles(UserRole.ADMIN)),
+    db: Session = Depends(get_db),
+) -> AttendancePolicyRead:
+    return create_attendance_policy(db, payload, actor=current_user)
+
+
+@router.put(
+    "/policies/{policy_id}",
+    response_model=AttendancePolicyRead,
+    summary="Update Attendance Policy",
+)
+def api_update_attendance_policy(
+    policy_id: uuid.UUID,
+    payload: AttendancePolicyUpdate,
+    current_user: User = Depends(require_roles(UserRole.ADMIN)),
+    db: Session = Depends(get_db),
+) -> AttendancePolicyRead:
+    return update_attendance_policy(db, policy_id, payload, actor=current_user)
+
+
+@router.delete(
+    "/policies/{policy_id}",
+    response_model=MessageResponse,
+    summary="Delete Attendance Policy",
+)
+def api_delete_attendance_policy(
+    policy_id: uuid.UUID,
+    current_user: User = Depends(require_roles(UserRole.ADMIN)),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    delete_attendance_policy(db, policy_id, actor=current_user)
+    return MessageResponse(message="Attendance policy deleted.")
+
+
+@router.get(
+    "/weekly-offs",
+    response_model=list[WeeklyOffConfigRead],
+    summary="List Weekly Off Configurations",
+)
+def api_list_weekly_offs(
+    _: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[WeeklyOffConfigRead]:
+    return list_weekly_off_configs(db)
+
+
+@router.post(
+    "/weekly-offs",
+    response_model=WeeklyOffConfigRead,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create Weekly Off Configuration",
+)
+def api_create_weekly_off(
+    payload: WeeklyOffConfigCreate,
+    current_user: User = Depends(require_roles(UserRole.ADMIN)),
+    db: Session = Depends(get_db),
+) -> WeeklyOffConfigRead:
+    return create_weekly_off_config(db, payload, actor=current_user)
+
+
+@router.delete(
+    "/weekly-offs/{config_id}",
+    response_model=MessageResponse,
+    summary="Delete Weekly Off Configuration",
+)
+def api_delete_weekly_off(
+    config_id: uuid.UUID,
+    current_user: User = Depends(require_roles(UserRole.ADMIN)),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    delete_weekly_off_config(db, config_id, actor=current_user)
+    return MessageResponse(message="Weekly off configuration deleted.")
+
+
+@router.get(
+    "/corrections",
+    response_model=list[AttendanceCorrectionRead],
+    summary="List Attendance Correction / Regularization Requests",
+)
+def api_list_corrections(
+    status_filter: CorrectionStatus | None = Query(default=None, alias="status"),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[AttendanceCorrectionRead]:
+    scope = resolve_access_scope(db, current_user)
+    return list_correction_requests(db, scope, status_filter=status_filter)
+
+
+@router.post(
+    "/corrections",
+    response_model=AttendanceCorrectionRead,
+    status_code=status.HTTP_201_CREATED,
+    summary="Submit Attendance Correction Request",
+)
+def api_submit_correction(
+    payload: AttendanceCorrectionCreate,
+    employee_id: uuid.UUID | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> AttendanceCorrectionRead:
+    scope = resolve_access_scope(db, current_user)
+    return submit_correction_request(
+        db, scope, payload, actor=current_user, employee_id=employee_id
+    )
+
+
+@router.post(
+    "/corrections/{request_id}/attachment",
+    response_model=AttendanceCorrectionRead,
+    summary="Upload Supporting Attachment for Attendance Correction",
+)
+async def api_upload_correction_attachment(
+    request_id: uuid.UUID,
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> AttendanceCorrectionRead:
+    scope = resolve_access_scope(db, current_user)
+    return await upload_correction_attachment(db, scope, request_id, file)
+
+
+@router.get(
+    "/corrections/{request_id}/attachment",
+    summary="Download Attendance Correction Attachment (Protected)",
+)
+def api_download_correction_attachment(
+    request_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> FileResponse:
+    scope = resolve_access_scope(db, current_user)
+    req = db.scalar(
+        select(AttendanceCorrectionRequest).where(AttendanceCorrectionRequest.id == request_id)
+    )
+    if req is None or not req.attachment_key:
+        raise NotFoundError("Correction attachment not found.")
+    assert_employee_access(scope, req.employee_id)
+    path = _safe_doc_path("attendance_corrections", req.attachment_key)
+    if not path.exists():
+        raise NotFoundError("Attachment file missing on storage.")
+    return FileResponse(path=str(path), filename=req.attachment_name or "correction_attachment")
+
+
+@router.put(
+    "/corrections/{request_id}/approve",
+    response_model=AttendanceCorrectionRead,
+    summary="Approve Attendance Correction Request",
+)
+def api_approve_correction(
+    request_id: uuid.UUID,
+    payload: AttendanceCorrectionDecision,
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> AttendanceCorrectionRead:
+    scope = resolve_access_scope(db, current_user)
+    return decide_correction_request(db, scope, request_id, True, payload, actor=current_user)
+
+
+@router.put(
+    "/corrections/{request_id}/reject",
+    response_model=AttendanceCorrectionRead,
+    summary="Reject Attendance Correction Request",
+)
+def api_reject_correction(
+    request_id: uuid.UUID,
+    payload: AttendanceCorrectionDecision,
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> AttendanceCorrectionRead:
+    scope = resolve_access_scope(db, current_user)
+    return decide_correction_request(db, scope, request_id, False, payload, actor=current_user)
+
+
+@router.get(
+    "/audit-logs",
+    response_model=list[AttendanceAuditLogRead],
+    summary="List Attendance & Regularization Audit Logs",
+)
+def api_list_attendance_audit_logs(
+    limit: int = Query(default=100, ge=1, le=500),
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> list[AttendanceAuditLogRead]:
+    scope = resolve_access_scope(db, current_user)
+    return list_attendance_audit_logs(db, scope, limit=limit)
+
+
+@router.put(
+    "/{attendance_id}/correction",
+    response_model=AttendanceRecordRead,
+    summary="Direct Audited Regularization of an Attendance Record",
+)
+def api_direct_attendance_correction(
+    attendance_id: uuid.UUID,
+    payload: AttendanceDirectCorrectionRequest,
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> AttendanceRecordRead:
+    scope = resolve_access_scope(db, current_user)
+    updated = apply_direct_attendance_correction(
+        db, scope, attendance_id, payload, actor=current_user
+    )
+    loaded = db.scalar(
+        select(Attendance)
+        .where(Attendance.id == updated.id)
+        .options(selectinload(Attendance.employee).selectinload(Employee.department))
+    )
+    return _to_attendance_read(loaded or updated)
+
+
+@router.get(
+    "/{employee_id}/detail",
+    response_model=AttendanceDetailViewResponse,
+    summary="Detailed Employee Attendance View & Chronological Timeline",
+)
+def api_get_attendance_detail_view(
+    employee_id: uuid.UUID,
+    target_date: date = Query(default_factory=lambda: datetime.now(UTC).date()),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> AttendanceDetailViewResponse:
+    scope = resolve_access_scope(db, current_user)
+    return get_attendance_detail_view(db, scope, employee_id, target_date)
+
+
+@router.get(
+    "/{employee_id}/history",
+    response_model=EmployeeAttendanceHistoryResponse,
+    summary="Get Employee Attendance History (Alias)",
+)
+def api_get_employee_attendance_history_alias(
+    employee_id: uuid.UUID,
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> EmployeeAttendanceHistoryResponse:
+    scope = resolve_access_scope(db, current_user)
+    assert_employee_access(scope, employee_id)
+    emp = db.scalar(
+        select(Employee)
+        .where(Employee.id == employee_id)
+        .options(selectinload(Employee.department))
+    )
+    if emp is None:
+        raise NotFoundError("Employee not found.")
+    stmt = (
+        select(Attendance)
+        .where(Attendance.employee_id == employee_id)
+        .options(selectinload(Attendance.employee).selectinload(Employee.department))
+    )
+    if start_date is not None:
+        stmt = stmt.where(Attendance.attendance_date >= start_date)
+    if end_date is not None:
+        stmt = stmt.where(Attendance.attendance_date <= end_date)
+    records = list(db.scalars(stmt.order_by(Attendance.attendance_date.desc())).all())
+    return EmployeeAttendanceHistoryResponse(
+        summary=_build_employee_history_summary(emp, records),
+        records=[_to_attendance_read(r) for r in records],
+    )
+
+
+@router.get(
+    "/{employee_id}",
+    response_model=EmployeeAttendanceHistoryResponse,
+    summary="Get Employee Attendance Overview & Records",
+)
+def api_get_employee_attendance(
+    employee_id: uuid.UUID,
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> EmployeeAttendanceHistoryResponse:
+    return api_get_employee_attendance_history_alias(
+        employee_id=employee_id,
+        start_date=start_date,
+        end_date=end_date,
+        current_user=current_user,
+        db=db,
+    )

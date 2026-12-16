@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -12,6 +13,7 @@ import { AdminAuthModal } from "@/components/auth/AdminAuthModal";
 import type { LatencySample } from "@/components/charts/TelemetryChart";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
+import { useToast } from "@/components/ui/ToastProvider";
 import { apiClient } from "@/lib/api-client";
 import {
   buildDemoAttendanceRecords,
@@ -27,11 +29,14 @@ import {
   DEMO_MANAGED_EMPLOYEES,
 } from "@/lib/employee-demo-data";
 import {
+  buildNotificationsWsUrl,
+  phase12Service,
+} from "@/lib/phase12-service";
+import {
   DEMO_MILESTONES,
   DEMO_PROJECTS,
   DEMO_TASKS,
 } from "@/lib/task-demo-data";
-import { taskService } from "@/lib/task-service";
 import { workforceService } from "@/lib/workforce-service";
 import type {
   HealthResponse,
@@ -49,8 +54,8 @@ import type {
   WorkScheduleRead,
 } from "@/types/attendance-management";
 import type { NotificationItem } from "@/types/dashboard";
+import type { NotificationRead12 } from "@/types/phase12";
 import type {
-  AppNotificationRead,
   ProjectMilestoneRead,
   ProjectRead,
   TaskSummaryRead,
@@ -104,21 +109,18 @@ interface SystemTelemetryContextValue {
   setDemoTasks: React.Dispatch<React.SetStateAction<TaskSummaryRead[]>>;
   demoMilestones: ProjectMilestoneRead[];
   setDemoMilestones: React.Dispatch<React.SetStateAction<ProjectMilestoneRead[]>>;
+  notifications: NotificationItem[];
+  wsNotifStatus: "connected" | "reconnecting" | "offline";
   refreshNotifications: () => Promise<void>;
 }
 
-function mapAppNotification(n: AppNotificationRead): NotificationItem {
-  const severity: NotificationItem["severity"] =
-    n.category === "task_overdue" || n.category === "task_rejected"
-      ? "critical"
-      : n.category === "deadline_upcoming" || n.category === "task_submitted"
-        ? "warning"
-        : "info";
+function mapNotification12(n: NotificationRead12): NotificationItem {
   return {
     id: n.id,
     title: n.title,
     description: n.message,
-    severity,
+    severity: n.priority ?? "info",
+    category: n.category,
     timestampLabel: new Date(n.created_at).toLocaleString([], {
       month: "short",
       day: "numeric",
@@ -126,7 +128,9 @@ function mapAppNotification(n: AppNotificationRead): NotificationItem {
       minute: "2-digit",
     }),
     read: n.is_read,
-    targetHref: n.task_id ? `/tasks?taskId=${n.task_id}` : "/tasks",
+    targetHref: n.action_url || (n.task_id ? `/tasks?taskId=${n.task_id}` : "/notifications"),
+    isMandatory: n.is_mandatory,
+    isDemo: false,
   };
 }
 
@@ -151,6 +155,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     useState<ProbeResult<SystemFoundationResponse> | null>(null);
   const [latencyHistory, setLatencyHistory] = useState<LatencySample[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [wsNotifStatus, setWsNotifStatus] = useState<
+    "connected" | "reconnecting" | "offline"
+  >("offline");
+  const seenNotifIdsRef = useRef<Set<string>>(new Set());
+  const { pushToast } = useToast();
 
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<UserRead | null>(null);
@@ -185,34 +194,38 @@ export function AppShell({ children }: { children: ReactNode }) {
     useState<ProjectMilestoneRead[]>(DEMO_MILESTONES);
 
   const refreshNotifications = useCallback(async () => {
-    if (!authToken) return;
-    try {
-      const liveNotifs = await taskService.listNotifications(authToken, 30);
-      setNotifications(liveNotifs.items.map(mapAppNotification));
-    } catch {
-      // keep existing notifications if endpoint unreachable
+    if (isDemoMode) {
+      const demo = await workforceService.getNotifications();
+      setNotifications(demo.data.map((d) => ({ ...d, isDemo: true })));
+      return;
     }
-  }, [authToken]);
+    if (!authToken) {
+      setNotifications([]);
+      return;
+    }
+    try {
+      const liveNotifs = await phase12Service.listNotifications(authToken, {
+        scope_mode: "personal",
+        page: 1,
+        page_size: 30,
+      });
+      const mapped = liveNotifs.items.map(mapNotification12);
+      mapped.forEach((m) => seenNotifIdsRef.current.add(m.id));
+      setNotifications(mapped);
+    } catch {
+      // preserve current list on transient network glitch
+    }
+  }, [authToken, isDemoMode]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const [health, foundation, notifs] = await Promise.all([
+    const [health, foundation] = await Promise.all([
       workforceService.getBackendHealth(),
       workforceService.getSystemFoundation(),
-      workforceService.getNotifications(),
     ]);
     setHealthProbe(health);
     setFoundationProbe(foundation);
-    if (authToken) {
-      try {
-        const liveNotifs = await taskService.listNotifications(authToken, 30);
-        setNotifications(liveNotifs.items.map(mapAppNotification));
-      } catch {
-        setNotifications((prev) => (prev.length > 0 ? prev : notifs.data));
-      }
-    } else {
-      setNotifications((prev) => (prev.length > 0 ? prev : notifs.data));
-    }
+    await refreshNotifications();
     setLatencyHistory((prev) => {
       const nextPoint: LatencySample = {
         timestamp: new Date().toLocaleTimeString([], {
@@ -226,13 +239,118 @@ export function AppShell({ children }: { children: ReactNode }) {
       return [...prev.slice(-11), nextPoint];
     });
     setLoading(false);
-  }, [authToken]);
+  }, [refreshNotifications]);
 
   useEffect(() => {
-    if (authToken) {
-      void refreshNotifications();
+    void refreshNotifications();
+  }, [authToken, isDemoMode, refreshNotifications]);
+
+  // Authenticated WebSocket Real-Time Notification Delivery + Controlled Fallback Polling
+  useEffect(() => {
+    if (!authToken || isDemoMode) {
+      setWsNotifStatus("offline");
+      return;
     }
-  }, [authToken, refreshNotifications]);
+
+    let closed = false;
+    let ws: WebSocket | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let pingTimer: ReturnType<typeof setInterval> | null = null;
+    let fallbackPollTimer: ReturnType<typeof setInterval> | null = null;
+    let backoffMs = 2000;
+
+    const connectWs = () => {
+      if (closed) return;
+      try {
+        ws = new WebSocket(buildNotificationsWsUrl(authToken));
+      } catch {
+        setWsNotifStatus("reconnecting");
+        return;
+      }
+
+      ws.onopen = () => {
+        if (closed) return;
+        backoffMs = 2000;
+        setWsNotifStatus("connected");
+        pingTimer = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: "ping" }));
+          }
+        }, 25000);
+      };
+
+      ws.onmessage = (evt) => {
+        try {
+          const msg = JSON.parse(evt.data as string) as {
+            event?: string;
+            data?: Record<string, unknown>;
+          };
+          if (msg.event === "notification_created" && msg.data) {
+            const id = String(msg.data.id ?? "");
+            if (id && !seenNotifIdsRef.current.has(id)) {
+              seenNotifIdsRef.current.add(id);
+              const prio = (msg.data.priority as NotificationItem["severity"]) || "info";
+              const incoming: NotificationItem = {
+                id,
+                title: String(msg.data.title ?? "New Notification"),
+                description: String(msg.data.message ?? ""),
+                severity: prio,
+                category: String(msg.data.category ?? "system"),
+                timestampLabel: "Just now",
+                read: false,
+                targetHref: String(msg.data.action_url ?? "/notifications"),
+                isDemo: false,
+              };
+              setNotifications((prev) => [incoming, ...prev.slice(0, 29)]);
+              pushToast({
+                type: prio === "critical" ? "error" : "info",
+                title: incoming.title,
+                message: incoming.description,
+              });
+            }
+          } else if (
+            msg.event === "notification_read" ||
+            msg.event === "notifications_read_all" ||
+            msg.event === "alert_triggered" ||
+            msg.event === "alert_updated"
+          ) {
+            void refreshNotifications();
+          }
+        } catch {
+          // ignore malformed frames
+        }
+      };
+
+      ws.onclose = () => {
+        if (pingTimer) clearInterval(pingTimer);
+        if (closed) return;
+        setWsNotifStatus("reconnecting");
+        reconnectTimer = setTimeout(connectWs, backoffMs);
+        backoffMs = Math.min(30000, backoffMs * 2);
+      };
+
+      ws.onerror = () => {
+        ws?.close();
+      };
+    };
+
+    connectWs();
+
+    // Controlled polling fallback strictly when WS is not connected
+    fallbackPollTimer = setInterval(() => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        void refreshNotifications();
+      }
+    }, 30000);
+
+    return () => {
+      closed = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      if (pingTimer) clearInterval(pingTimer);
+      if (fallbackPollTimer) clearInterval(fallbackPollTimer);
+      ws?.close();
+    };
+  }, [authToken, isDemoMode, pushToast, refreshNotifications]);
 
   useEffect(() => {
     void refresh();
@@ -268,7 +386,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         prev.map((item) => (item.id === id ? { ...item, read: true } : item))
       );
       if (authToken && !isDemoMode) {
-        void taskService.markNotificationRead(authToken, id).catch(() => {});
+        void phase12Service.markRead(authToken, id).catch(() => {});
       }
     },
     [authToken, isDemoMode]
@@ -277,9 +395,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const handleMarkAllNotificationsRead = useCallback(() => {
     setNotifications((prev) => prev.map((item) => ({ ...item, read: true })));
     if (authToken && !isDemoMode) {
-      void taskService.markAllNotificationsRead(authToken).catch(() => {});
+      void phase12Service.markAllRead(authToken).catch(() => {});
     }
   }, [authToken, isDemoMode]);
+
+  const handleDeleteNotification = useCallback(
+    (id: string) => {
+      setNotifications((prev) => prev.filter((item) => item.id !== id));
+      if (authToken && !isDemoMode) {
+        void phase12Service.deleteNotification(authToken, id).catch(() => {
+          void refreshNotifications();
+        });
+      }
+    },
+    [authToken, isDemoMode, refreshNotifications]
+  );
 
   return (
     <SystemTelemetryContext.Provider
@@ -319,6 +449,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         setDemoTasks,
         demoMilestones,
         setDemoMilestones,
+        notifications,
+        wsNotifStatus,
         refreshNotifications,
       }}
     >
@@ -336,8 +468,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             loading={loading}
             onRefresh={() => void refresh()}
             notifications={notifications}
+            isDemoMode={isDemoMode}
+            wsNotifStatus={wsNotifStatus}
             onMarkNotificationRead={handleMarkNotificationRead}
             onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+            onDeleteNotification={handleDeleteNotification}
             currentUser={currentUser}
             onOpenAuthModal={() => setAuthModalOpen(true)}
             onSignOut={signOut}

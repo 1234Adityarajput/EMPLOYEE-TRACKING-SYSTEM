@@ -100,12 +100,16 @@ class ScheduleAssignmentRead(BaseModel):
 
 class ShiftBase(BaseModel):
     name: str = Field(min_length=2, max_length=120)
+    shift_code: str | None = Field(default=None, max_length=32)
     shift_type: ShiftType = ShiftType.GENERAL
     start_time: time
     end_time: time
     is_overnight: bool | None = None
+    is_flexible: bool = False
     break_duration_minutes: int = Field(default=45, ge=0, le=240)
     grace_period_minutes: int = Field(default=10, ge=0, le=120)
+    weekly_off_days: list[str] = Field(default_factory=lambda: ["sat", "sun"])
+    department_id: uuid.UUID | None = None
     timezone: str = Field(default="UTC", min_length=2, max_length=64)
     is_active: bool = True
 
@@ -116,12 +120,16 @@ class ShiftCreate(ShiftBase):
 
 class ShiftUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=120)
+    shift_code: str | None = Field(default=None, max_length=32)
     shift_type: ShiftType | None = None
     start_time: time | None = None
     end_time: time | None = None
     is_overnight: bool | None = None
+    is_flexible: bool | None = None
     break_duration_minutes: int | None = Field(default=None, ge=0, le=240)
     grace_period_minutes: int | None = Field(default=None, ge=0, le=120)
+    weekly_off_days: list[str] | None = None
+    department_id: uuid.UUID | None = None
     timezone: str | None = Field(default=None, min_length=2, max_length=64)
     is_active: bool | None = None
 
@@ -131,12 +139,17 @@ class ShiftRead(BaseModel):
 
     id: uuid.UUID
     name: str
+    shift_code: str | None = None
     shift_type: ShiftType
     start_time: time
     end_time: time
     is_overnight: bool
+    is_flexible: bool = False
     break_duration_minutes: int
     grace_period_minutes: int
+    weekly_off_days: list[str] = Field(default_factory=lambda: ["sat", "sun"])
+    department_id: uuid.UUID | None = None
+    department_name: str | None = None
     timezone: str
     is_active: bool
     assigned_employees_count: int = 0
@@ -148,6 +161,16 @@ class AssignShiftEmployeesRequest(BaseModel):
     employee_ids: list[uuid.UUID] = Field(min_length=1)
     effective_from: date
     effective_to: date | None = None
+    notes: str | None = Field(default=None, max_length=250)
+
+
+class ShiftAssignGenericRequest(BaseModel):
+    shift_id: uuid.UUID
+    employee_ids: list[uuid.UUID] = Field(default_factory=list)
+    department_id: uuid.UUID | None = None
+    effective_from: date
+    effective_to: date | None = None
+    notes: str | None = Field(default=None, max_length=250)
 
 
 class ShiftAssignmentRead(BaseModel):
@@ -158,8 +181,13 @@ class ShiftAssignmentRead(BaseModel):
     department_name: str
     shift_id: uuid.UUID
     shift_name: str
+    shift_code: str | None = None
     shift_type: ShiftType
+    start_time: time | None = None
+    end_time: time | None = None
     is_overnight: bool
+    is_flexible: bool = False
     effective_from: date
     effective_to: date | None
     is_active: bool
+    notes: str | None = None

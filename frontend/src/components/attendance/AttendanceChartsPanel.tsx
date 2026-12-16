@@ -6,12 +6,14 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import type {
   AttendanceDistribution,
   DailyAttendanceTrendPoint,
+  DepartmentAttendanceComparisonItem,
   TrendRange,
 } from "@/types/attendance-management";
 
 interface AttendanceChartsPanelProps {
   distribution: AttendanceDistribution;
   dailyTrend: DailyAttendanceTrendPoint[];
+  departmentComparison?: DepartmentAttendanceComparisonItem[];
   trendRange: TrendRange;
   onTrendRangeChange: (range: TrendRange) => void;
   isDemoMode: boolean;
@@ -20,6 +22,7 @@ interface AttendanceChartsPanelProps {
 export function AttendanceChartsPanel({
   distribution,
   dailyTrend,
+  departmentComparison = [],
   trendRange,
   onTrendRangeChange,
   isDemoMode,
@@ -380,6 +383,49 @@ export function AttendanceChartsPanel({
           </div>
         </div>
       </Card>
+      {/* Department-Wise Attendance Comparison */}
+      {departmentComparison.length > 0 ? (
+        <Card className="xl:col-span-3">
+          <CardHeader
+            title="Department-Wise Attendance Comparison"
+            subtitle="Attendance rate across departments in the selected period."
+            action={
+              <Badge variant={isDemoMode ? "amber" : "emerald"}>
+                {isDemoMode ? "DEMO" : "LIVE"}
+              </Badge>
+            }
+          />
+          <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            {departmentComparison.map((dept) => (
+              <div
+                key={dept.department_id}
+                className="rounded-md border border-zinc-800/80 bg-zinc-950/60 p-3 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-medium text-zinc-200">
+                    {dept.department_name}
+                  </span>
+                  <span className="font-mono font-semibold text-emerald-400">
+                    {dept.attendance_percentage}%
+                  </span>
+                </div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-900">
+                  <div
+                    className="h-full rounded-full bg-violet-500 transition-all"
+                    style={{
+                      width: `${Math.min(100, Math.max(0, dept.attendance_percentage))}%`,
+                    }}
+                  />
+                </div>
+                <div className="mt-1.5 text-[11px] text-zinc-500">
+                  {dept.employee_count} active employee
+                  {dept.employee_count === 1 ? "" : "s"}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      ) : null}
     </div>
   );
 }

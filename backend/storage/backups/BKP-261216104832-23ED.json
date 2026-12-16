@@ -1,0 +1,45 @@
+{
+  "backup_code": "BKP-261216104832-23ED",
+  "created_at": "2026-12-16T10:48:32.168065+00:00",
+  "created_by": "root13@example.com",
+  "counts": {
+    "users": 2,
+    "employees": 0,
+    "departments": 0,
+    "devices": 0,
+    "work_sessions": 0,
+    "attendance": 0
+  },
+  "organization_settings": {
+    "id": "263b6dd8-1254-4e62-9483-1aa81dbcfa33",
+    "organization_name": "Workforce360 Enterprise",
+    "company_logo_url": null,
+    "official_email": null,
+    "contact_number": null,
+    "address": null,
+    "website": null,
+    "timezone": "UTC",
+    "date_format": "YYYY-MM-DD",
+    "time_format": "24h",
+    "week_start_day": "mon",
+    "default_working_days_json": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "default_daily_hours": 8.0,
+    "default_shift_name": "General Shift",
+    "default_break_minutes": 45,
+    "default_idle_threshold_seconds": 300,
+    "require_device_approval": false,
+    "password_min_length": 8,
+    "password_require_special": true,
+    "max_failed_login_attempts": 5,
+    "lockout_duration_minutes": 15,
+    "session_expiration_minutes": 60,
+    "allow_optional_2fa": true,
+    "updated_at": "2026-12-16T10:48:29"
+  }
+}

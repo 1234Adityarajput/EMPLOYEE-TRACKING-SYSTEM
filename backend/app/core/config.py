@@ -47,6 +47,14 @@ class Settings(BaseSettings):
     HEARTBEAT_TIMEOUT_SECONDS: int = 90
     DEFAULT_IDLE_THRESHOLD_SECONDS: int = 300
 
+    # Optional SMTP Configuration for Scheduled Report Delivery
+    SMTP_HOST: str | None = None
+    SMTP_PORT: int = 587
+    SMTP_USERNAME: str | None = None
+    SMTP_PASSWORD: str | None = None
+    SMTP_FROM_EMAIL: str | None = None
+    SMTP_USE_TLS: bool = True
+
     @field_validator("SECRET_KEY")
     @classmethod
     def validate_secret_key(cls, value: str) -> str:

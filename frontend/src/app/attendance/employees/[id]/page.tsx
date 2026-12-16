@@ -26,6 +26,8 @@ const STATUS_COLORS: Record<AttendanceStatus, string> = {
   half_day: "border-orange-500/40 bg-orange-500/15 text-orange-300",
   on_leave: "border-violet-500/40 bg-violet-500/15 text-violet-300",
   holiday: "border-zinc-700 bg-zinc-800/70 text-zinc-200",
+  weekly_off: "border-zinc-800 bg-zinc-900/60 text-zinc-400",
+  pending_verification: "border-amber-500/30 bg-amber-500/10 text-amber-200",
 };
 
 const STATUS_LABEL: Record<AttendanceStatus, string> = {
@@ -35,6 +37,8 @@ const STATUS_LABEL: Record<AttendanceStatus, string> = {
   half_day: "Half Day",
   on_leave: "On Leave",
   holiday: "Holiday",
+  weekly_off: "Weekly Off",
+  pending_verification: "Pending Verif.",
 };
 
 function fmtTime(iso: string | null): string {

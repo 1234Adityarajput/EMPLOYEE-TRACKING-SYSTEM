@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
-from app.api.deps import require_roles
+from app.api.deps import get_current_user, require_roles
 from app.core.exceptions import DatabaseUnavailableError, NotFoundError
 from app.db.session import get_db
 from app.models.attendance import Holiday, HolidayType
@@ -43,7 +43,7 @@ def list_holidays(
     month: int | None = Query(default=None, ge=1, le=12),
     holiday_type: HolidayType | None = Query(default=None),
     department_id: uuid.UUID | None = Query(default=None),
-    _: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    _: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> list[HolidayRead]:
     try:
@@ -87,7 +87,7 @@ def list_holidays(
 )
 def create_holiday(
     payload: HolidayCreate,
-    _: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    _: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> HolidayRead:
     try:
@@ -130,6 +130,20 @@ def create_holiday(
     return _to_holiday_read(hol)
 
 
+@router.put(
+    "/{holiday_id}",
+    response_model=HolidayRead,
+    summary="Update Holiday (PUT)",
+)
+def put_holiday(
+    holiday_id: uuid.UUID,
+    payload: HolidayUpdate,
+    current_user: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    db: Session = Depends(get_db),
+) -> HolidayRead:
+    return update_holiday(holiday_id=holiday_id, payload=payload, _=current_user, db=db)
+
+
 @router.patch(
     "/{holiday_id}",
     response_model=HolidayRead,
@@ -138,7 +152,7 @@ def create_holiday(
 def update_holiday(
     holiday_id: uuid.UUID,
     payload: HolidayUpdate,
-    _: User = Depends(require_roles(UserRole.ADMIN, UserRole.MANAGER)),
+    _: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> HolidayRead:
     try:

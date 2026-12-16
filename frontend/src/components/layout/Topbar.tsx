@@ -4,17 +4,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  AlertTriangle,
   Bell,
   Calendar,
   Check,
   ChevronDown,
+  Clock,
+  FolderKanban,
   KeyRound,
+  Laptop,
   LogOut,
   Menu,
   RefreshCw,
   Search,
   Settings,
   ShieldCheck,
+  Trash2,
   UserCircle2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -29,8 +34,11 @@ interface TopbarProps {
   loading: boolean;
   onRefresh: () => void;
   notifications: NotificationItem[];
+  isDemoMode?: boolean;
+  wsNotifStatus?: "connected" | "reconnecting" | "offline";
   onMarkNotificationRead: (id: string) => void;
   onMarkAllNotificationsRead: () => void;
+  onDeleteNotification?: (id: string) => void;
   currentUser: UserRead | null;
   onOpenAuthModal: () => void;
   onSignOut: () => void;
@@ -42,8 +50,11 @@ export function Topbar({
   loading,
   onRefresh,
   notifications,
+  isDemoMode = false,
+  wsNotifStatus = "offline",
   onMarkNotificationRead,
   onMarkAllNotificationsRead,
+  onDeleteNotification,
   currentUser,
   onOpenAuthModal,
   onSignOut,
@@ -309,64 +320,148 @@ export function Topbar({
           </button>
 
           {notifOpen ? (
-            <div className="absolute right-0 mt-2 w-80 rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
+            <div className="absolute right-0 mt-2 w-96 rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
               <div className="flex items-center justify-between border-b border-zinc-800 px-3.5 py-2.5">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-zinc-100">
-                    Notifications
+                    Notification Center
                   </span>
-                  <Badge variant="amber">DEMO</Badge>
+                  {isDemoMode ? (
+                    <Badge variant="amber">DEMO</Badge>
+                  ) : currentUser ? (
+                    <Badge
+                      variant={
+                        wsNotifStatus === "connected" ? "emerald" : "purple"
+                      }
+                    >
+                      {wsNotifStatus === "connected" ? "LIVE WS" : "LIVE SYNC"}
+                    </Badge>
+                  ) : (
+                    <Badge variant="neutral">SIGN IN</Badge>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={onMarkAllNotificationsRead}
-                  className="inline-flex items-center gap-1 text-[11px] text-violet-400 hover:text-violet-300"
-                >
-                  <Check className="h-3 w-3" />
-                  <span>Mark all read</span>
-                </button>
-              </div>
-
-              <div className="max-h-72 divide-y divide-zinc-800/70 overflow-y-auto">
-                {notifications.map((item) => (
+                {notifications.length > 0 ? (
                   <button
-                    key={item.id}
                     type="button"
-                    onClick={() => {
-                      onMarkNotificationRead(item.id);
-                      setNotifOpen(false);
-                      router.push(item.targetHref);
-                    }}
-                    className={`w-full px-3.5 py-2.5 text-left transition-colors hover:bg-zinc-900/70 ${
-                      !item.read ? "bg-violet-500/5" : ""
-                    }`}
+                    onClick={onMarkAllNotificationsRead}
+                    className="inline-flex items-center gap-1 text-[11px] text-violet-400 hover:text-violet-300"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-xs font-medium text-zinc-100">
-                        {item.title}
-                      </span>
-                      {!item.read ? (
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
-                      ) : null}
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-zinc-400">
-                      {item.description}
-                    </p>
-                    <span className="mt-1 block text-[10px] text-zinc-500">
-                      {item.timestampLabel}
-                    </span>
+                    <Check className="h-3 w-3" />
+                    <span>Mark all read</span>
                   </button>
-                ))}
+                ) : null}
               </div>
 
-              <div className="border-t border-zinc-800 px-3.5 py-2 text-center">
+              <div className="max-h-80 divide-y divide-zinc-800/70 overflow-y-auto">
+                {notifications.length === 0 ? (
+                  <div className="px-4 py-8 text-center text-xs text-zinc-500">
+                    {currentUser
+                      ? "No notifications yet. Real-time events appear here."
+                      : "Sign in or enable Demo Mode to view notifications."}
+                  </div>
+                ) : (
+                  notifications.map((item) => {
+                    const cat = item.category || "";
+                    const IconComp = cat.includes("task") || cat.includes("project")
+                      ? FolderKanban
+                      : cat.includes("leave") || cat.includes("shift") || cat.includes("attendance") || cat.includes("late") || cat.includes("correction")
+                        ? Clock
+                        : cat.includes("agent") || cat.includes("device") || cat.includes("screenshot")
+                          ? Laptop
+                          : AlertTriangle;
+                    return (
+                      <div
+                        key={item.id}
+                        className={`flex items-start gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-zinc-900/70 ${
+                          !item.read ? "bg-violet-500/5" : ""
+                        }`}
+                      >
+                        <IconComp
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            item.severity === "critical"
+                              ? "text-rose-400"
+                              : item.severity === "warning"
+                                ? "text-amber-400"
+                                : "text-violet-400"
+                          }`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onMarkNotificationRead(item.id);
+                            setNotifOpen(false);
+                            router.push(item.targetHref);
+                          }}
+                          className="min-w-0 flex-1 text-left"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="truncate text-xs font-medium text-zinc-100">
+                              {item.title}
+                            </span>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              <span
+                                className={`rounded px-1 py-0.5 text-[9px] font-semibold uppercase ${
+                                  item.severity === "critical"
+                                    ? "bg-rose-500/15 text-rose-300"
+                                    : item.severity === "warning"
+                                      ? "bg-amber-500/15 text-amber-300"
+                                      : "bg-violet-500/15 text-violet-300"
+                                }`}
+                              >
+                                {item.severity}
+                              </span>
+                              {!item.read ? (
+                                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+                              ) : null}
+                            </div>
+                          </div>
+                          <p className="mt-0.5 line-clamp-2 text-[11px] text-zinc-400">
+                            {item.description}
+                          </p>
+                          <span className="mt-1 block text-[10px] text-zinc-500">
+                            {item.timestampLabel}
+                          </span>
+                        </button>
+                        {onDeleteNotification && !item.isMandatory ? (
+                          <button
+                            type="button"
+                            onClick={() => onDeleteNotification(item.id)}
+                            className="mt-0.5 rounded p-1 text-zinc-500 hover:bg-zinc-800 hover:text-rose-400"
+                            title="Delete notification"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </button>
+                        ) : null}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <div className="flex items-center justify-between border-t border-zinc-800 px-3.5 py-2 text-xs">
                 <Link
-                  href="/alerts"
+                  href="/notifications"
                   onClick={() => setNotifOpen(false)}
-                  className="text-xs font-medium text-violet-400 hover:text-violet-300"
+                  className="font-medium text-violet-400 hover:text-violet-300"
                 >
-                  View all alerts
+                  View all notifications →
                 </Link>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/alerts"
+                    onClick={() => setNotifOpen(false)}
+                    className="text-zinc-400 hover:text-zinc-200"
+                  >
+                    Alerts
+                  </Link>
+                  <Link
+                    href="/notifications/preferences"
+                    onClick={() => setNotifOpen(false)}
+                    className="text-zinc-400 hover:text-zinc-200"
+                  >
+                    Preferences
+                  </Link>
+                </div>
               </div>
             </div>
           ) : null}

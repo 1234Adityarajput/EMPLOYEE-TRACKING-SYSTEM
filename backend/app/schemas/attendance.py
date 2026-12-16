@@ -18,6 +18,8 @@ class AttendanceDistribution(BaseModel):
     on_leave: int
     half_day: int
     holiday: int = 0
+    weekly_off: int = 0
+    pending_verification: int = 0
 
 
 class DailyAttendanceTrendPoint(BaseModel):
@@ -37,6 +39,9 @@ class AttendanceDashboardSummary(BaseModel):
     late_arrivals: int
     on_leave: int
     half_day: int
+    weekly_off: int = 0
+    pending_verification: int = 0
+    attendance_percentage: float = 0.0
     average_working_hours: float
     distribution: AttendanceDistribution
     daily_trend: list[DailyAttendanceTrendPoint]
@@ -55,12 +60,17 @@ class AttendanceRecordRead(BaseModel):
     check_in_at: datetime | None
     check_out_at: datetime | None
     total_working_minutes: int
+    active_minutes: int = 0
+    idle_minutes: int = 0
     break_duration_minutes: int
     late_duration_minutes: int
+    early_departure_minutes: int = 0
     status: AttendanceStatus
     schedule_name: str | None
     shift_name: str | None
     is_overnight: bool
+    is_verified: bool = True
+    is_regularized: bool = False
     notes: str | None
 
 
@@ -173,14 +183,21 @@ class LeaveRequestRead(BaseModel):
     employee_code: str
     department_name: str
     leave_type: LeaveType
+    leave_type_config_id: uuid.UUID | None = None
+    leave_type_name: str | None = None
     start_date: date
     end_date: date
     number_of_days: float
+    is_half_day: bool = False
+    half_day_session: str | None = None
     reason: str
+    attachment_name: str | None = None
     request_date: date
     approval_status: LeaveApprovalStatus
     admin_comments: str | None
+    info_requested_message: str | None = None
     reviewed_at: datetime | None
+    cancelled_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 
