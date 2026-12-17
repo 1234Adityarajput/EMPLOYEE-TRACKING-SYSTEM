@@ -117,7 +117,7 @@ class BackendClient:
             message,
             status_code=resp.status_code,
             code=code,
-            is_auth_expired=resp.status_code == 401,
+            is_auth_expired=(resp.status_code == 401 and code != "INVALID_DEVICE_CREDENTIAL"),
         )
 
     def _request_json(

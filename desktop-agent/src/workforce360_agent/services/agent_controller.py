@@ -158,6 +158,8 @@ class AgentController(QObject):
         self._sync_in_flight = False
         self._was_offline = False
         self._refreshing_token = False
+        self._device_cred_recovering = False
+        self._device_cred_recovery_attempts = 0
         self._today_app_totals: dict[str, dict[str, Any]] = {}
 
         self._tick_timer = QTimer(self)
@@ -437,6 +439,7 @@ class AgentController(QObject):
             return out
 
         def done(res: dict[str, Any] | Exception) -> None:
+            self._device_cred_recovering = False
             if isinstance(res, Exception) or not res.get("ok"):
                 err: AgentApiError | None = res if isinstance(res, AgentApiError) else res.get("error") if isinstance(res, dict) else None
                 if err and err.is_auth_expired:
@@ -616,6 +619,10 @@ class AgentController(QObject):
             self.state.work_status = "on_break"
         elif status == "active":
             self.state.work_status = "idle" if self._idle_detector.is_idle else "active"
+            if self.state.last_screenshot_status == "Inactive outside work session":
+                self.state.last_screenshot_status = (
+                    "Visible capture active" if self.state.screenshots_enabled else "Disabled by policy"
+                )
         else:
             self.state.work_status = "not_started"
             self.state.session_id = None
@@ -1087,6 +1094,17 @@ class AgentController(QObject):
             return
         self._finalize_expired_session()
 
+    def _handle_invalid_device_credential(self) -> None:
+        if self._device_cred_recovering or self._device_cred_recovery_attempts >= 3:
+            return
+        self._device_cred_recovering = True
+        self._device_cred_recovery_attempts += 1
+        logger.warning("Cleared stale device credential; re-registering device session.")
+        self._client.set_device_credential(None)
+        self._store.delete_kv("device_credential_dpapi")
+        self.state.device_credential_loaded = False
+        self._bootstrap_session_from_backend()
+
     def _finalize_expired_session(self) -> None:
         self._tick_timer.stop()
         self._client.set_access_token(None)
@@ -1447,7 +1465,10 @@ class AgentController(QObject):
 
         def done(err: AgentApiError | None) -> None:
             if err is None:
+                self._device_cred_recovery_attempts = 0
                 self._mark_online()
+            elif err.code == "INVALID_DEVICE_CREDENTIAL":
+                self._handle_invalid_device_credential()
             elif err.is_auth_expired:
                 self._handle_expired_token()
             elif err.is_network_error:
@@ -1617,6 +1638,9 @@ class AgentController(QObject):
                 self.state.last_screenshot_status = (
                     f"Captured & uploaded ({datetime.now().strftime('%H:%M:%S')})"
                 )
+            elif isinstance(err, AgentApiError) and err.code == "INVALID_DEVICE_CREDENTIAL":
+                self.state.last_screenshot_status = "Queued for sync (refreshing device key)"
+                self._handle_invalid_device_credential()
             elif isinstance(err, AgentApiError) and err.is_auth_expired:
                 self.state.last_screenshot_status = "Queued for sync (refreshing session)"
                 self._handle_expired_token()
@@ -1657,7 +1681,10 @@ class AgentController(QObject):
 
         def done(err: AgentApiError | None) -> None:
             if err is None:
+                self._device_cred_recovery_attempts = 0
                 self._mark_online()
+            elif err.code == "INVALID_DEVICE_CREDENTIAL":
+                self._handle_invalid_device_credential()
             elif err.is_auth_expired:
                 self._handle_expired_token()
             elif err.is_network_error:
@@ -1855,6 +1882,8 @@ class AgentController(QObject):
                         "Events Synchronized",
                         f"Uploaded {count} queued tracking event(s).",
                     )
+            elif isinstance(err, AgentApiError) and err.code == "INVALID_DEVICE_CREDENTIAL":
+                self._handle_invalid_device_credential()
             elif isinstance(err, AgentApiError) and err.is_auth_expired:
                 self._handle_expired_token()
             elif isinstance(err, AgentApiError) and err.is_network_error:
