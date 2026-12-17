@@ -104,7 +104,7 @@ class MainWindow(QMainWindow):
         side_layout.addSpacing(16)
 
         self._nav_buttons: list[QPushButton] = []
-        for idx, label in enumerate(("Employee Dashboard", "Settings & Logs")):
+        for idx, label in enumerate(("Employee Dashboard", "Settings")):
             btn = QPushButton(label)
             btn.setObjectName("NavButton")
             btn.setProperty("active", "true" if idx == 0 else "false")
@@ -129,11 +129,8 @@ class MainWindow(QMainWindow):
         top_layout.setContentsMargins(20, 0, 20, 0)
         self._top_title = QLabel("Employee Dashboard")
         self._top_title.setStyleSheet("font-size: 14px; font-weight: 600; color: #fafafa;")
-        self._top_env_pill = QLabel(self._config.environment.upper())
-        self._top_env_pill.setObjectName("StatusPillPurple")
         top_layout.addWidget(self._top_title)
         top_layout.addStretch(1)
-        top_layout.addWidget(self._top_env_pill)
         right_col.addWidget(top_bar)
 
         self._app_stack = QStackedWidget()
@@ -162,7 +159,6 @@ class MainWindow(QMainWindow):
         self._dashboard_view.privacy_pause_toggled.connect(
             self.controller.toggle_privacy_pause
         )
-        self._dashboard_view.sync_requested.connect(self.controller.trigger_sync_now)
         self._dashboard_view.task_start_requested.connect(
             lambda tid, title, pid: self.controller.start_task_timer(
                 tid, title, pid or None
@@ -194,7 +190,6 @@ class MainWindow(QMainWindow):
         self._settings_view.install_update_requested.connect(
             self.controller.download_and_prepare_update
         )
-        self._settings_view.refresh_logs_requested.connect(self._refresh_logs)
         self._settings_view.logout_requested.connect(self._handle_logout)
 
         self.controller.auth_succeeded.connect(self._on_auth_succeeded)
@@ -207,14 +202,12 @@ class MainWindow(QMainWindow):
 
     def _switch_app_page(self, index: int) -> None:
         self._app_stack.setCurrentIndex(index)
-        titles = ("Employee Dashboard", "Settings & Diagnostics")
+        titles = ("Employee Dashboard", "Settings")
         self._top_title.setText(titles[index])
         for idx, btn in enumerate(self._nav_buttons):
             btn.setProperty("active", "true" if idx == index else "false")
             btn.style().unpolish(btn)
             btn.style().polish(btn)
-        if index == 1:
-            self._refresh_logs()
 
     def _on_auth_succeeded(self) -> None:
         self._login_view.set_loading(False)
@@ -277,9 +270,6 @@ class MainWindow(QMainWindow):
                 subprocess.Popen([installer_path])
             except OSError as exc:
                 logger.warning("Failed to launch verified installer: %s", exc)
-
-    def _refresh_logs(self) -> None:
-        self._settings_view.set_logs(self._ring_handler.snapshot())
 
     def trigger_health_check(self) -> None:
         self.controller.check_backend_health()

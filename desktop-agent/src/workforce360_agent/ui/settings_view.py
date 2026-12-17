@@ -6,7 +6,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMessageBox,
-    QPlainTextEdit,
     QPushButton,
     QVBoxLayout,
     QWidget,
@@ -25,7 +24,6 @@ class SettingsView(QWidget):
     health_check_requested = Signal()
     check_updates_requested = Signal()
     install_update_requested = Signal()
-    refresh_logs_requested = Signal()
     logout_requested = Signal()
 
     def __init__(
@@ -61,7 +59,7 @@ class SettingsView(QWidget):
         grid.addWidget(probe_btn, 0, 2)
 
         grid.addWidget(QLabel("AGENT VERSION"), 1, 0)
-        self._ver_lbl = QLabel(f"v{self._config.agent_version} ({self._config.environment}) · Windows")
+        self._ver_lbl = QLabel(f"v{self._config.agent_version} · Windows")
         grid.addWidget(self._ver_lbl, 1, 1)
         update_btns = QHBoxLayout()
         self._check_upd_btn = QPushButton("Check Updates")
@@ -109,28 +107,7 @@ class SettingsView(QWidget):
         privacy_note.setWordWrap(True)
         pref_layout.addWidget(privacy_note)
         layout.addWidget(pref_card)
-
-        # Diagnostics Console
-        log_card = QFrame()
-        log_card.setObjectName("Card")
-        log_layout = QVBoxLayout(log_card)
-        log_layout.setContentsMargins(14, 12, 14, 12)
-        log_hdr_row = QHBoxLayout()
-        log_lbl = QLabel("AGENT DIAGNOSTICS LOG")
-        log_lbl.setObjectName("CardLabel")
-        refresh_btn = QPushButton("Refresh")
-        refresh_btn.setObjectName("SecondaryButton")
-        refresh_btn.clicked.connect(self.refresh_logs_requested.emit)
-        log_hdr_row.addWidget(log_lbl)
-        log_hdr_row.addStretch(1)
-        log_hdr_row.addWidget(refresh_btn)
-
-        self._log_console = QPlainTextEdit()
-        self._log_console.setObjectName("LogConsole")
-        self._log_console.setReadOnly(True)
-        log_layout.addLayout(log_hdr_row)
-        log_layout.addWidget(self._log_console, 1)
-        layout.addWidget(log_card, 1)
+        layout.addStretch(1)
 
         # Footer Logout
         footer = QHBoxLayout()
@@ -161,7 +138,7 @@ class SettingsView(QWidget):
             f"{s.device_name} | ID: {s.device_identifier} | Approval: {s.device_approval_status} | {cred_tag}"
         )
         self._ver_lbl.setText(
-            f"v{self._config.agent_version} ({self._config.environment}) · {s.update_status_text}"
+            f"v{self._config.agent_version} · {s.update_status_text}"
         )
         self._install_upd_btn.setEnabled(bool(s.update_available and s.recommended_release_id))
         self._autostart_cb.blockSignals(True)
@@ -171,6 +148,3 @@ class SettingsView(QWidget):
         self._notif_cb.blockSignals(True)
         self._notif_cb.setChecked(s.notifications_enabled)
         self._notif_cb.blockSignals(False)
-
-    def set_logs(self, lines: list[str]) -> None:
-        self._log_console.setPlainText("\n".join(lines))

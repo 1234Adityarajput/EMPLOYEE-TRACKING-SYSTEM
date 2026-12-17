@@ -33,7 +33,6 @@ class DashboardView(QWidget):
     start_break_requested = Signal(str)
     end_break_requested = Signal()
     privacy_pause_toggled = Signal()
-    sync_requested = Signal()
     task_start_requested = Signal(str, str, str)
     task_pause_requested = Signal()
     task_resume_requested = Signal()
@@ -225,49 +224,10 @@ class DashboardView(QWidget):
         task_layout.addLayout(task_ctrl_row)
         layout.addWidget(task_card)
 
-        # Bottom Split: Current App + Screenshots & Break History
-        bottom_row = QHBoxLayout()
-        bottom_row.setSpacing(12)
-
-        activity_card = QFrame()
-        activity_card.setObjectName("Card")
-        activity_card.setMinimumHeight(250)
-        act_layout = QVBoxLayout(activity_card)
-        act_layout.setContentsMargins(14, 14, 14, 14)
-        act_layout.setSpacing(8)
-        act_hdr = QLabel("FOREGROUND APPLICATION & TELEMETRY")
-        act_hdr.setObjectName("CardLabel")
-        self._app_name_lbl = QLabel("No active foreground window recorded")
-        self._app_name_lbl.setStyleSheet("color: #f4f4f5; font-size: 14px; font-weight: 600;")
-        self._app_class_lbl = QLabel("Classification: Unclassified")
-        self._app_class_lbl.setObjectName("MutedText")
-        self._website_lbl = QLabel("Website Domain: None detected (domain-only when active)")
-        self._website_lbl.setObjectName("MutedText")
-        self._screenshot_status_lbl = QLabel("Screenshots: Inactive outside work session")
-        self._screenshot_status_lbl.setObjectName("MutedText")
-        self._sync_status_lbl = QLabel("Sync queue: 0 pending")
-        self._sync_status_lbl.setObjectName("MutedText")
-        self._app_summary_hdr = QLabel("DAILY APPLICATION SUMMARY")
-        self._app_summary_hdr.setObjectName("CardLabel")
-        self._app_summary_list = QListWidget()
-        self._app_summary_list.setMinimumHeight(76)
-        self._app_summary_list.setMaximumHeight(110)
-        self._sync_btn = QPushButton("Synchronize Queue Now")
-        self._sync_btn.setObjectName("SecondaryButton")
-        self._sync_btn.clicked.connect(self.sync_requested.emit)
-        act_layout.addWidget(act_hdr)
-        act_layout.addWidget(self._app_name_lbl)
-        act_layout.addWidget(self._app_class_lbl)
-        act_layout.addWidget(self._website_lbl)
-        act_layout.addWidget(self._screenshot_status_lbl)
-        act_layout.addWidget(self._sync_status_lbl)
-        act_layout.addWidget(self._app_summary_hdr)
-        act_layout.addWidget(self._app_summary_list, 1)
-        act_layout.addWidget(self._sync_btn)
-
+        # Recent Break History
         breaks_card = QFrame()
         breaks_card.setObjectName("Card")
-        breaks_card.setMinimumHeight(250)
+        breaks_card.setMinimumHeight(200)
         brk_layout = QVBoxLayout(breaks_card)
         brk_layout.setContentsMargins(14, 14, 14, 14)
         brk_layout.setSpacing(6)
@@ -277,9 +237,7 @@ class DashboardView(QWidget):
         brk_layout.addWidget(brk_hdr)
         brk_layout.addWidget(self._breaks_list, 1)
 
-        bottom_row.addWidget(activity_card, 1)
-        bottom_row.addWidget(breaks_card, 1)
-        layout.addLayout(bottom_row, 1)
+        layout.addWidget(breaks_card, 1)
 
     def _make_timer_card(self, parent_row: QHBoxLayout, label: str, initial: str) -> QLabel:
         card = QFrame()
@@ -468,45 +426,6 @@ class DashboardView(QWidget):
         for w in (self._work_status_pill, self._conn_status_pill, self._tracking_banner):
             w.style().unpolish(w)
             w.style().polish(w)
-
-        pid_suffix = f" (PID {s.current_process_id})" if s.current_process_id else ""
-        self._app_name_lbl.setText(
-            f"{s.current_application}{pid_suffix}"
-            if s.current_application
-            else "Waiting for foreground focus..."
-        )
-        self._app_class_lbl.setText(
-            f"Classification: {s.current_app_classification.title()}"
-        )
-        if s.current_website_domain:
-            self._website_lbl.setText(
-                f"Website Domain: {s.current_website_domain} ({s.current_website_classification.title()})"
-            )
-        else:
-            self._website_lbl.setText(
-                "Website Domain: None detected (domain-only when browser active)"
-            )
-        self._screenshot_status_lbl.setText(f"Screenshots: {s.last_screenshot_status}")
-        synced_text = (
-            f"Last sync: {s.last_synced_at[:19].replace('T', ' ')}"
-            if s.last_synced_at
-            else "Not synced yet"
-        )
-        bdown = s.sync_status_breakdown or {}
-        err_suffix = f"  |  Error: {s.last_error_message}" if s.last_error_message else ""
-        self._sync_status_lbl.setText(
-            f"Sync Queue: {s.pending_sync_count} pending (Failed: {bdown.get('failed', 0)}, Review: {bdown.get('requires_review', 0)})  |  {synced_text}{err_suffix}"
-        )
-
-        self._app_summary_list.clear()
-        if not s.app_usage_summary:
-            self._app_summary_list.addItem("No completed application usage intervals recorded today.")
-        else:
-            for item in s.app_usage_summary[:6]:
-                dur = int(item.get("duration_seconds", 0))
-                cat = str(item.get("category", "unclassified")).title()
-                app = str(item.get("application_name", item.get("executable_name", "App")))
-                self._app_summary_list.addItem(f"{app}  |  {dur // 60}m {dur % 60}s  |  {cat}")
 
         self._breaks_list.clear()
         if not s.breaks_history:
