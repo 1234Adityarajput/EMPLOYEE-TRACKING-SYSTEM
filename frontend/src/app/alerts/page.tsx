@@ -240,7 +240,7 @@ export default function AlertsPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Alert Management & Resolution Center
             </h1>
             <Badge
@@ -256,7 +256,7 @@ export default function AlertsPage() {
                   : "Sign-In Required"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Track, acknowledge, assign, investigate, and resolve operational
             telemetry and attendance alerts.
           </p>
@@ -265,7 +265,7 @@ export default function AlertsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/alerts/rules"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Alert Rules</span>
@@ -275,7 +275,7 @@ export default function AlertsPage() {
               type="button"
               disabled={scanning}
               onClick={() => void handleScanAlerts()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${scanning ? "animate-spin" : ""}`} />
               <span>{scanning ? "Scanning..." : "Scan Operational Alerts"}</span>
@@ -285,15 +285,15 @@ export default function AlertsPage() {
       </div>
 
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   Admin or Manager Authentication Required
                 </div>
-                <p className="mt-1 text-zinc-400">
+                <p className="mt-1 text-[#776B63]">
                   Connect to your FastAPI backend to inspect live operational alerts
                   or explicitly enable Demo Mode.
                 </p>
@@ -304,7 +304,7 @@ export default function AlertsPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In</span>
@@ -313,7 +313,7 @@ export default function AlertsPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 font-medium text-amber-200"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 font-medium text-[#7A5722]"
               >
                 Use Explicit Demo Mode
               </button>
@@ -330,7 +330,7 @@ export default function AlertsPage() {
             action={
               <div className="flex items-center gap-2">
                 <Badge variant="amber">DEMO DATA</Badge>
-                <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+                <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
                   {(["all", "open", "resolved"] as const).map((tab) => (
                     <button
                       key={tab}
@@ -338,8 +338,8 @@ export default function AlertsPage() {
                       onClick={() => setDemoFilter(tab)}
                       className={`rounded px-2.5 py-1 capitalize font-medium ${
                         demoFilter === tab
-                          ? "bg-zinc-800 text-zinc-100"
-                          : "text-zinc-400 hover:text-zinc-200"
+                          ? "bg-[#E6D8CA] text-[#352C28]"
+                          : "text-[#776B63] hover:text-[#352C28]"
                       }`}
                     >
                       {tab}
@@ -349,7 +349,7 @@ export default function AlertsPage() {
               </div>
             }
           />
-          <div className="divide-y divide-zinc-800/60">
+          <div className="divide-y divide-[#E9DED2]">
             {demoFiltered.map((alert) => (
               <div
                 key={alert.id}
@@ -357,7 +357,7 @@ export default function AlertsPage() {
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-zinc-100">{alert.title}</span>
+                    <span className="font-semibold text-[#352C28]">{alert.title}</span>
                     <Badge
                       variant={
                         alert.severity === "critical"
@@ -371,7 +371,7 @@ export default function AlertsPage() {
                     </Badge>
                     {alert.resolved ? <Badge variant="emerald">Resolved</Badge> : null}
                   </div>
-                  <p className="text-zinc-400">
+                  <p className="text-[#776B63]">
                     {alert.employeeName} · {alert.detail}
                   </p>
                 </div>
@@ -384,16 +384,16 @@ export default function AlertsPage() {
                       )
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                  className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                 >
                   {alert.resolved ? (
                     <>
-                      <RotateCcw className="h-3.5 w-3.5 text-amber-400" />
+                      <RotateCcw className="h-3.5 w-3.5 text-[#A87A35]" />
                       <span>Reopen</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
                       <span>Resolve</span>
                     </>
                   )}
@@ -408,9 +408,9 @@ export default function AlertsPage() {
             title="Live Operational Alerts"
             subtitle="Complete lifecycle tracking across New, Acknowledged, In Progress, Resolved, and Dismissed alerts."
           />
-          <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 text-xs">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#352C28]0" />
               <input
                 type="text"
                 value={search}
@@ -419,7 +419,7 @@ export default function AlertsPage() {
                   setPage(1);
                 }}
                 placeholder="Search code or title..."
-                className="h-8.5 w-48 rounded-md border border-zinc-800 bg-zinc-950 pl-8 pr-2.5 text-zinc-100"
+                className="h-8.5 w-48 rounded-md border border-[#E9DED2] bg-white pl-8 pr-2.5 text-[#352C28]"
               />
             </div>
             <select
@@ -428,7 +428,7 @@ export default function AlertsPage() {
                 setDateRange(e.target.value);
                 setPage(1);
               }}
-              className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+              className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
             >
               <option value="today">Today</option>
               <option value="7d">Last 7 Days</option>
@@ -440,7 +440,7 @@ export default function AlertsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+              className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
             >
               <option value="">All Statuses</option>
               <option value="new">New</option>
@@ -455,7 +455,7 @@ export default function AlertsPage() {
                 setSeverityFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+              className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
             >
               <option value="">All Severities</option>
               <option value="critical">Critical</option>
@@ -468,7 +468,7 @@ export default function AlertsPage() {
                 setDeptFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+              className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
             >
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -482,14 +482,14 @@ export default function AlertsPage() {
               placeholder="Category filter..."
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-8.5 w-36 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+              className="h-8.5 w-36 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
             />
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-5 py-3 font-medium">Alert ID</th>
                   <th className="px-4 py-3 font-medium">Alert Title</th>
                   <th className="px-4 py-3 font-medium">Employee / Dept</th>
@@ -501,35 +501,35 @@ export default function AlertsPage() {
                   <th className="px-5 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="px-5 py-8 text-center text-zinc-500">
+                    <td colSpan={9} className="px-5 py-8 text-center text-[#352C28]0">
                       Loading operational alerts...
                     </td>
                   </tr>
                 ) : alerts.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-5 py-8 text-center text-zinc-500">
+                    <td colSpan={9} className="px-5 py-8 text-center text-[#352C28]0">
                       No alerts found for the current filters.
                     </td>
                   </tr>
                 ) : (
                   alerts.map((a) => (
-                    <tr key={a.id} className="hover:bg-zinc-900/50">
-                      <td className="px-5 py-3 font-mono text-zinc-300">
+                    <tr key={a.id} className="hover:bg-[#E8D9C7]/55/50">
+                      <td className="px-5 py-3 font-mono text-[#352C28]">
                         {a.alert_code}
                       </td>
-                      <td className="px-4 py-3 font-medium text-zinc-100">
+                      <td className="px-4 py-3 font-medium text-[#352C28]">
                         {a.title}
                       </td>
                       <td className="px-4 py-3">
-                        <div className="text-zinc-200">{a.employee_name || "System"}</div>
-                        <div className="text-[10px] text-zinc-500">
+                        <div className="text-[#352C28]">{a.employee_name || "System"}</div>
+                        <div className="text-[10px] text-[#352C28]0">
                           {a.department_name || "Organization"}
                         </div>
                       </td>
-                      <td className="px-4 py-3 capitalize text-zinc-300">
+                      <td className="px-4 py-3 capitalize text-[#352C28]">
                         {a.category.replace(/_/g, " ")}
                       </td>
                       <td className="px-4 py-3">
@@ -546,10 +546,10 @@ export default function AlertsPage() {
                           {a.severity}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-[#776B63]">
                         {new Date(a.triggered_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-3 text-zinc-300">
+                      <td className="px-4 py-3 text-[#352C28]">
                         {a.assigned_to_name || "Unassigned"}
                       </td>
                       <td className="px-4 py-3">
@@ -572,7 +572,7 @@ export default function AlertsPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedAlert(a)}
-                            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                             title="View Details & Timeline"
                           >
                             <Eye className="h-3.5 w-3.5" />
@@ -581,7 +581,7 @@ export default function AlertsPage() {
                             <button
                               type="button"
                               onClick={() => void handleAcknowledge(a)}
-                              className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-violet-300 hover:bg-zinc-900"
+                              className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#8A614A] hover:bg-[#E8D9C7]/55"
                               title="Acknowledge"
                             >
                               <ShieldAlert className="h-3.5 w-3.5" />
@@ -595,7 +595,7 @@ export default function AlertsPage() {
                                   setAssignTarget(a);
                                   setAssignUserId(assignableUsers[0]?.id ?? "");
                                 }}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                                 title="Assign Manager"
                               >
                                 <UserPlus className="h-3.5 w-3.5" />
@@ -603,7 +603,7 @@ export default function AlertsPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleResolve(a)}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-emerald-400 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#54856D] hover:bg-[#E8D9C7]/55"
                                 title="Resolve Alert"
                               >
                                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -614,7 +614,7 @@ export default function AlertsPage() {
                                   setDismissTarget(a);
                                   setDismissReason("");
                                 }}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#E8D9C7]/55"
                                 title="Dismiss with Reason"
                               >
                                 <XCircle className="h-3.5 w-3.5" />
@@ -631,7 +631,7 @@ export default function AlertsPage() {
           </div>
 
           {total > 0 ? (
-            <div className="flex items-center justify-between border-t border-zinc-800 px-5 py-3 text-xs text-zinc-400">
+            <div className="flex items-center justify-between border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
               <span>
                 {total} alert(s) · Page {page} of {totalPages}
               </span>
@@ -640,7 +640,7 @@ export default function AlertsPage() {
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
                 >
                   Prev
                 </button>
@@ -648,7 +648,7 @@ export default function AlertsPage() {
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -660,14 +660,14 @@ export default function AlertsPage() {
 
       {/* Alert Detail & Timeline Modal */}
       {selectedAlert ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-2xl rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-2xl rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
               <div>
-                <h3 className="text-sm font-semibold text-zinc-100">
+                <h3 className="text-sm font-semibold text-[#352C28]">
                   {selectedAlert.alert_code} · {selectedAlert.title}
                 </h3>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-[#776B63]">
                   {selectedAlert.employee_name || "Organization"} ·{" "}
                   {selectedAlert.department_name || "All Departments"} ·{" "}
                   {selectedAlert.device_name || "No device linked"}
@@ -676,35 +676,35 @@ export default function AlertsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedAlert(null)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="max-h-[75vh] space-y-4 overflow-y-auto p-5 text-xs">
-              <div className="rounded border border-zinc-800 bg-zinc-950/70 p-3 text-zinc-300">
+              <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-3 text-[#352C28]">
                 {selectedAlert.description}
               </div>
 
               <div>
-                <div className="mb-2 font-semibold text-zinc-200">
+                <div className="mb-2 font-semibold text-[#352C28]">
                   Audit & Resolution Timeline
                 </div>
                 <div className="space-y-2">
                   {selectedAlert.comments.map((c) => (
                     <div
                       key={c.id}
-                      className="rounded border border-zinc-800/70 bg-zinc-950/60 px-3 py-2"
+                      className="rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-2"
                     >
                       <div className="flex justify-between">
-                        <span className="font-medium capitalize text-violet-300">
+                        <span className="font-medium capitalize text-[#8A614A]">
                           {c.action_type} · {c.author_name}
                         </span>
-                        <span className="font-mono text-[10px] text-zinc-500">
+                        <span className="font-mono text-[10px] text-[#352C28]0">
                           {new Date(c.occurred_at).toLocaleString()}
                         </span>
                       </div>
-                      <p className="mt-1 text-zinc-300">{c.comment}</p>
+                      <p className="mt-1 text-[#352C28]">{c.comment}</p>
                     </div>
                   ))}
                 </div>
@@ -716,11 +716,11 @@ export default function AlertsPage() {
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder="Add internal investigation note..."
-                  className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="flex-1 rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 rounded-md bg-violet-600 px-3.5 py-2 font-medium text-white"
+                  className="inline-flex items-center gap-1 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white"
                 >
                   <MessageSquarePlus className="h-3.5 w-3.5" />
                   <span>Add Note</span>
@@ -733,15 +733,15 @@ export default function AlertsPage() {
 
       {/* Dismiss Modal */}
       {dismissTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
           <form
             onSubmit={(e) => void submitDismiss(e)}
-            className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
           >
-            <h3 className="text-sm font-semibold text-zinc-100">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               Dismiss Alert {dismissTarget.alert_code}
             </h3>
-            <p className="mt-1 text-zinc-400">{dismissTarget.title}</p>
+            <p className="mt-1 text-[#776B63]">{dismissTarget.title}</p>
             <textarea
               required
               minLength={3}
@@ -749,19 +749,19 @@ export default function AlertsPage() {
               value={dismissReason}
               onChange={(e) => setDismissReason(e.target.value)}
               placeholder="Mandatory dismissal reason..."
-              className="mt-4 w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="mt-4 w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDismissTarget(null)}
-                className="rounded border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded bg-rose-600 px-3.5 py-1.5 font-medium text-white"
+                className="rounded bg-[#BB6666] px-3.5 py-1.5 font-medium text-white"
               >
                 Confirm Dismiss
               </button>
@@ -772,22 +772,22 @@ export default function AlertsPage() {
 
       {/* Assign Modal */}
       {assignTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
           <form
             onSubmit={(e) => void submitAssign(e)}
-            className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
           >
-            <h3 className="text-sm font-semibold text-zinc-100">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               Assign Alert {assignTarget.alert_code}
             </h3>
             <div className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-zinc-300">Assignee (Manager/Admin User)</label>
+                <label className="mb-1 block text-[#352C28]">Assignee (Manager/Admin User)</label>
                 <select
                   required
                   value={assignUserId}
                   onChange={(e) => setAssignUserId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   {assignableUsers.map((usr) => (
                     <option key={usr.id} value={usr.id}>
@@ -801,20 +801,20 @@ export default function AlertsPage() {
                 placeholder="Assignment notes (optional)"
                 value={assignNote}
                 onChange={(e) => setAssignNote(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               />
             </div>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setAssignTarget(null)}
-                className="rounded border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded bg-violet-600 px-3.5 py-1.5 font-medium text-white"
+                className="rounded bg-[#C99591] px-3.5 py-1.5 font-medium text-white"
               >
                 Assign Alert
               </button>

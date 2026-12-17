@@ -127,14 +127,14 @@ export default function TaskProjectPerformanceReportsPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
             <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real task & project performance reports.
           </span>
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In
           </button>
@@ -173,8 +173,8 @@ export default function TaskProjectPerformanceReportsPage() {
           ["Est / Actual", `${s.estimated_hours ?? 0}h / ${s.actual_hours ?? 0}h`],
         ].map(([label, val]) => (
           <Card key={label} className="p-3.5">
-            <div className="text-[11px] text-zinc-400">{label}</div>
-            <div className="mt-1 font-mono text-base font-semibold text-zinc-100">{val}</div>
+            <div className="text-[11px] text-[#776B63]">{label}</div>
+            <div className="mt-1 font-mono text-base font-semibold text-[#352C28]">{val}</div>
           </Card>
         ))}
       </div>
@@ -193,8 +193,8 @@ export default function TaskProjectPerformanceReportsPage() {
               onClick={() => setTab(k as typeof tab)}
               className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
                 tab === k
-                  ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                  ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                  : "border-[#E9DED2] bg-white text-[#776B63]"
               }`}
             >
               {lbl}
@@ -208,9 +208,9 @@ export default function TaskProjectPerformanceReportsPage() {
               key={fmt}
               type="button"
               onClick={() => void handleExport(fmt)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#111114] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500/40"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#352C28] hover:border-[#D5B9A9]"
             >
-              <Download className="h-3.5 w-3.5 text-violet-400" />
+              <Download className="h-3.5 w-3.5 text-[#B88B72]" />
               <span>Export {fmt.toUpperCase()}</span>
             </button>
           ))}
@@ -226,7 +226,7 @@ export default function TaskProjectPerformanceReportsPage() {
           {tab === "employee" ? (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Employee</th>
                   <th className="px-3 py-3">Department</th>
                   <th className="px-3 py-3">Assigned</th>
@@ -238,27 +238,27 @@ export default function TaskProjectPerformanceReportsPage() {
                   <th className="px-4 py-3">Completion %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {taskData.employee_tasks.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-8 text-center text-zinc-500">
+                    <td colSpan={9} className="px-4 py-8 text-center text-[#352C28]0">
                       No employee task assignments found.
                     </td>
                   </tr>
                 ) : (
                   taskData.employee_tasks.map((r) => (
                     <tr key={r.employee_id}>
-                      <td className="px-4 py-3 font-medium text-zinc-100">{r.employee_name}</td>
-                      <td className="px-3 py-3 text-zinc-300">{r.department_name}</td>
-                      <td className="px-3 py-3 font-mono text-zinc-300">{r.total_assigned}</td>
-                      <td className="px-3 py-3 font-mono text-emerald-400">{r.completed}</td>
-                      <td className="px-3 py-3 font-mono text-violet-300">{r.in_progress}</td>
-                      <td className="px-3 py-3 font-mono text-amber-300">{r.awaiting_review}</td>
-                      <td className="px-3 py-3 font-mono text-rose-400">{r.overdue}</td>
-                      <td className="px-3 py-3 font-mono text-zinc-300">
+                      <td className="px-4 py-3 font-medium text-[#352C28]">{r.employee_name}</td>
+                      <td className="px-3 py-3 text-[#352C28]">{r.department_name}</td>
+                      <td className="px-3 py-3 font-mono text-[#352C28]">{r.total_assigned}</td>
+                      <td className="px-3 py-3 font-mono text-[#54856D]">{r.completed}</td>
+                      <td className="px-3 py-3 font-mono text-[#8A614A]">{r.in_progress}</td>
+                      <td className="px-3 py-3 font-mono text-[#8C6429]">{r.awaiting_review}</td>
+                      <td className="px-3 py-3 font-mono text-[#BB6666]">{r.overdue}</td>
+                      <td className="px-3 py-3 font-mono text-[#352C28]">
                         {r.estimated_hours}h / {r.actual_hours}h
                       </td>
-                      <td className="px-4 py-3 font-mono text-emerald-300">
+                      <td className="px-4 py-3 font-mono text-[#3E6B55]">
                         {r.completion_rate !== null ? `${r.completion_rate}%` : "—"}
                       </td>
                     </tr>
@@ -269,7 +269,7 @@ export default function TaskProjectPerformanceReportsPage() {
           ) : tab === "department" ? (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Department</th>
                   <th className="px-3 py-3">Assigned</th>
                   <th className="px-3 py-3">Completed</th>
@@ -278,17 +278,17 @@ export default function TaskProjectPerformanceReportsPage() {
                   <th className="px-4 py-3">Completion %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {taskData.department_tasks.map((d, i) => (
                   <tr key={`${d.department_name}-${i}`}>
-                    <td className="px-4 py-3 font-medium text-zinc-100">{d.department_name}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">{d.total_assigned}</td>
-                    <td className="px-3 py-3 font-mono text-emerald-400">{d.completed}</td>
-                    <td className="px-3 py-3 font-mono text-rose-400">{d.overdue}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
+                    <td className="px-4 py-3 font-medium text-[#352C28]">{d.department_name}</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">{d.total_assigned}</td>
+                    <td className="px-3 py-3 font-mono text-[#54856D]">{d.completed}</td>
+                    <td className="px-3 py-3 font-mono text-[#BB6666]">{d.overdue}</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
                       {d.estimated_hours}h / {d.actual_hours}h
                     </td>
-                    <td className="px-4 py-3 font-mono text-emerald-300">
+                    <td className="px-4 py-3 font-mono text-[#3E6B55]">
                       {d.completion_rate !== null ? `${d.completion_rate}%` : "—"}
                     </td>
                   </tr>
@@ -298,7 +298,7 @@ export default function TaskProjectPerformanceReportsPage() {
           ) : tab === "projects" ? (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Project</th>
                   <th className="px-3 py-3">Department</th>
                   <th className="px-3 py-3">Status</th>
@@ -307,21 +307,21 @@ export default function TaskProjectPerformanceReportsPage() {
                   <th className="px-4 py-3">Completion %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {projData.projects.map((p) => (
                   <tr key={p.project_id}>
-                    <td className="px-4 py-3 font-medium text-zinc-100">
+                    <td className="px-4 py-3 font-medium text-[#352C28]">
                       {p.project_code} · {p.project_name}
                     </td>
-                    <td className="px-3 py-3 text-zinc-300">{p.department_name}</td>
-                    <td className="px-3 py-3 capitalize text-zinc-300">{p.status}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
+                    <td className="px-3 py-3 text-[#352C28]">{p.department_name}</td>
+                    <td className="px-3 py-3 capitalize text-[#352C28]">{p.status}</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
                       {p.completed_tasks} / {p.total_tasks}
                     </td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
                       {p.estimated_hours}h / {p.actual_hours}h
                     </td>
-                    <td className="px-4 py-3 font-mono text-emerald-400">
+                    <td className="px-4 py-3 font-mono text-[#54856D]">
                       {p.completion_percentage}%
                     </td>
                   </tr>
@@ -331,7 +331,7 @@ export default function TaskProjectPerformanceReportsPage() {
           ) : (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Task</th>
                   <th className="px-3 py-3">Project</th>
                   <th className="px-3 py-3">Assignee</th>
@@ -340,26 +340,26 @@ export default function TaskProjectPerformanceReportsPage() {
                   <th className="px-4 py-3">Compliance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {taskData.deadline_compliance.map((t) => (
                   <tr key={t.task_id}>
-                    <td className="px-4 py-3 font-medium text-zinc-100">
+                    <td className="px-4 py-3 font-medium text-[#352C28]">
                       {t.task_code} · {t.title}
                     </td>
-                    <td className="px-3 py-3 text-zinc-300">{t.project_name}</td>
-                    <td className="px-3 py-3 text-zinc-300">{t.assignee}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-400">{t.due_date}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
+                    <td className="px-3 py-3 text-[#352C28]">{t.project_name}</td>
+                    <td className="px-3 py-3 text-[#352C28]">{t.assignee}</td>
+                    <td className="px-3 py-3 font-mono text-[#776B63]">{t.due_date}</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
                       {t.estimated_hours}h / {t.actual_hours}h
                     </td>
                     <td className="px-4 py-3 capitalize">
                       <span
                         className={
                           t.compliance_state === "on_time"
-                            ? "text-emerald-400"
+                            ? "text-[#54856D]"
                             : t.compliance_state === "overdue"
-                              ? "text-rose-400"
-                              : "text-amber-300"
+                              ? "text-[#BB6666]"
+                              : "text-[#8C6429]"
                         }
                       >
                         {t.compliance_state.replace("_", " ")}

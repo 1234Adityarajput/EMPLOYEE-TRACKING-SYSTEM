@@ -175,16 +175,16 @@ export default function AttendanceSettingsPage() {
     return (
       <div className="mx-auto max-w-[1440px]">
         <Card className="p-8 text-center">
-          <h2 className="text-sm font-semibold text-zinc-100">
+          <h2 className="text-sm font-semibold text-[#352C28]">
             Sign In Required for Attendance Rules Configuration
           </h2>
-          <p className="mt-2 text-xs text-zinc-400">
+          <p className="mt-2 text-xs text-[#776B63]">
             Configure organization, department, and shift-level attendance policies and weekly offs in PostgreSQL.
           </p>
           <button
             type="button"
             onClick={openAuthModal}
-            className="mt-4 rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white"
+            className="mt-4 rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white"
           >
             Sign In
           </button>
@@ -202,20 +202,20 @@ export default function AttendanceSettingsPage() {
         />
         <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Policy Name</span>
+            <span className="text-[#776B63]">Policy Name</span>
             <input
               type="text"
               value={pName}
               onChange={(e) => setPName(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Department Scope (Optional)</span>
+            <span className="text-[#776B63]">Department Scope (Optional)</span>
             <select
               value={pDept}
               onChange={(e) => setPDept(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="">Organization-Wide</option>
               {departments.map((d) => (
@@ -226,11 +226,11 @@ export default function AttendanceSettingsPage() {
             </select>
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Shift Scope (Optional)</span>
+            <span className="text-[#776B63]">Shift Scope (Optional)</span>
             <select
               value={pShift}
               onChange={(e) => setPShift(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="">All Shifts</option>
               {shifts.map((s) => (
@@ -241,80 +241,80 @@ export default function AttendanceSettingsPage() {
             </select>
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Standard Daily Hours</span>
+            <span className="text-[#776B63]">Standard Daily Hours</span>
             <input
               type="number"
               step="0.5"
               value={pStdHours}
               onChange={(e) => setPStdHours(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Login Grace Period (min)</span>
+            <span className="text-[#776B63]">Login Grace Period (min)</span>
             <input
               type="number"
               value={pGrace}
               onChange={(e) => setPGrace(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Half-Day Threshold (hrs)</span>
+            <span className="text-[#776B63]">Half-Day Threshold (hrs)</span>
             <input
               type="number"
               step="0.5"
               value={pHalfDay}
               onChange={(e) => setPHalfDay(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Early Logout Threshold (min)</span>
+            <span className="text-[#776B63]">Early Logout Threshold (min)</span>
             <input
               type="number"
               value={pEarlyLogout}
               onChange={(e) => setPEarlyLogout(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Overtime Threshold (hrs)</span>
+            <span className="text-[#776B63]">Overtime Threshold (hrs)</span>
             <input
               type="number"
               step="0.5"
               value={pOvertimeThreshold}
               onChange={(e) => setPOvertimeThreshold(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Min Hours for Present</span>
+            <span className="text-[#776B63]">Min Hours for Present</span>
             <input
               type="number"
               step="0.5"
               value={pMinPresent}
               onChange={(e) => setPMinPresent(Number(e.target.value))}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Calculation Method</span>
+            <span className="text-[#776B63]">Calculation Method</span>
             <select
               value={pCalcMethod}
               onChange={(e) => setPCalcMethod(e.target.value as typeof pCalcMethod)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="tracked_session_time">Tracked Session Time (Merged)</option>
               <option value="active_time">Eligible Active Time Only</option>
             </select>
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Missing Logout Handling</span>
+            <span className="text-[#776B63]">Missing Logout Handling</span>
             <select
               value={pMissingLogout}
               onChange={(e) => setPMissingLogout(e.target.value as typeof pMissingLogout)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="pending_verification">Flag Pending Verification</option>
               <option value="cap_at_shift_end">Cap at Scheduled Shift End</option>
@@ -322,11 +322,11 @@ export default function AttendanceSettingsPage() {
             </select>
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Holiday Handling</span>
+            <span className="text-[#776B63]">Holiday Handling</span>
             <select
               value={pHolidayHandling}
               onChange={(e) => setPHolidayHandling(e.target.value as typeof pHolidayHandling)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="exclude_from_working">Exclude from Working Days</option>
               <option value="pay_as_present">Credit as Present</option>
@@ -335,7 +335,7 @@ export default function AttendanceSettingsPage() {
           </label>
 
           <div className="space-y-1.5 text-xs sm:col-span-2">
-            <span className="text-zinc-400">Default Weekly Off Days</span>
+            <span className="text-[#776B63]">Default Weekly Off Days</span>
             <div className="flex flex-wrap gap-1.5">
               {DAYS.map((d) => (
                 <button
@@ -344,8 +344,8 @@ export default function AttendanceSettingsPage() {
                   onClick={() => toggleDay(pOffDays, setPOffDays, d)}
                   className={`rounded border px-2.5 py-1 uppercase ${
                     pOffDays.includes(d)
-                      ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                      : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                      ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                      : "border-[#E9DED2] bg-white text-[#776B63]"
                   }`}
                 >
                   {d}
@@ -355,7 +355,7 @@ export default function AttendanceSettingsPage() {
           </div>
 
           <div className="flex items-end justify-between gap-3 sm:col-span-2">
-            <label className="flex items-center gap-2 text-xs text-zinc-300">
+            <label className="flex items-center gap-2 text-xs text-[#352C28]">
               <input
                 type="checkbox"
                 checked={pLateAlert}
@@ -367,13 +367,13 @@ export default function AttendanceSettingsPage() {
               <button
                 type="button"
                 onClick={() => void handleCreatePolicy()}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>Save Attendance Policy</span>
               </button>
             ) : (
-              <span className="text-[11px] text-zinc-500">Admin role required to edit policies.</span>
+              <span className="text-[11px] text-[#352C28]0">Admin role required to edit policies.</span>
             )}
           </div>
         </div>
@@ -387,7 +387,7 @@ export default function AttendanceSettingsPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-4 py-3">Policy</th>
                 <th className="px-3 py-3">Scope</th>
                 <th className="px-3 py-3">Daily / Half / Grace</th>
@@ -396,27 +396,27 @@ export default function AttendanceSettingsPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {policies.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-zinc-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-[#352C28]0">
                     Using built-in organization defaults (8h/day, 10m grace, Sat/Sun off). Add a policy above to customize.
                   </td>
                 </tr>
               ) : (
                 policies.map((p) => (
                   <tr key={p.id}>
-                    <td className="px-4 py-3 font-medium text-zinc-100">{p.name}</td>
-                    <td className="px-3 py-3 text-zinc-300">
+                    <td className="px-4 py-3 font-medium text-[#352C28]">{p.name}</td>
+                    <td className="px-3 py-3 text-[#352C28]">
                       {p.shift_name ? `Shift: ${p.shift_name}` : p.department_name ? `Dept: ${p.department_name}` : "Organization-Wide"}
                     </td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
                       {p.standard_daily_hours}h / {p.half_day_threshold_hours}h / {p.login_grace_minutes}m
                     </td>
-                    <td className="px-3 py-3 text-zinc-400">
+                    <td className="px-3 py-3 text-[#776B63]">
                       {p.calculation_method} · {p.missing_logout_handling}
                     </td>
-                    <td className="px-3 py-3 uppercase font-mono text-violet-300">
+                    <td className="px-3 py-3 uppercase font-mono text-[#8A614A]">
                       {p.weekly_off_days.join(", ")}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -424,7 +424,7 @@ export default function AttendanceSettingsPage() {
                         <button
                           type="button"
                           onClick={() => void handleDeletePolicy(p.id)}
-                          className="rounded border border-zinc-800 p-1.5 text-zinc-400 hover:text-rose-400"
+                          className="rounded border border-[#E9DED2] p-1.5 text-[#776B63] hover:text-[#BB6666]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -444,22 +444,22 @@ export default function AttendanceSettingsPage() {
           title="Weekly Off Configurations"
           subtitle="Configure organization or department weekly offs and alternate Saturday schedules"
         />
-        <div className="grid gap-4 border-b border-zinc-800/80 p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 border-b border-[#E9DED2] p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Rule Name</span>
+            <span className="text-[#776B63]">Rule Name</span>
             <input
               type="text"
               value={wName}
               onChange={(e) => setWName(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Department</span>
+            <span className="text-[#776B63]">Department</span>
             <select
               value={wDept}
               onChange={(e) => setWDept(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             >
               <option value="">Organization-Wide</option>
               {departments.map((d) => (
@@ -470,16 +470,16 @@ export default function AttendanceSettingsPage() {
             </select>
           </label>
           <label className="space-y-1 text-xs">
-            <span className="text-zinc-400">Effective From</span>
+            <span className="text-[#776B63]">Effective From</span>
             <input
               type="date"
               value={wEffFrom}
               onChange={(e) => setWEffFrom(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </label>
           <div className="space-y-1 text-xs">
-            <span className="text-zinc-400">Off Days</span>
+            <span className="text-[#776B63]">Off Days</span>
             <div className="flex flex-wrap gap-1">
               {DAYS.map((d) => (
                 <button
@@ -488,8 +488,8 @@ export default function AttendanceSettingsPage() {
                   onClick={() => toggleDay(wDays, setWDays, d)}
                   className={`rounded border px-2 py-1 uppercase ${
                     wDays.includes(d)
-                      ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                      : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                      ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                      : "border-[#E9DED2] bg-white text-[#776B63]"
                   }`}
                 >
                   {d}
@@ -498,7 +498,7 @@ export default function AttendanceSettingsPage() {
             </div>
           </div>
           <div className="flex items-center justify-between sm:col-span-2 lg:col-span-4">
-            <label className="flex items-center gap-2 text-xs text-zinc-300">
+            <label className="flex items-center gap-2 text-xs text-[#352C28]">
               <input
                 type="checkbox"
                 checked={wAltSat}
@@ -510,7 +510,7 @@ export default function AttendanceSettingsPage() {
               <button
                 type="button"
                 onClick={() => void handleCreateWeeklyOff()}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Weekly Off Rule</span>
@@ -519,15 +519,15 @@ export default function AttendanceSettingsPage() {
           </div>
         </div>
 
-        <div className="divide-y divide-zinc-800/60">
+        <div className="divide-y divide-[#E9DED2]">
           {weeklyOffs.map((w) => (
             <div
               key={w.id}
               className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs"
             >
               <div>
-                <span className="font-medium text-zinc-100">{w.name}</span>{" "}
-                <span className="text-zinc-500">
+                <span className="font-medium text-[#352C28]">{w.name}</span>{" "}
+                <span className="text-[#352C28]0">
                   ({w.department_name ?? "Organization-Wide"} · From {w.effective_from})
                 </span>
               </div>
@@ -538,7 +538,7 @@ export default function AttendanceSettingsPage() {
                   <button
                     type="button"
                     onClick={() => void handleDeleteWeeklyOff(w.id)}
-                    className="text-zinc-400 hover:text-rose-400"
+                    className="text-[#776B63] hover:text-[#BB6666]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

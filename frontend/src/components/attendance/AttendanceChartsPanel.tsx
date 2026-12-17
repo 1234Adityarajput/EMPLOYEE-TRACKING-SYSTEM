@@ -31,11 +31,11 @@ export function AttendanceChartsPanel({
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const segments = [
-    { key: "present", label: "Present", count: distribution.present, color: "#10b981" },
-    { key: "late", label: "Late", count: distribution.late, color: "#f59e0b" },
-    { key: "half_day", label: "Half Day", count: distribution.half_day, color: "#fb923c" },
-    { key: "on_leave", label: "On Leave", count: distribution.on_leave, color: "#8b5cf6" },
-    { key: "absent", label: "Absent", count: distribution.absent, color: "#ef4444" },
+    { key: "present", label: "Present", count: distribution.present, color: "#54856D" },
+    { key: "late", label: "Late", count: distribution.late, color: "#C59653" },
+    { key: "half_day", label: "Half Day", count: distribution.half_day, color: "#B88B72" },
+    { key: "on_leave", label: "On Leave", count: distribution.on_leave, color: "#C99591" },
+    { key: "absent", label: "Absent", count: distribution.absent, color: "#BB6666" },
   ];
 
   const totalDist = Math.max(
@@ -109,7 +109,7 @@ export function AttendanceChartsPanel({
                   cy="60"
                   r={radius}
                   fill="none"
-                  stroke="#18181b"
+                  stroke="#E9DED2"
                   strokeWidth="12"
                 />
                 {segments.map((seg) => {
@@ -138,18 +138,18 @@ export function AttendanceChartsPanel({
                 })}
               </svg>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-lg font-semibold text-zinc-50">
+                <span className="text-lg font-semibold text-[#352C28]">
                   {segments.reduce((a, b) => a + b.count, 0)}
                 </span>
-                <span className="text-[10px] uppercase text-zinc-500">
+                <span className="text-[10px] uppercase text-[#352C28]0">
                   Records
                 </span>
               </div>
             </div>
 
             <div className="space-y-1 text-xs">
-              <div className="text-zinc-400">Attendance Rate</div>
-              <div className="text-2xl font-semibold text-emerald-400">
+              <div className="text-[#776B63]">Attendance Rate</div>
+              <div className="text-2xl font-semibold text-[#54856D]">
                 {Math.round(
                   ((distribution.present +
                     distribution.late +
@@ -159,7 +159,7 @@ export function AttendanceChartsPanel({
                 ) / 10}
                 %
               </div>
-              <div className="text-[11px] text-zinc-500">
+              <div className="text-[11px] text-[#352C28]0">
                 {distribution.holiday} holiday record(s)
               </div>
             </div>
@@ -173,18 +173,18 @@ export function AttendanceChartsPanel({
                   key={seg.key}
                   onMouseEnter={() => setHoveredSeg(seg.key)}
                   onMouseLeave={() => setHoveredSeg(null)}
-                  className="flex items-center justify-between rounded border border-zinc-800/70 bg-zinc-950/60 px-3 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-1.5 text-xs"
                 >
                   <div className="flex items-center gap-2">
                     <span
                       className="h-2 w-2 rounded-full"
                       style={{ backgroundColor: seg.color }}
                     />
-                    <span className="text-zinc-200">{seg.label}</span>
+                    <span className="text-[#352C28]">{seg.label}</span>
                   </div>
-                  <div className="font-mono text-zinc-300">
+                  <div className="font-mono text-[#352C28]">
                     {seg.count}{" "}
-                    <span className="text-[11px] text-zinc-500">({pct}%)</span>
+                    <span className="text-[11px] text-[#352C28]0">({pct}%)</span>
                   </div>
                 </div>
               );
@@ -203,7 +203,7 @@ export function AttendanceChartsPanel({
               <Badge variant={isDemoMode ? "amber" : "emerald"}>
                 {isDemoMode ? "DEMO" : "LIVE"}
               </Badge>
-              <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+              <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
                 {(
                   [
                     ["7d", "Last 7 Days"],
@@ -220,8 +220,8 @@ export function AttendanceChartsPanel({
                     }}
                     className={`rounded px-2.5 py-1 font-medium transition-colors ${
                       trendRange === key
-                        ? "bg-violet-500/20 text-violet-200"
-                        : "text-zinc-400 hover:text-zinc-200"
+                        ? "bg-[#C99591]/18 text-[#493A34]"
+                        : "text-[#776B63] hover:text-[#352C28]"
                     }`}
                   >
                     {label}
@@ -235,38 +235,38 @@ export function AttendanceChartsPanel({
         <div className="p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-3 text-[11px]">
-              <span className="inline-flex items-center gap-1.5 text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 text-[#3E6B55]">
+                <span className="h-2 w-2 rounded-full bg-[#54856D]" />
                 Present
               </span>
-              <span className="inline-flex items-center gap-1.5 text-amber-300">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span className="inline-flex items-center gap-1.5 text-[#8C6429]">
+                <span className="h-2 w-2 rounded-full bg-[#C59653]" />
                 Late
               </span>
-              <span className="inline-flex items-center gap-1.5 text-rose-300">
-                <span className="h-2 w-2 rounded-full bg-rose-400" />
+              <span className="inline-flex items-center gap-1.5 text-[#9E4949]">
+                <span className="h-2 w-2 rounded-full bg-[#BB6666]" />
                 Absent
               </span>
             </div>
 
             {activePoint ? (
               <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
-                <span className="text-zinc-400">{activePoint.label}:</span>
-                <span className="text-emerald-400">
+                <span className="text-[#776B63]">{activePoint.label}:</span>
+                <span className="text-[#54856D]">
                   {activePoint.present} present
                 </span>
-                <span className="text-amber-400">{activePoint.late} late</span>
-                <span className="text-rose-400">
+                <span className="text-[#A87A35]">{activePoint.late} late</span>
+                <span className="text-[#BB6666]">
                   {activePoint.absent} absent
                 </span>
-                <span className="text-violet-300">
+                <span className="text-[#8A614A]">
                   ({activePoint.attendance_percentage}%)
                 </span>
               </div>
             ) : null}
           </div>
 
-          <div className="rounded-md border border-zinc-800/80 bg-[#09090b] p-2">
+          <div className="rounded-md border border-[#E9DED2] bg-[#F5EFE6] p-2">
             <svg
               viewBox={`0 0 ${width} ${height}`}
               className="h-52 w-full select-none"
@@ -282,14 +282,14 @@ export function AttendanceChartsPanel({
                       x2={width - padR}
                       y1={y}
                       y2={y}
-                      stroke="#27272a"
+                      stroke="#E9DED2"
                       strokeDasharray="3 3"
                     />
                     <text
                       x={padL - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fill="#71717a"
+                      fill="#776B63"
                       fontSize="10"
                       fontFamily="monospace"
                     >
@@ -304,21 +304,21 @@ export function AttendanceChartsPanel({
                   <path
                     d={buildPath((d) => d.present)}
                     fill="none"
-                    stroke="#10b981"
+                    stroke="#54856D"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />
                   <path
                     d={buildPath((d) => d.late)}
                     fill="none"
-                    stroke="#f59e0b"
+                    stroke="#C59653"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                   />
                   <path
                     d={buildPath((d) => d.absent)}
                     fill="none"
-                    stroke="#ef4444"
+                    stroke="#BB6666"
                     strokeWidth="1.6"
                     strokeDasharray="4 3"
                     strokeLinecap="round"
@@ -339,7 +339,7 @@ export function AttendanceChartsPanel({
                         x2={x}
                         y1={padT}
                         y2={padT + plotH}
-                        stroke="#52525b"
+                        stroke="#D5B9A9"
                       />
                     ) : null}
 
@@ -348,8 +348,8 @@ export function AttendanceChartsPanel({
                         cx={x}
                         cy={coords(idx, pt.present).y}
                         r={isHover ? 4.5 : 2.6}
-                        fill="#10b981"
-                        stroke="#09090b"
+                        fill="#54856D"
+                        stroke="#FAF7F2"
                         strokeWidth="1.2"
                       />
                     ) : null}
@@ -359,7 +359,7 @@ export function AttendanceChartsPanel({
                         x={x}
                         y={height - 6}
                         textAnchor="middle"
-                        fill={isHover ? "#e4e4e7" : "#71717a"}
+                        fill={isHover ? "#352C28" : "#776B63"}
                         fontSize="10"
                         fontFamily="monospace"
                       >
@@ -399,25 +399,25 @@ export function AttendanceChartsPanel({
             {departmentComparison.map((dept) => (
               <div
                 key={dept.department_id}
-                className="rounded-md border border-zinc-800/80 bg-zinc-950/60 p-3 text-xs"
+                className="rounded-md border border-[#E9DED2] bg-[#F5EFE6]/75 p-3 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-medium text-zinc-200">
+                  <span className="truncate font-medium text-[#352C28]">
                     {dept.department_name}
                   </span>
-                  <span className="font-mono font-semibold text-emerald-400">
+                  <span className="font-mono font-semibold text-[#54856D]">
                     {dept.attendance_percentage}%
                   </span>
                 </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-900">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E8D9C7]/55">
                   <div
-                    className="h-full rounded-full bg-violet-500 transition-all"
+                    className="h-full rounded-full bg-[#C99591] transition-all"
                     style={{
                       width: `${Math.min(100, Math.max(0, dept.attendance_percentage))}%`,
                     }}
                   />
                 </div>
-                <div className="mt-1.5 text-[11px] text-zinc-500">
+                <div className="mt-1.5 text-[11px] text-[#352C28]0">
                   {dept.employee_count} active employee
                   {dept.employee_count === 1 ? "" : "s"}
                 </div>

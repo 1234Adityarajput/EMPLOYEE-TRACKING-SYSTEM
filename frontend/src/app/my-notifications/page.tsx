@@ -85,7 +85,7 @@ export default function MyNotificationsPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               My Notifications & Personal Alerts
             </h1>
             <Badge
@@ -95,14 +95,14 @@ export default function MyNotificationsPage() {
               {wsNotifStatus === "connected" ? "Live WebSocket" : "Synced"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Personal attendance, leave, shift, task, and workstation status notifications.
           </p>
         </div>
         <div className="flex gap-2">
           <Link
             href="/notifications/preferences"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Settings className="h-3.5 w-3.5" />
             <span>Notification Preferences</span>
@@ -111,7 +111,7 @@ export default function MyNotificationsPage() {
             <button
               type="button"
               onClick={() => void handleReadAll()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               <span>Mark All Read</span>
@@ -121,17 +121,17 @@ export default function MyNotificationsPage() {
       </div>
 
       {!canUseLiveApi ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5 text-xs">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-zinc-200">
-              <WifiOff className="h-4 w-4 text-amber-400" />
+            <div className="flex items-center gap-2 text-[#352C28]">
+              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in to view your personal notifications and alert history.</span>
             </div>
             {backendOnline && dbReady ? (
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-violet-600 px-3 py-1.5 font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>Sign In</span>
@@ -145,13 +145,13 @@ export default function MyNotificationsPage() {
             <CardHeader
               title="Personal Notification Feed"
               subtitle="Unread and recent notifications routed to your account."
-              action={<Bell className="h-4 w-4 text-violet-400" />}
+              action={<Bell className="h-4 w-4 text-[#B88B72]" />}
             />
-            <div className="divide-y divide-zinc-800/60">
+            <div className="divide-y divide-[#E9DED2]">
               {loading ? (
-                <div className="p-8 text-center text-xs text-zinc-500">Loading...</div>
+                <div className="p-8 text-center text-xs text-[#352C28]0">Loading...</div>
               ) : notifs.length === 0 ? (
-                <div className="p-8 text-center text-xs text-zinc-500">
+                <div className="p-8 text-center text-xs text-[#352C28]0">
                   Your notification inbox is empty.
                 </div>
               ) : (
@@ -159,12 +159,12 @@ export default function MyNotificationsPage() {
                   <div
                     key={n.id}
                     className={`flex items-center justify-between gap-4 px-5 py-3.5 text-xs ${
-                      !n.is_read ? "bg-violet-500/5" : ""
+                      !n.is_read ? "bg-[#C99591]/8" : ""
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-zinc-100">{n.title}</span>
+                        <span className="font-semibold text-[#352C28]">{n.title}</span>
                         <Badge
                           variant={
                             n.priority === "critical"
@@ -178,8 +178,8 @@ export default function MyNotificationsPage() {
                         </Badge>
                         {!n.is_read ? <Badge variant="emerald">New</Badge> : null}
                       </div>
-                      <p className="text-zinc-400">{n.message}</p>
-                      <span className="block font-mono text-[10px] text-zinc-500">
+                      <p className="text-[#776B63]">{n.message}</p>
+                      <span className="block font-mono text-[10px] text-[#352C28]0">
                         {new Date(n.created_at).toLocaleString()}
                       </span>
                     </div>
@@ -188,7 +188,7 @@ export default function MyNotificationsPage() {
                         <Link
                           href={n.action_url}
                           onClick={() => !n.is_read && void handleRead(n.id)}
-                          className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-violet-300"
+                          className="rounded border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#8A614A]"
                         >
                           Open
                         </Link>
@@ -197,7 +197,7 @@ export default function MyNotificationsPage() {
                         <button
                           type="button"
                           onClick={() => void handleRead(n.id)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-emerald-400"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#54856D]"
                         >
                           <Check className="h-3.5 w-3.5" />
                         </button>
@@ -206,7 +206,7 @@ export default function MyNotificationsPage() {
                         <button
                           type="button"
                           onClick={() => void handleDelete(n.id)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -222,18 +222,18 @@ export default function MyNotificationsPage() {
             <CardHeader
               title="Personal Alert History"
               subtitle="Operational alerts associated with your employee profile."
-              action={<AlertTriangle className="h-4 w-4 text-amber-400" />}
+              action={<AlertTriangle className="h-4 w-4 text-[#A87A35]" />}
             />
-            <div className="divide-y divide-zinc-800/60">
+            <div className="divide-y divide-[#E9DED2]">
               {myAlerts.length === 0 ? (
-                <div className="p-6 text-center text-xs text-zinc-500">
+                <div className="p-6 text-center text-xs text-[#352C28]0">
                   No personal alerts recorded.
                 </div>
               ) : (
                 myAlerts.map((a) => (
                   <div key={a.id} className="space-y-1 px-4 py-3 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-zinc-100">{a.title}</span>
+                      <span className="font-semibold text-[#352C28]">{a.title}</span>
                       <Badge
                         variant={
                           a.severity === "critical"
@@ -246,8 +246,8 @@ export default function MyNotificationsPage() {
                         {a.severity}
                       </Badge>
                     </div>
-                    <p className="text-zinc-400">{a.description}</p>
-                    <div className="flex justify-between font-mono text-[10px] text-zinc-500">
+                    <p className="text-[#776B63]">{a.description}</p>
+                    <div className="flex justify-between font-mono text-[10px] text-[#352C28]0">
                       <span>{new Date(a.triggered_at).toLocaleString()}</span>
                       <span className="uppercase">{a.status}</span>
                     </div>

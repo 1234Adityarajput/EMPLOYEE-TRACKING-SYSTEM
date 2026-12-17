@@ -103,10 +103,10 @@ export default function SecurityAndSessionsPage() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
             Security Settings, Active Sessions & Login History
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Inspect active JWT sessions, revoke access immediately, review failed login & lockout events, and rotate credentials.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function SecurityAndSessionsPage() {
             type="button"
             onClick={() => void load()}
             disabled={!authToken || loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -124,7 +124,7 @@ export default function SecurityAndSessionsPage() {
             type="button"
             onClick={() => void logoutAll()}
             disabled={!authToken}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#BB6666]/35 bg-[#BB6666]/14 px-3 py-1.5 text-xs font-semibold text-[#8C3B3B] hover:bg-[#A65353]/25 disabled:opacity-50"
           >
             <LogOut className="h-3.5 w-3.5" />
             Logout All My Sessions
@@ -138,16 +138,16 @@ export default function SecurityAndSessionsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Active Sessions */}
-        <div className="rounded-xl border border-zinc-800/90 bg-[#111114] lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-              <Lock className="h-4 w-4 text-emerald-400" />
+        <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] lg:col-span-2">
+          <div className="flex items-center justify-between border-b border-[#E9DED2] px-4 py-3">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#352C28]">
+              <Lock className="h-4 w-4 text-[#54856D]" />
               Active User Sessions ({sessions.length})
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <tr>
                   <th className="px-4 py-2.5">User</th>
                   <th className="px-4 py-2.5">IP / Agent</th>
@@ -156,10 +156,10 @@ export default function SecurityAndSessionsPage() {
                   <th className="px-4 py-2.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/80">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {sessions.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-6 text-center text-zinc-500">
+                    <td colSpan={5} className="px-4 py-6 text-center text-[#352C28]0">
                       No active tracked sessions found.
                     </td>
                   </tr>
@@ -167,22 +167,22 @@ export default function SecurityAndSessionsPage() {
                   sessions.map((s) => (
                     <tr key={s.id}>
                       <td className="px-4 py-2.5">
-                        <div className="font-medium text-zinc-200">{s.user_name}</div>
-                        <div className="text-[11px] text-zinc-500">{s.user_email}</div>
+                        <div className="font-medium text-[#352C28]">{s.user_name}</div>
+                        <div className="text-[11px] text-[#352C28]0">{s.user_email}</div>
                       </td>
-                      <td className="px-4 py-2.5 text-zinc-400">
+                      <td className="px-4 py-2.5 text-[#776B63]">
                         <div className="font-mono">{s.ip_address ?? "unknown"}</div>
-                        <div className="max-w-[180px] truncate text-[10px] text-zinc-500">
+                        <div className="max-w-[180px] truncate text-[10px] text-[#352C28]0">
                           {s.user_agent ?? "—"}
                         </div>
                       </td>
-                      <td className="px-4 py-2.5 text-zinc-400">{formatDateTime(s.issued_at)}</td>
-                      <td className="px-4 py-2.5 text-zinc-400">{formatDateTime(s.expires_at)}</td>
+                      <td className="px-4 py-2.5 text-[#776B63]">{formatDateTime(s.issued_at)}</td>
+                      <td className="px-4 py-2.5 text-[#776B63]">{formatDateTime(s.expires_at)}</td>
                       <td className="px-4 py-2.5 text-right">
                         <button
                           type="button"
                           onClick={() => void terminateSession(s.id)}
-                          className="rounded border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
+                          className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-2.5 py-1 text-[11px] text-[#9E4949] hover:bg-[#BB6666]/20"
                         >
                           Terminate
                         </button>
@@ -198,36 +198,36 @@ export default function SecurityAndSessionsPage() {
         {/* Change Own Password */}
         <form
           onSubmit={handleChangePassword}
-          className="space-y-4 rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs"
+          className="space-y-4 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs"
         >
-          <h2 className="flex items-center gap-2 border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
-            <KeyRound className="h-4 w-4 text-violet-400" />
+          <h2 className="flex items-center gap-2 border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
+            <KeyRound className="h-4 w-4 text-[#B88B72]" />
             Change Own Password
           </h2>
           <div>
-            <label className="mb-1 block text-zinc-400">Current Password</label>
+            <label className="mb-1 block text-[#776B63]">Current Password</label>
             <input
               required
               type="password"
               value={pwdForm.current_password}
               onChange={(e) => setPwdForm({ ...pwdForm, current_password: e.target.value })}
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-zinc-400">New Password</label>
+            <label className="mb-1 block text-[#776B63]">New Password</label>
             <input
               required
               type="password"
               value={pwdForm.new_password}
               onChange={(e) => setPwdForm({ ...pwdForm, new_password: e.target.value })}
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
             />
           </div>
           <button
             type="submit"
             disabled={!authToken}
-            className="w-full rounded-lg bg-violet-600 py-2 font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+            className="w-full rounded-lg bg-[#C99591] py-2 font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
           >
             Update Password & Invalidate Old Tokens
           </button>
@@ -235,13 +235,13 @@ export default function SecurityAndSessionsPage() {
       </div>
 
       {/* Login History */}
-      <div className="rounded-xl border border-zinc-800/90 bg-[#111114]">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-            <ShieldAlert className="h-4 w-4 text-amber-400" />
+      <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2]">
+        <div className="flex items-center justify-between border-b border-[#E9DED2] px-4 py-3">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#352C28]">
+            <ShieldAlert className="h-4 w-4 text-[#A87A35]" />
             Authentication & Lockout History
           </h2>
-          <label className="flex items-center gap-2 text-xs text-zinc-300">
+          <label className="flex items-center gap-2 text-xs text-[#352C28]">
             <input
               type="checkbox"
               checked={onlyFailures}
@@ -252,7 +252,7 @@ export default function SecurityAndSessionsPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+            <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
               <tr>
                 <th className="px-4 py-2.5">Timestamp</th>
                 <th className="px-4 py-2.5">Email</th>
@@ -261,27 +261,27 @@ export default function SecurityAndSessionsPage() {
                 <th className="px-4 py-2.5">IP Address</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/80">
+            <tbody className="divide-y divide-[#E9DED2]">
               {logins.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-6 text-center text-zinc-500">
+                  <td colSpan={5} className="px-4 py-6 text-center text-[#352C28]0">
                     No authentication events logged yet.
                   </td>
                 </tr>
               ) : (
                 logins.map((l) => (
                   <tr key={l.id}>
-                    <td className="px-4 py-2.5 text-zinc-400">{formatDateTime(l.occurred_at)}</td>
-                    <td className="px-4 py-2.5 font-medium text-zinc-200">{l.email}</td>
+                    <td className="px-4 py-2.5 text-[#776B63]">{formatDateTime(l.occurred_at)}</td>
+                    <td className="px-4 py-2.5 font-medium text-[#352C28]">{l.email}</td>
                     <td className="px-4 py-2.5">
                       {l.success ? (
-                        <span className="text-emerald-300">Success</span>
+                        <span className="text-[#3E6B55]">Success</span>
                       ) : (
-                        <span className="text-rose-400">Failed</span>
+                        <span className="text-[#BB6666]">Failed</span>
                       )}
                     </td>
-                    <td className="px-4 py-2.5 text-zinc-400">{l.failure_reason ?? "—"}</td>
-                    <td className="px-4 py-2.5 font-mono text-zinc-400">{l.ip_address ?? "—"}</td>
+                    <td className="px-4 py-2.5 text-[#776B63]">{l.failure_reason ?? "—"}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#776B63]">{l.ip_address ?? "—"}</td>
                   </tr>
                 ))
               )}

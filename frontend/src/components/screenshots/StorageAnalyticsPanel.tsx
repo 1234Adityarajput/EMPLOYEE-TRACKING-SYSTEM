@@ -35,32 +35,32 @@ export function StorageAnalyticsPanel({
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-[11px] text-zinc-400">
+          <div className="flex items-center justify-between text-[11px] text-[#776B63]">
             <span>Total Storage Used</span>
-            <HardDrive className="h-3.5 w-3.5 text-violet-400" />
+            <HardDrive className="h-3.5 w-3.5 text-[#B88B72]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-zinc-100">
+          <div className="mt-2 text-2xl font-semibold text-[#352C28]">
             {fmtBytes(storage.total_storage_bytes)}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="text-[11px] text-zinc-400">Total Stored Captures</div>
-          <div className="mt-2 text-2xl font-semibold text-zinc-100">
+          <div className="text-[11px] text-[#776B63]">Total Stored Captures</div>
+          <div className="mt-2 text-2xl font-semibold text-[#352C28]">
             {storage.screenshot_count}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="text-[11px] text-zinc-400">Average Capture Size</div>
-          <div className="mt-2 text-2xl font-semibold text-emerald-400">
+          <div className="text-[11px] text-[#776B63]">Average Capture Size</div>
+          <div className="mt-2 text-2xl font-semibold text-[#54856D]">
             {fmtBytes(storage.average_size_bytes)}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-[11px] text-zinc-400">
+          <div className="flex items-center justify-between text-[11px] text-[#776B63]">
             <span>Expiring Within 7 Days</span>
-            <CalendarClock className="h-3.5 w-3.5 text-amber-400" />
+            <CalendarClock className="h-3.5 w-3.5 text-[#A87A35]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-amber-300">
+          <div className="mt-2 text-2xl font-semibold text-[#8C6429]">
             {storage.expiring_within_7d_count}
           </div>
         </Card>
@@ -76,7 +76,7 @@ export function StorageAnalyticsPanel({
                 <button
                   type="button"
                   onClick={() => setConfirmOpen(true)}
-                  className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
+                  className="inline-flex items-center gap-1 rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-2.5 py-1 text-[11px] text-[#9E4949] hover:bg-[#BB6666]/20"
                 >
                   <Trash2 className="h-3 w-3" />
                   Purge Expired
@@ -86,22 +86,22 @@ export function StorageAnalyticsPanel({
           />
           <div className="mt-3 space-y-3">
             {storage.by_department.length === 0 ? (
-              <div className="py-6 text-center text-xs text-zinc-500">
+              <div className="py-6 text-center text-xs text-[#352C28]0">
                 No department storage usage yet.
               </div>
             ) : (
               storage.by_department.map((d) => (
                 <div key={d.department_name} className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-zinc-200">{d.department_name}</span>
-                    <span className="font-mono text-zinc-400">
+                    <span className="text-[#352C28]">{d.department_name}</span>
+                    <span className="font-mono text-[#776B63]">
                       {fmtBytes(d.storage_bytes)} ({d.screenshot_count} files ·{" "}
                       {d.share_percentage.toFixed(1)}%)
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-900">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8D9C7]/55">
                     <div
-                      className="h-full bg-violet-500"
+                      className="h-full bg-[#C99591]"
                       style={{ width: `${Math.min(100, d.share_percentage)}%` }}
                     />
                   </div>
@@ -119,7 +119,7 @@ export function StorageAnalyticsPanel({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                   <th className="py-2 pr-3">Employee</th>
                   <th className="py-2 pr-3">Department</th>
                   <th className="py-2 pr-3">Count</th>
@@ -127,10 +127,10 @@ export function StorageAnalyticsPanel({
                   <th className="py-2 text-right">Storage Used</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {storage.by_employee.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-zinc-500">
+                    <td colSpan={5} className="py-6 text-center text-[#352C28]0">
                       No employee storage entries in this period.
                     </td>
                   </tr>
@@ -138,23 +138,23 @@ export function StorageAnalyticsPanel({
                   storage.by_employee.map((emp) => (
                     <tr key={emp.employee_id}>
                       <td className="py-2.5 pr-3">
-                        <div className="font-medium text-zinc-100">
+                        <div className="font-medium text-[#352C28]">
                           {emp.employee_name}
                         </div>
-                        <div className="font-mono text-[10px] text-zinc-500">
+                        <div className="font-mono text-[10px] text-[#352C28]0">
                           {emp.employee_code}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-3 text-zinc-300">
+                      <td className="py-2.5 pr-3 text-[#352C28]">
                         {emp.department_name}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-zinc-300">
+                      <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                         {emp.screenshot_count}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-zinc-400">
+                      <td className="py-2.5 pr-3 font-mono text-[#776B63]">
                         {fmtBytes(emp.average_size_bytes)}
                       </td>
-                      <td className="py-2.5 text-right font-mono text-zinc-100">
+                      <td className="py-2.5 text-right font-mono text-[#352C28]">
                         {fmtBytes(emp.storage_bytes)}
                       </td>
                     </tr>

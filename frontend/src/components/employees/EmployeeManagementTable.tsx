@@ -105,16 +105,16 @@ export function EmployeeManagementTable({
     <button
       type="button"
       onClick={() => onSortChange(field)}
-      className="inline-flex items-center gap-1 font-medium text-zinc-400 hover:text-zinc-100"
+      className="inline-flex items-center gap-1 font-medium text-[#776B63] hover:text-[#352C28]"
     >
       <span>{label}</span>
       <ArrowUpDown
         className={`h-3 w-3 ${
-          sortBy === field ? "text-violet-400" : "text-zinc-600"
+          sortBy === field ? "text-[#B88B72]" : "text-[#A59A91]"
         }`}
       />
       {sortBy === field ? (
-        <span className="text-[10px] text-violet-400">
+        <span className="text-[10px] text-[#B88B72]">
           {sortOrder === "asc" ? "↑" : "↓"}
         </span>
       ) : null}
@@ -138,17 +138,17 @@ export function EmployeeManagementTable({
       />
 
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#352C28]0" />
             <input
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search name, ID, email..."
               aria-label="Search employees"
-              className="h-8.5 w-56 rounded-md border border-zinc-800 bg-zinc-950 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-violet-500/60 focus:outline-none"
+              className="h-8.5 w-56 rounded-md border border-[#E9DED2] bg-white pl-8 pr-3 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
             />
           </div>
 
@@ -156,7 +156,7 @@ export function EmployeeManagementTable({
             aria-label="Filter by department"
             value={departmentFilter}
             onChange={(e) => onDepartmentFilterChange(e.target.value)}
-            className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+            className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -174,7 +174,7 @@ export function EmployeeManagementTable({
                 e.target.value as EmploymentType | ""
               )
             }
-            className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+            className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
           >
             <option value="">All Types</option>
             <option value="full_time">Full-Time</option>
@@ -191,7 +191,7 @@ export function EmployeeManagementTable({
                 e.target.value as "all" | "active" | "inactive"
               )
             }
-            className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+            className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Accounts</option>
@@ -199,7 +199,7 @@ export function EmployeeManagementTable({
           </select>
         </div>
 
-        <div className="text-[11px] text-zinc-500">
+        <div className="text-[11px] text-[#352C28]0">
           {total} total employee{total === 1 ? "" : "s"}
         </div>
       </div>
@@ -208,7 +208,7 @@ export function EmployeeManagementTable({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-zinc-800/80 bg-zinc-950/60 text-zinc-400">
+            <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
               <th className="px-5 py-3">
                 {renderSortBtn("full_name", "Employee")}
               </th>
@@ -232,12 +232,12 @@ export function EmployeeManagementTable({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-zinc-800/60">
+          <tbody className="divide-y divide-[#E9DED2]">
             {loading ? (
               <tr>
                 <td
                   colSpan={10}
-                  className="px-5 py-10 text-center text-xs text-zinc-500"
+                  className="px-5 py-10 text-center text-xs text-[#352C28]0"
                 >
                   Loading employee records...
                 </td>
@@ -246,34 +246,34 @@ export function EmployeeManagementTable({
               <tr>
                 <td
                   colSpan={10}
-                  className="px-5 py-12 text-center text-xs text-zinc-500"
+                  className="px-5 py-12 text-center text-xs text-[#352C28]0"
                 >
                   No employees found matching your filters.
                 </td>
               </tr>
             ) : (
               employees.map((emp) => (
-                <tr key={emp.id} className="hover:bg-zinc-900/50">
+                <tr key={emp.id} className="hover:bg-[#E8D9C7]/55/50">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-[10px] font-semibold text-zinc-200">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D5B9A9] bg-[#E8D9C7]/55 text-[10px] font-semibold text-[#352C28]">
                         {getInitials(emp.full_name)}
                       </div>
                       <div>
-                        <div className="flex items-center gap-1.5 font-medium text-zinc-100">
+                        <div className="flex items-center gap-1.5 font-medium text-[#352C28]">
                           <Link
                             href={`/employees/${emp.id}`}
-                            className="hover:text-violet-300"
+                            className="hover:text-[#493A34]"
                           >
                             {emp.full_name}
                           </Link>
                           {emp.is_demo ? (
-                            <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[9px] font-semibold text-amber-300">
+                            <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
                               DEMO
                             </span>
                           ) : null}
                         </div>
-                        <div className="text-[10px] text-zinc-500">
+                        <div className="text-[10px] text-[#352C28]0">
                           {emp.devices_count} device
                           {emp.devices_count === 1 ? "" : "s"}
                         </div>
@@ -281,16 +281,16 @@ export function EmployeeManagementTable({
                     </div>
                   </td>
 
-                  <td className="px-4 py-3 font-mono text-zinc-300">
+                  <td className="px-4 py-3 font-mono text-[#352C28]">
                     {emp.employee_code}
                   </td>
 
-                  <td className="px-4 py-3 text-zinc-400">{emp.email}</td>
-                  <td className="px-4 py-3 text-zinc-300">
+                  <td className="px-4 py-3 text-[#776B63]">{emp.email}</td>
+                  <td className="px-4 py-3 text-[#352C28]">
                     {emp.department_name}
                   </td>
-                  <td className="px-4 py-3 text-zinc-300">{emp.designation}</td>
-                  <td className="px-4 py-3 text-zinc-400">
+                  <td className="px-4 py-3 text-[#352C28]">{emp.designation}</td>
+                  <td className="px-4 py-3 text-[#776B63]">
                     {TYPE_LABELS[emp.employment_type]}
                   </td>
                   <td className="px-4 py-3">
@@ -302,7 +302,7 @@ export function EmployeeManagementTable({
                       {LOCATION_LABELS[emp.work_location]}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 font-mono text-zinc-400">
+                  <td className="px-4 py-3 font-mono text-[#776B63]">
                     {emp.joining_date}
                   </td>
                   <td className="px-4 py-3">
@@ -325,7 +325,7 @@ export function EmployeeManagementTable({
                     <div className="inline-flex items-center justify-end gap-1">
                       <Link
                         href={`/employees/${emp.id}`}
-                        className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900"
+                        className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/55"
                         title="View Employee Details"
                         aria-label={`View ${emp.full_name}`}
                       >
@@ -334,7 +334,7 @@ export function EmployeeManagementTable({
                       <button
                         type="button"
                         onClick={() => onEdit(emp)}
-                        className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900"
+                        className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/55"
                         title="Edit Employee"
                         aria-label={`Edit ${emp.full_name}`}
                       >
@@ -343,10 +343,10 @@ export function EmployeeManagementTable({
                       <button
                         type="button"
                         onClick={() => onToggleActive(emp)}
-                        className={`rounded border border-zinc-800 bg-zinc-950 p-1.5 hover:bg-zinc-900 ${
+                        className={`rounded border border-[#E9DED2] bg-white p-1.5 hover:bg-[#E8D9C7]/55 ${
                           emp.is_account_active
-                            ? "text-rose-400 hover:border-rose-500/40"
-                            : "text-emerald-400 hover:border-emerald-500/40"
+                            ? "text-[#BB6666] hover:border-[#BB6666]/35"
+                            : "text-[#54856D] hover:border-[#54856D]/35"
                         }`}
                         title={
                           emp.is_account_active
@@ -375,14 +375,14 @@ export function EmployeeManagementTable({
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 px-5 py-3 text-xs text-zinc-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
         <div className="flex items-center gap-2">
           <span>Rows per page:</span>
           <select
             aria-label="Rows per page"
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 focus:outline-none"
+            className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28] focus:outline-none"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -398,7 +398,7 @@ export function EmployeeManagementTable({
             type="button"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
-            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900 disabled:opacity-40"
+            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55 disabled:opacity-40"
             aria-label="Previous page"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
@@ -407,7 +407,7 @@ export function EmployeeManagementTable({
             type="button"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
-            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900 disabled:opacity-40"
+            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55 disabled:opacity-40"
             aria-label="Next page"
           >
             <ChevronRight className="h-3.5 w-3.5" />

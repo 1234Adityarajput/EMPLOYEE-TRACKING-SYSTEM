@@ -74,9 +74,9 @@ export function AuthorizedThumbnail({
   if (errMsg) {
     return (
       <div
-        className={`flex flex-col items-center justify-center rounded-md border border-zinc-800 bg-[#09090b] text-zinc-500 ${className}`}
+        className={`flex flex-col items-center justify-center rounded-md border border-[#E9DED2] bg-[#F5EFE6] text-[#352C28]0 ${className}`}
       >
-        <Lock className="h-5 w-5 text-zinc-600" />
+        <Lock className="h-5 w-5 text-[#A59A91]" />
         <span className="mt-1.5 text-[11px]">{errMsg}</span>
       </div>
     );
@@ -85,16 +85,16 @@ export function AuthorizedThumbnail({
   if (!srcUrl) {
     return (
       <div
-        className={`flex flex-col items-center justify-center rounded-md border border-zinc-800 bg-[#09090b] text-zinc-500 ${className}`}
+        className={`flex flex-col items-center justify-center rounded-md border border-[#E9DED2] bg-[#F5EFE6] text-[#352C28]0 ${className}`}
       >
-        <Camera className="h-5 w-5 animate-pulse text-zinc-600" />
+        <Camera className="h-5 w-5 animate-pulse text-[#A59A91]" />
         <span className="mt-1.5 text-[11px]">Loading capture...</span>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-md border border-zinc-800 bg-[#09090b] ${className}`}>
+    <div className={`relative overflow-hidden rounded-md border border-[#E9DED2] bg-[#F5EFE6] ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={srcUrl}
@@ -102,7 +102,7 @@ export function AuthorizedThumbnail({
         className="h-full w-full object-cover"
       />
       {isDemoMode ? (
-        <span className="absolute top-2 right-2 rounded border border-amber-500/50 bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+        <span className="absolute top-2 right-2 rounded border border-amber-500/50 bg-[#C59653]/16 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#8C6429]">
           DEMO
         </span>
       ) : null}

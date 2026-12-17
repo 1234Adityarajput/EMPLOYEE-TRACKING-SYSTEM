@@ -92,17 +92,17 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
             <Badge variant={isLive ? "emerald" : "amber"} dot>
               {isLive ? "LIVE BACKEND DATA" : "SIMULATED SAMPLE"}
             </Badge>
-            <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+            <div className="inline-flex rounded-[9px] border border-[#E9DED2] bg-[#F5EFE6] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => {
                   setMode("live");
                   setHoveredIdx(null);
                 }}
-                className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                   isLive
-                    ? "bg-zinc-800 text-zinc-100"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-white text-[#352C28] shadow-xs"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 Live Latency
@@ -113,10 +113,10 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
                   setMode("simulated");
                   setHoveredIdx(null);
                 }}
-                className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                   !isLive
-                    ? "bg-violet-500/20 text-violet-200"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591]/20 text-[#493A34]"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 Simulated WFH Preview
@@ -128,20 +128,20 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
 
       <div className="p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-3 text-zinc-400">
-            <span className="font-mono text-zinc-200">
+          <div className="flex items-center gap-3 text-[#776B63]">
+            <span className="font-mono font-semibold text-[#352C28]">
               {activePoint ? activePoint.primaryValue : "—"}
             </span>
             <span>{activePoint ? activePoint.secondaryLabel : ""}</span>
           </div>
-          <span className="font-mono text-zinc-500">
+          <span className="font-mono text-[#A59A91]">
             {isLive
               ? `${latencySamples.length} live probe(s) recorded`
               : "8 simulated hourly buckets (Phase 2 preview)"}
           </span>
         </div>
 
-        <div className="relative w-full overflow-hidden rounded-md border border-zinc-800/80 bg-[#0b0b0e] p-2">
+        <div className="relative w-full overflow-hidden rounded-xl border border-[#E9DED2] bg-white p-2">
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="h-52 w-full select-none"
@@ -152,12 +152,12 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
               <linearGradient id="wfAreaFill" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor={isLive ? "#10b981" : "#8b5cf6"}
+                  stopColor={isLive ? "#54856D" : "#B88B72"}
                   stopOpacity="0.22"
                 />
                 <stop
                   offset="100%"
-                  stopColor={isLive ? "#10b981" : "#8b5cf6"}
+                  stopColor={isLive ? "#54856D" : "#B88B72"}
                   stopOpacity="0.0"
                 />
               </linearGradient>
@@ -172,7 +172,7 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
                   x2={width - padX}
                   y1={y}
                   y2={y}
-                  stroke="#27272a"
+                  stroke="#E9DED2"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                 />
@@ -185,8 +185,8 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
               <path
                 d={linePath}
                 fill="none"
-                stroke={isLive ? "#10b981" : "#8b5cf6"}
-                strokeWidth="2"
+                stroke={isLive ? "#54856D" : "#B88B72"}
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -203,11 +203,11 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
                     fill={
                       isLive
                         ? pt.ok
-                          ? "#10b981"
-                          : "#ef4444"
-                        : "#8b5cf6"
+                          ? "#54856D"
+                          : "#BB6666"
+                        : "#B88B72"
                     }
-                    stroke="#09090b"
+                    stroke="#FAF7F2"
                     strokeWidth="1.5"
                     className="cursor-pointer transition-all"
                     onMouseEnter={() => setHoveredIdx(idx)}
@@ -216,7 +216,7 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
                     x={pt.x}
                     y={height - 6}
                     textAnchor="middle"
-                    fill="#71717a"
+                    fill="#776B63"
                     fontSize="10"
                     fontFamily="monospace"
                   >

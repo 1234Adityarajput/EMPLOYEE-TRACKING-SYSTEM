@@ -66,33 +66,33 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 : Info;
           const borderClass =
             toast.type === "success"
-              ? "border-emerald-500/40"
+              ? "border-[#54856D]/40"
               : toast.type === "error"
-                ? "border-rose-500/40"
-                : "border-violet-500/40";
+                ? "border-[#BB6666]/45"
+                : "border-[#B88B72]/45";
           const iconClass =
             toast.type === "success"
-              ? "text-emerald-400"
+              ? "text-[#54856D]"
               : toast.type === "error"
-                ? "text-rose-400"
-                : "text-violet-400";
+                ? "text-[#BB6666]"
+                : "text-[#B88B72]";
 
           return (
             <div
               key={toast.id}
-              className={`flex items-start gap-3 rounded-lg border ${borderClass} bg-[#111114] p-3.5 shadow-2xl`}
+              className={`flex items-start gap-3 rounded-[14px] border ${borderClass} bg-[#FAF7F2] p-3.5 shadow-[0_12px_32px_-8px_rgba(73,58,52,0.18)]`}
             >
               <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconClass}`} />
               <div className="min-w-0 flex-1 text-xs">
-                <div className="font-semibold text-zinc-100">{toast.title}</div>
+                <div className="font-semibold text-[#352C28]">{toast.title}</div>
                 {toast.message ? (
-                  <div className="mt-0.5 text-zinc-400">{toast.message}</div>
+                  <div className="mt-0.5 text-[#776B63]">{toast.message}</div>
                 ) : null}
               </div>
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
-                className="rounded p-0.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
+                className="rounded p-0.5 text-[#A59A91] hover:bg-[#E8D9C7]/60 hover:text-[#352C28]"
                 aria-label="Dismiss notification"
               >
                 <X className="h-3.5 w-3.5" />

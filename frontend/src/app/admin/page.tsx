@@ -23,7 +23,7 @@ function BarListChart({
   items,
   labelKey,
   valueKey,
-  colorClass = "bg-violet-500",
+  colorClass = "bg-[#C99591]",
 }: {
   title: string;
   items: Array<Record<string, string | number>>;
@@ -33,10 +33,10 @@ function BarListChart({
 }) {
   const maxVal = Math.max(1, ...items.map((i) => Number(i[valueKey] || 0)));
   return (
-    <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-4">
-      <h3 className="text-sm font-semibold text-zinc-100">{title}</h3>
+    <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-4">
+      <h3 className="text-sm font-semibold text-[#352C28]">{title}</h3>
       {items.length === 0 ? (
-        <div className="mt-4 rounded-lg border border-dashed border-zinc-800 p-6 text-center text-xs text-zinc-500">
+        <div className="mt-4 rounded-lg border border-dashed border-[#E9DED2] p-6 text-center text-xs text-[#352C28]0">
           No database records yet.
         </div>
       ) : (
@@ -48,10 +48,10 @@ function BarListChart({
             return (
               <div key={`${label}-${idx}`} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="truncate font-medium text-zinc-300">{label}</span>
-                  <span className="font-mono text-zinc-400">{val}</span>
+                  <span className="truncate font-medium text-[#352C28]">{label}</span>
+                  <span className="font-mono text-[#776B63]">{val}</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-900">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8D9C7]/55">
                   <div
                     className={`h-full rounded-full ${colorClass} transition-all duration-300`}
                     style={{ width: `${pct}%` }}
@@ -95,49 +95,49 @@ export default function SystemAdminOverviewPage() {
       label: "Total Registered Devices",
       value: data?.total_registered_devices ?? 0,
       icon: Laptop,
-      accent: "text-violet-400",
+      accent: "text-[#B88B72]",
     },
     {
       label: "Active Devices",
       value: data?.active_devices ?? 0,
       icon: CheckCircle2,
-      accent: "text-emerald-400",
+      accent: "text-[#54856D]",
     },
     {
       label: "Offline Devices",
       value: data?.offline_devices ?? 0,
       icon: WifiOff,
-      accent: "text-amber-400",
+      accent: "text-[#A87A35]",
     },
     {
       label: "Revoked Devices",
       value: data?.revoked_devices ?? 0,
       icon: ShieldOff,
-      accent: "text-rose-400",
+      accent: "text-[#BB6666]",
     },
     {
       label: "Windows Agent Versions",
       value: data?.windows_agent_versions_count ?? 0,
       icon: Shield,
-      accent: "text-sky-400",
+      accent: "text-[#7189A8]",
     },
     {
       label: "Security Alerts (30d)",
       value: data?.security_alerts_count ?? 0,
       icon: AlertTriangle,
-      accent: "text-rose-400",
+      accent: "text-[#BB6666]",
     },
     {
       label: "Pending Device Approvals",
       value: data?.pending_device_approvals ?? 0,
       icon: Clock,
-      accent: "text-amber-400",
+      accent: "text-[#A87A35]",
     },
     {
       label: "Total System Users",
       value: data?.total_system_users ?? 0,
       icon: Users,
-      accent: "text-violet-300",
+      accent: "text-[#8A614A]",
     },
   ];
 
@@ -146,14 +146,14 @@ export default function SystemAdminOverviewPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+            <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
               System Administration Dashboard
             </h1>
-            <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+            <span className="rounded-full border border-[#7189A8]/35 bg-[#7189A8]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#4E698A]">
               Windows-Only Agent Scope
             </span>
           </div>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Centralized device credentials, Windows agent rollouts, RBAC policies, audit telemetry, and infrastructure health.
           </p>
         </div>
@@ -162,14 +162,14 @@ export default function SystemAdminOverviewPage() {
             type="button"
             onClick={() => void load()}
             disabled={!authToken || loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] transition hover:bg-[#E8D9C7]/75 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </button>
           <Link
             href="/admin/devices"
-            className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+            className="rounded-lg bg-[#C99591] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#B98283]"
           >
             Manage Devices
           </Link>
@@ -186,13 +186,13 @@ export default function SystemAdminOverviewPage() {
           return (
             <div
               key={kpi.label}
-              className="rounded-xl border border-zinc-800/90 bg-[#111114] p-4"
+              className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-zinc-400">{kpi.label}</span>
+                <span className="text-xs font-medium text-[#776B63]">{kpi.label}</span>
                 <Icon className={`h-4 w-4 ${kpi.accent}`} />
               </div>
-              <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-100">
+              <div className="mt-2 text-2xl font-bold tracking-tight text-[#352C28]">
                 {loading && !data ? "—" : kpi.value}
               </div>
             </div>
@@ -206,28 +206,28 @@ export default function SystemAdminOverviewPage() {
           items={(data?.device_status_distribution ?? []) as Array<Record<string, string | number>>}
           labelKey="status"
           valueKey="count"
-          colorClass="bg-emerald-500"
+          colorClass="bg-[#54856D]"
         />
         <BarListChart
           title="Windows Agent Version Distribution"
           items={(data?.agent_version_distribution ?? []) as Array<Record<string, string | number>>}
           labelKey="version"
           valueKey="count"
-          colorClass="bg-sky-500"
+          colorClass="bg-[#7189A8]"
         />
         <BarListChart
           title="Device Registrations Over Time"
           items={(data?.registrations_over_time ?? []) as Array<Record<string, string | number>>}
           labelKey="date"
           valueKey="count"
-          colorClass="bg-violet-500"
+          colorClass="bg-[#C99591]"
         />
         <BarListChart
           title="Security Event Trends (Last 14 Days)"
           items={(data?.security_event_trends ?? []) as Array<Record<string, string | number>>}
           labelKey="date"
           valueKey="count"
-          colorClass="bg-rose-500"
+          colorClass="bg-[#BB6666]"
         />
       </div>
 
@@ -236,7 +236,7 @@ export default function SystemAdminOverviewPage() {
         items={(data?.department_device_distribution ?? []) as Array<Record<string, string | number>>}
         labelKey="department"
         valueKey="count"
-        colorClass="bg-amber-500"
+        colorClass="bg-[#C59653]"
       />
     </div>
   );

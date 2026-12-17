@@ -83,14 +83,14 @@ export default function EmployeeScreenshotTimelinePage() {
         <div className="flex items-center gap-3">
           <Link
             href="/screenshots"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Screenshots
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-semibold text-zinc-100">
+              <h1 className="text-lg font-semibold text-[#352C28]">
                 {data ? data.employee_name : "Employee Screenshot Timeline"}
               </h1>
               <Badge variant={isDemoMode ? "amber" : "emerald"}>
@@ -98,7 +98,7 @@ export default function EmployeeScreenshotTimelinePage() {
               </Badge>
             </div>
             {data ? (
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[#776B63]">
                 {data.employee_code} · {data.department_name} · {data.start_date} to{" "}
                 {data.end_date}
               </p>
@@ -107,7 +107,7 @@ export default function EmployeeScreenshotTimelinePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+          <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
             {DATE_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -115,8 +115,8 @@ export default function EmployeeScreenshotTimelinePage() {
                 onClick={() => setDateRange(opt.key)}
                 className={`rounded px-2.5 py-1 text-[11px] font-medium ${
                   dateRange === opt.key
-                    ? "bg-violet-600 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591] text-white"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 {opt.label}
@@ -127,7 +127,7 @@ export default function EmployeeScreenshotTimelinePage() {
             <button
               type="button"
               onClick={openAuthModal}
-              className="rounded-md bg-violet-600 px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white"
             >
               Sign In
             </button>
@@ -135,7 +135,7 @@ export default function EmployeeScreenshotTimelinePage() {
           <button
             type="button"
             onClick={() => setDemoMode(!isDemoMode)}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28]"
           >
             {isDemoMode ? "Live API" : "Demo"}
           </button>
@@ -143,49 +143,49 @@ export default function EmployeeScreenshotTimelinePage() {
       </div>
 
       {error ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#9E4949]">
           {error}
         </Card>
       ) : null}
 
       {loading && !data ? (
-        <Card className="p-8 text-center text-xs text-zinc-400">
+        <Card className="p-8 text-center text-xs text-[#776B63]">
           Loading employee screenshot sessions...
         </Card>
       ) : data ? (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Total Captures</span>
-                <Camera className="h-3.5 w-3.5 text-violet-400" />
+                <Camera className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {data.total_screenshots}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Work Sessions</span>
-                <Calendar className="h-3.5 w-3.5 text-emerald-400" />
+                <Calendar className="h-3.5 w-3.5 text-[#54856D]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-emerald-400">
+              <div className="mt-2 text-2xl font-semibold text-[#54856D]">
                 {data.session_groups.length}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Storage Used</span>
-                <HardDrive className="h-3.5 w-3.5 text-zinc-400" />
+                <HardDrive className="h-3.5 w-3.5 text-[#776B63]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {fmtBytes(data.total_storage_bytes)}
               </div>
             </Card>
           </div>
 
           {data.session_groups.length === 0 ? (
-            <Card className="p-8 text-center text-xs text-zinc-500">
+            <Card className="p-8 text-center text-xs text-[#352C28]0">
               No screenshots captured for this employee in the selected date range.
             </Card>
           ) : (
@@ -202,8 +202,8 @@ export default function EmployeeScreenshotTimelinePage() {
                     }`}
                     subtitle={`Device: ${grp.device_name} · ${grp.screenshots.length} screenshot(s)`}
                     action={
-                      <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
-                        <Monitor className="h-3.5 w-3.5 text-violet-400" />
+                      <span className="inline-flex items-center gap-1.5 text-xs text-[#776B63]">
+                        <Monitor className="h-3.5 w-3.5 text-[#B88B72]" />
                         {grp.session_status}
                       </span>
                     }
@@ -221,7 +221,7 @@ export default function EmployeeScreenshotTimelinePage() {
                           onClick={() =>
                             setViewerIndex(flatIdx >= 0 ? flatIdx : 0)
                           }
-                          className="rounded-lg border border-zinc-800 bg-zinc-950/80 p-3 text-left transition-colors hover:border-violet-500/40"
+                          className="rounded-lg border border-[#E9DED2] bg-white p-3 text-left transition-colors hover:border-[#D5B9A9]"
                         >
                           <AuthorizedThumbnail
                             item={shot}
@@ -229,15 +229,15 @@ export default function EmployeeScreenshotTimelinePage() {
                             isDemoMode={isDemoMode}
                             className="h-36 w-full"
                           />
-                          <div className="mt-2 flex items-center justify-between text-[11px] text-zinc-300">
+                          <div className="mt-2 flex items-center justify-between text-[11px] text-[#352C28]">
                             <span>
                               {new Date(shot.captured_at).toLocaleTimeString()}
                             </span>
-                            <span className="font-mono text-zinc-400">
+                            <span className="font-mono text-[#776B63]">
                               {fmtBytes(shot.file_size_bytes)}
                             </span>
                           </div>
-                          <div className="mt-0.5 truncate text-[11px] text-zinc-500">
+                          <div className="mt-0.5 truncate text-[11px] text-[#352C28]0">
                             {shot.active_application ?? "No foreground app metadata"}
                           </div>
                         </button>

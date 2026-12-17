@@ -197,7 +197,7 @@ export function ScreenshotPoliciesPanel({
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <Plus className="h-3.5 w-3.5" />
               New Screenshot Policy
@@ -207,24 +207,24 @@ export function ScreenshotPoliciesPanel({
 
         <div className="mt-3 space-y-2.5">
           {policies.length === 0 ? (
-            <div className="rounded-md border border-zinc-800 p-6 text-center text-xs text-zinc-500">
+            <div className="rounded-md border border-[#E9DED2] p-6 text-center text-xs text-[#352C28]0">
               No custom screenshot policies configured yet. Default tracking policy interval applies.
             </div>
           ) : (
             policies.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-zinc-800 bg-zinc-950/75 p-3.5"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E9DED2] bg-[#FAF7F2] p-3.5"
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-100">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#352C28]">
                     <span>{p.name}</span>
                     <Badge variant={p.is_enabled ? "emerald" : "rose"}>
                       {p.is_enabled ? "Enabled" : "Disabled"}
                     </Badge>
                     {p.is_default ? <Badge variant="purple">Default</Badge> : null}
                   </div>
-                  <div className="mt-1 flex flex-wrap gap-3 text-[11px] text-zinc-400">
+                  <div className="mt-1 flex flex-wrap gap-3 text-[11px] text-[#776B63]">
                     <span>Interval: {Math.round(p.capture_interval_seconds / 60)}m ({p.capture_interval_seconds}s)</span>
                     <span>Format: {p.image_format.toUpperCase()} ({p.image_quality}%)</span>
                     <span>Retention: {p.retention_days} days</span>
@@ -242,7 +242,7 @@ export function ScreenshotPoliciesPanel({
                   <button
                     type="button"
                     onClick={() => openEdit(p)}
-                    className="rounded border border-zinc-800 px-2.5 py-1 text-[11px] text-zinc-300 hover:bg-zinc-800"
+                    className="rounded border border-[#E9DED2] px-2.5 py-1 text-[11px] text-[#352C28] hover:bg-[#E8D9C7]/75"
                   >
                     Edit
                   </button>
@@ -250,7 +250,7 @@ export function ScreenshotPoliciesPanel({
                     <button
                       type="button"
                       onClick={() => void onDeletePolicy(p.id)}
-                      className="rounded border border-rose-500/40 px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-500/15"
+                      className="rounded border border-[#BB6666]/35 px-2 py-1 text-[11px] text-[#9E4949] hover:bg-[#A65353]/15"
                       title="Delete policy"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -268,25 +268,25 @@ export function ScreenshotPoliciesPanel({
         <CardHeader
           title="Screenshot Security & Access Audit Trail"
           subtitle="Immutable log of views, downloads, deletions, retention purges, and policy changes."
-          action={<Shield className="h-4 w-4 text-emerald-400" />}
+          action={<Shield className="h-4 w-4 text-[#54856D]" />}
         />
         <div className="mt-3 space-y-2">
           {auditLogs.length === 0 ? (
-            <div className="py-6 text-center text-xs text-zinc-500">
+            <div className="py-6 text-center text-xs text-[#352C28]0">
               No audit events recorded yet.
             </div>
           ) : (
             auditLogs.slice(0, 20).map((log) => (
               <div
                 key={log.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E9DED2] bg-[#FAF7F2] px-3 py-2 text-xs"
               >
                 <div className="flex items-center gap-2">
                   <Badge variant="purple">{log.action}</Badge>
-                  <span className="text-zinc-200">{log.actor_email ?? "system"}</span>
-                  <span className="text-zinc-400">{log.details}</span>
+                  <span className="text-[#352C28]">{log.actor_email ?? "system"}</span>
+                  <span className="text-[#776B63]">{log.details}</span>
                 </div>
-                <span className="text-[11px] text-zinc-500">
+                <span className="text-[11px] text-[#352C28]0">
                   {new Date(log.occurred_at).toLocaleString()}
                 </span>
               </div>
@@ -296,38 +296,38 @@ export function ScreenshotPoliciesPanel({
       </Card>
 
       {modalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-xl rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h2 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-xl rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h2 className="text-sm font-semibold text-[#352C28]">
                 {editing ? "Edit Screenshot Policy" : "Create Screenshot Policy"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-3.5 p-5 text-xs">
               {err ? (
-                <div className="rounded border border-rose-500/40 bg-rose-500/10 p-2.5 text-rose-300">
+                <div className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 p-2.5 text-[#9E4949]">
                   {err}
                 </div>
               ) : null}
               <div>
-                <label className="mb-1 block text-zinc-300">Policy Name *</label>
+                <label className="mb-1 block text-[#352C28]">Policy Name *</label>
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Standard WFH Monitoring"
-                  className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Capture Interval</label>
+                  <label className="mb-1 block text-[#352C28]">Capture Interval</label>
                   <select
                     value={preset}
                     onChange={(e) => {
@@ -335,7 +335,7 @@ export function ScreenshotPoliciesPanel({
                       setPreset(val);
                       if (val > 0) setIntervalSec(val);
                     }}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     {INTERVAL_PRESETS.map((p) => (
                       <option key={p.value} value={p.value}>
@@ -345,7 +345,7 @@ export function ScreenshotPoliciesPanel({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Interval Seconds (60–3600)
                   </label>
                   <input
@@ -354,42 +354,42 @@ export function ScreenshotPoliciesPanel({
                     max={3600}
                     value={intervalSec}
                     onChange={(e) => setIntervalSec(Number(e.target.value))}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Image Format</label>
+                  <label className="mb-1 block text-[#352C28]">Image Format</label>
                   <select
                     value={imageFormat}
                     onChange={(e) => setImageFormat(e.target.value as "jpeg" | "png")}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="jpeg">JPEG (Compressed)</option>
                     <option value="png">PNG (Lossless)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Quality (30–95)</label>
+                  <label className="mb-1 block text-[#352C28]">Quality (30–95)</label>
                   <input
                     type="number"
                     min={30}
                     max={95}
                     value={imageQuality}
                     onChange={(e) => setImageQuality(Number(e.target.value))}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Retention Days</label>
+                  <label className="mb-1 block text-[#352C28]">Retention Days</label>
                   <input
                     type="number"
                     min={1}
                     max={365}
                     value={retentionDays}
                     onChange={(e) => setRetentionDays(Number(e.target.value))}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
@@ -397,11 +397,11 @@ export function ScreenshotPoliciesPanel({
               {!editing ? (
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1 block text-zinc-300">Department Scope</label>
+                    <label className="mb-1 block text-[#352C28]">Department Scope</label>
                     <select
                       value={departmentId}
                       onChange={(e) => setDepartmentId(e.target.value)}
-                      className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                      className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
                     >
                       <option value="">All Departments</option>
                       {departments.map((d) => (
@@ -412,11 +412,11 @@ export function ScreenshotPoliciesPanel({
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-zinc-300">Employee Scope</label>
+                    <label className="mb-1 block text-[#352C28]">Employee Scope</label>
                     <select
                       value={employeeId}
                       onChange={(e) => setEmployeeId(e.target.value)}
-                      className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                      className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
                     >
                       <option value="">All Employees</option>
                       {employees.map((emp) => (
@@ -427,11 +427,11 @@ export function ScreenshotPoliciesPanel({
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-zinc-300">Work Schedule</label>
+                    <label className="mb-1 block text-[#352C28]">Work Schedule</label>
                     <select
                       value={scheduleId}
                       onChange={(e) => setScheduleId(e.target.value)}
-                      className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                      className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
                     >
                       <option value="">Any Schedule</option>
                       {schedules.map((s) => (
@@ -446,27 +446,27 @@ export function ScreenshotPoliciesPanel({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Effective Start Date</label>
+                  <label className="mb-1 block text-[#352C28]">Effective Start Date</label>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Effective End Date</label>
+                  <label className="mb-1 block text-[#352C28]">Effective End Date</label>
                   <input
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
 
               <div className="grid gap-2 pt-1 sm:grid-cols-2">
-                <label className="flex items-center gap-2 text-zinc-300">
+                <label className="flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={isEnabled}
@@ -474,7 +474,7 @@ export function ScreenshotPoliciesPanel({
                   />
                   Screenshot capture enabled
                 </label>
-                <label className="flex items-center gap-2 text-zinc-300">
+                <label className="flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={isDefault}
@@ -482,7 +482,7 @@ export function ScreenshotPoliciesPanel({
                   />
                   Organization default policy
                 </label>
-                <label className="flex items-center gap-2 text-zinc-300">
+                <label className="flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={allowPrivacyPause}
@@ -490,7 +490,7 @@ export function ScreenshotPoliciesPanel({
                   />
                   Allow employee privacy pause
                 </label>
-                <label className="flex items-center gap-2 text-zinc-300">
+                <label className="flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={allowManagerView}
@@ -504,14 +504,14 @@ export function ScreenshotPoliciesPanel({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-zinc-300"
+                  className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 px-3.5 py-2 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+                  className="rounded bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Policy"}
                 </button>

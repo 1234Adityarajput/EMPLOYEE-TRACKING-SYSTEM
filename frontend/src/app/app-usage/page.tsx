@@ -386,7 +386,7 @@ export default function ApplicationUsagePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-lg font-semibold text-zinc-100">
+            <h1 className="text-lg font-semibold text-[#352C28]">
               Application Usage &amp; Productivity Analytics
             </h1>
             {isDemoMode ? (
@@ -395,7 +395,7 @@ export default function ApplicationUsagePage() {
               <Badge variant="emerald">LIVE DATABASE</Badge>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#776B63]">
             Track Windows foreground applications, configurable productivity policies, and department benchmarks.
           </p>
         </div>
@@ -403,25 +403,25 @@ export default function ApplicationUsagePage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/websites"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
-            <Globe className="h-3.5 w-3.5 text-violet-400" />
+            <Globe className="h-3.5 w-3.5 text-[#B88B72]" />
             Website Usage
           </Link>
 
           <button
             type="button"
             onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
             {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
           </button>
 
           <button
             type="button"
             onClick={() => void handleExportCsv()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -431,13 +431,13 @@ export default function ApplicationUsagePage() {
 
       {/* Explicit Auth Prompt when Live Mode without Token */}
       {!isDemoMode && !authToken ? (
-        <Card className="border-violet-500/30 bg-violet-500/5 p-5">
+        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-sm font-semibold text-zinc-100">
+              <div className="text-sm font-semibold text-[#352C28]">
                 Admin Authentication Required for Live Telemetry
               </div>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[#776B63]">
                 Sign in with an Admin or Manager account to view real desktop agent records, or switch to Demo Mode for sample data preview.
               </p>
             </div>
@@ -445,7 +445,7 @@ export default function ApplicationUsagePage() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 Sign In to Live Backend
@@ -453,7 +453,7 @@ export default function ApplicationUsagePage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+                className="rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3.5 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
               >
                 Use Demo Mode
               </button>
@@ -482,8 +482,8 @@ export default function ApplicationUsagePage() {
                   onClick={() => setTab(t.id)}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? "border border-violet-500/40 bg-violet-500/15 text-zinc-100"
-                      : "border border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                      ? "border border-[#D5B9A9] bg-[#C99591]/15 text-[#352C28]"
+                      : "border border-transparent text-[#776B63] hover:bg-[#E8D9C7]/55 hover:text-[#352C28]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -494,7 +494,7 @@ export default function ApplicationUsagePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+            <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
               {DATE_OPTIONS.map((opt) => (
                 <button
                   key={opt.key}
@@ -505,8 +505,8 @@ export default function ApplicationUsagePage() {
                   }}
                   className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     dateRange === opt.key
-                      ? "bg-violet-600 text-white"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#C99591] text-white"
+                      : "text-[#776B63] hover:text-[#352C28]"
                   }`}
                 >
                   {opt.label}
@@ -520,14 +520,14 @@ export default function ApplicationUsagePage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
-                <span className="text-zinc-500">to</span>
+                <span className="text-[#352C28]0">to</span>
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
               </div>
             ) : null}
@@ -538,7 +538,7 @@ export default function ApplicationUsagePage() {
                 setDepartmentId(e.target.value);
                 setPage(1);
               }}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Departments</option>
               {effectiveDepartments.map((d) => (
@@ -555,7 +555,7 @@ export default function ApplicationUsagePage() {
                   setEmployeeId(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
               >
                 <option value="">All Employees</option>
                 {employees.map((e) => (
@@ -569,7 +569,7 @@ export default function ApplicationUsagePage() {
             {employeeId && !isDemoMode ? (
               <Link
                 href={`/app-usage/employees/${employeeId}`}
-                className="inline-flex items-center gap-1 rounded-md border border-violet-500/40 bg-violet-500/10 px-2.5 py-1.5 text-xs text-violet-200 hover:bg-violet-500/20"
+                className="inline-flex items-center gap-1 rounded-md border border-[#D5B9A9] bg-[#C99591]/12 px-2.5 py-1.5 text-xs text-[#493A34] hover:bg-[#C99591]/25"
               >
                 <UserCheck className="h-3.5 w-3.5" />
                 Employee Timeline
@@ -580,7 +580,7 @@ export default function ApplicationUsagePage() {
       </Card>
 
       {error ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#9E4949]">
           {error}
         </Card>
       ) : null}
@@ -591,71 +591,71 @@ export default function ApplicationUsagePage() {
           {/* 6 KPI Cards */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Applications Detected</span>
-                <Layers className="h-3.5 w-3.5 text-violet-400" />
+                <Layers className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {activeSummary.total_applications_detected}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">Distinct executables</div>
+              <div className="mt-1 text-[11px] text-[#352C28]0">Distinct executables</div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Productive Time</span>
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-emerald-400">
+              <div className="mt-2 text-2xl font-semibold text-[#54856D]">
                 {fmtUsageDuration(activeSummary.productive_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {activeSummary.productivity_percentage.toFixed(1)}% score
               </div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Neutral Time</span>
-                <MinusCircle className="h-3.5 w-3.5 text-violet-400" />
+                <MinusCircle className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-violet-300">
+              <div className="mt-2 text-2xl font-semibold text-[#8A614A]">
                 {fmtUsageDuration(activeSummary.neutral_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">Comms &amp; utilities</div>
+              <div className="mt-1 text-[11px] text-[#352C28]0">Comms &amp; utilities</div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Unproductive Time</span>
-                <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                <XCircle className="h-3.5 w-3.5 text-[#BB6666]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-rose-400">
+              <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
                 {fmtUsageDuration(activeSummary.unproductive_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">Non-work classified</div>
+              <div className="mt-1 text-[11px] text-[#352C28]0">Non-work classified</div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Total App Usage</span>
-                <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                <Clock className="h-3.5 w-3.5 text-[#776B63]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {fmtUsageDuration(activeSummary.total_usage_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">Non-overlapping active</div>
+              <div className="mt-1 text-[11px] text-[#352C28]0">Non-overlapping active</div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Most Used App</span>
-                <BarChart2 className="h-3.5 w-3.5 text-emerald-400" />
+                <BarChart2 className="h-3.5 w-3.5 text-[#54856D]" />
               </div>
-              <div className="mt-2 truncate text-base font-semibold text-zinc-100">
+              <div className="mt-2 truncate text-base font-semibold text-[#352C28]">
                 {activeSummary.most_used_application ?? "None"}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {fmtUsageDuration(activeSummary.most_used_duration_seconds)}
               </div>
             </Card>
@@ -675,7 +675,7 @@ export default function ApplicationUsagePage() {
               action={
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+                    <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#352C28]0" />
                     <input
                       value={search}
                       onChange={(e) => {
@@ -683,7 +683,7 @@ export default function ApplicationUsagePage() {
                         setPage(1);
                       }}
                       placeholder="Search app or exe..."
-                      className="rounded-md border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none"
+                      className="rounded-md border border-[#E9DED2] bg-white py-1.5 pl-8 pr-3 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                     />
                   </div>
                   <select
@@ -692,7 +692,7 @@ export default function ApplicationUsagePage() {
                       setClassificationFilter(e.target.value as UsageClassification | "");
                       setPage(1);
                     }}
-                    className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                    className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                   >
                     <option value="">All Classifications</option>
                     <option value="productive">Productive</option>
@@ -705,7 +705,7 @@ export default function ApplicationUsagePage() {
                     onClick={() =>
                       setSortOrder((o) => (o === "desc" ? "asc" : "desc"))
                     }
-                    className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-zinc-900"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28] hover:bg-[#E8D9C7]/55"
                   >
                     <ArrowDownUp className="h-3.5 w-3.5" />
                     Duration ({sortOrder.toUpperCase()})
@@ -717,7 +717,7 @@ export default function ApplicationUsagePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                     <th className="py-2.5 pr-3">Application</th>
                     <th className="py-2.5 pr-3">Executable</th>
                     <th className="py-2.5 pr-3">Category</th>
@@ -729,51 +729,51 @@ export default function ApplicationUsagePage() {
                     <th className="py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {loading ? (
                     <tr>
-                      <td colSpan={9} className="py-8 text-center text-zinc-500">
+                      <td colSpan={9} className="py-8 text-center text-[#352C28]0">
                         Loading application usage...
                       </td>
                     </tr>
                   ) : activeApps.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-8 text-center text-zinc-500">
+                      <td colSpan={9} className="py-8 text-center text-[#352C28]0">
                         No foreground application activity matched your filters.
                       </td>
                     </tr>
                   ) : (
                     activeApps.map((app) => (
-                      <tr key={app.executable_name} className="hover:bg-zinc-900/50">
+                      <tr key={app.executable_name} className="hover:bg-[#E8D9C7]/55/50">
                         <td className="py-2.5 pr-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-7 w-7 items-center justify-center rounded border border-zinc-800 bg-zinc-950 text-[11px] font-bold text-violet-300">
+                            <span className="flex h-7 w-7 items-center justify-center rounded border border-[#E9DED2] bg-white text-[11px] font-bold text-[#8A614A]">
                               {app.application_name.slice(0, 2).toUpperCase()}
                             </span>
-                            <span className="font-medium text-zinc-100">
+                            <span className="font-medium text-[#352C28]">
                               {app.application_name}
                             </span>
                           </div>
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[11px] text-zinc-400">
+                        <td className="py-2.5 pr-3 font-mono text-[11px] text-[#776B63]">
                           {app.executable_name}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {app.category_label}
                         </td>
                         <td className="py-2.5 pr-3">
                           <ClassificationBadge classification={app.classification} />
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-200">
+                        <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                           {fmtUsageDuration(app.total_duration_seconds)}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {app.employee_count}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-400">
+                        <td className="py-2.5 pr-3 text-[#776B63]">
                           {new Date(app.last_used_at).toLocaleString()}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-300">
+                        <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                           {app.usage_percentage.toFixed(1)}%
                         </td>
                         <td className="py-2.5 text-right">
@@ -781,7 +781,7 @@ export default function ApplicationUsagePage() {
                             <button
                               type="button"
                               onClick={() => void handleViewAppDetail(app)}
-                              className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-[11px] text-zinc-300 hover:border-violet-500/40 hover:text-violet-300"
+                              className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2 py-1 text-[11px] text-[#352C28] hover:border-[#D5B9A9] hover:text-[#493A34]"
                             >
                               <Eye className="h-3 w-3" />
                               Details
@@ -797,7 +797,7 @@ export default function ApplicationUsagePage() {
                                   productivity: app.classification,
                                 });
                               }}
-                              className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-[11px] text-zinc-300 hover:border-emerald-500/40 hover:text-emerald-300"
+                              className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-[11px] text-[#352C28] hover:border-[#54856D]/35 hover:text-[#3E6B55]"
                             >
                               Classify
                             </button>
@@ -811,7 +811,7 @@ export default function ApplicationUsagePage() {
             </div>
 
             {!isDemoMode && appsTotalPages > 1 ? (
-              <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+              <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
                 <span>
                   Page {page} of {appsTotalPages} ({appsTotal} applications)
                 </span>
@@ -820,7 +820,7 @@ export default function ApplicationUsagePage() {
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => p - 1)}
-                    className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                    className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -828,7 +828,7 @@ export default function ApplicationUsagePage() {
                     type="button"
                     disabled={page >= appsTotalPages}
                     onClick={() => setPage((p) => p + 1)}
-                    className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                    className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -852,7 +852,7 @@ export default function ApplicationUsagePage() {
                     value={classSearch}
                     onChange={(e) => setClassSearch(e.target.value)}
                     placeholder="Filter rules..."
-                    className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none"
+                    className="rounded-md border border-[#E9DED2] bg-white px-3 py-1.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -860,7 +860,7 @@ export default function ApplicationUsagePage() {
                       setModalMode("application");
                       setModalInitial(null);
                     }}
-                    className="inline-flex items-center gap-1 rounded-md bg-violet-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-violet-500"
+                    className="inline-flex items-center gap-1 rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B98283]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add App Rule
@@ -871,7 +871,7 @@ export default function ApplicationUsagePage() {
                       setModalMode("website");
                       setModalInitial(null);
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Domain Rule
@@ -882,31 +882,31 @@ export default function ApplicationUsagePage() {
 
             <div className="grid gap-4 lg:grid-cols-2">
               <div>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#776B63]">
                   Application Rules ({activeAppRules.length})
                 </h3>
                 <div className="space-y-2">
                   {activeAppRules.length === 0 ? (
-                    <div className="rounded-md border border-zinc-800 p-4 text-xs text-zinc-500">
+                    <div className="rounded-md border border-[#E9DED2] p-4 text-xs text-[#352C28]0">
                       No custom application rules yet. Click &ldquo;Add App Rule&rdquo; to configure one.
                     </div>
                   ) : (
                     activeAppRules.map((rule) => (
                       <div
                         key={rule.id}
-                        className="flex items-center justify-between rounded-md border border-zinc-800 bg-zinc-950/70 p-3"
+                        className="flex items-center justify-between rounded-md border border-[#E9DED2] bg-[#FAF7F2] p-3"
                       >
                         <div>
-                          <div className="flex items-center gap-2 text-xs font-medium text-zinc-100">
+                          <div className="flex items-center gap-2 text-xs font-medium text-[#352C28]">
                             <span>{rule.application_name}</span>
-                            <span className="font-mono text-[10px] text-zinc-500">
+                            <span className="font-mono text-[10px] text-[#352C28]0">
                               {rule.executable_name}
                             </span>
                             <Badge variant="neutral">
                               {rule.department_name ?? "Org-Wide"}
                             </Badge>
                           </div>
-                          <div className="mt-1 text-[11px] text-zinc-400">
+                          <div className="mt-1 text-[11px] text-[#776B63]">
                             {rule.description || rule.category_label}
                           </div>
                         </div>
@@ -926,7 +926,7 @@ export default function ApplicationUsagePage() {
                                 description: rule.description,
                               });
                             }}
-                            className="rounded border border-zinc-800 px-2 py-1 text-[11px] text-zinc-300 hover:bg-zinc-800"
+                            className="rounded border border-[#E9DED2] px-2 py-1 text-[11px] text-[#352C28] hover:bg-[#E8D9C7]/75"
                           >
                             Edit
                           </button>
@@ -938,28 +938,28 @@ export default function ApplicationUsagePage() {
               </div>
 
               <div>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#776B63]">
                   Website Domain Rules ({activeWebRules.length})
                 </h3>
                 <div className="space-y-2">
                   {activeWebRules.length === 0 ? (
-                    <div className="rounded-md border border-zinc-800 p-4 text-xs text-zinc-500">
+                    <div className="rounded-md border border-[#E9DED2] p-4 text-xs text-[#352C28]0">
                       No custom website rules yet. Click &ldquo;Add Domain Rule&rdquo; to classify domains.
                     </div>
                   ) : (
                     activeWebRules.map((rule) => (
                       <div
                         key={rule.id}
-                        className="flex items-center justify-between rounded-md border border-zinc-800 bg-zinc-950/70 p-3"
+                        className="flex items-center justify-between rounded-md border border-[#E9DED2] bg-[#FAF7F2] p-3"
                       >
                         <div>
-                          <div className="flex items-center gap-2 text-xs font-medium text-zinc-100">
+                          <div className="flex items-center gap-2 text-xs font-medium text-[#352C28]">
                             <span className="font-mono">{rule.domain}</span>
                             <Badge variant="neutral">
                               {rule.department_name ?? "Org-Wide"}
                             </Badge>
                           </div>
-                          <div className="mt-1 text-[11px] text-zinc-400">
+                          <div className="mt-1 text-[11px] text-[#776B63]">
                             {rule.description || rule.category_label}
                           </div>
                         </div>
@@ -979,7 +979,7 @@ export default function ApplicationUsagePage() {
                                 description: rule.description,
                               });
                             }}
-                            className="rounded border border-zinc-800 px-2 py-1 text-[11px] text-zinc-300 hover:bg-zinc-800"
+                            className="rounded border border-[#E9DED2] px-2 py-1 text-[11px] text-[#352C28] hover:bg-[#E8D9C7]/75"
                           >
                             Edit
                           </button>
@@ -996,10 +996,10 @@ export default function ApplicationUsagePage() {
             <CardHeader
               title="Classification Audit History"
               subtitle="Chronological log of policy changes across applications and domains"
-              action={<History className="h-4 w-4 text-zinc-400" />}
+              action={<History className="h-4 w-4 text-[#776B63]" />}
             />
             {activeHistory.length === 0 ? (
-              <div className="py-6 text-center text-xs text-zinc-500">
+              <div className="py-6 text-center text-xs text-[#352C28]0">
                 No classification changes logged yet.
               </div>
             ) : (
@@ -1007,12 +1007,12 @@ export default function ApplicationUsagePage() {
                 {activeHistory.slice(0, 15).map((h) => (
                   <div
                     key={h.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E9DED2] bg-[#FAF7F2] px-3 py-2 text-xs"
                   >
                     <div className="flex items-center gap-2">
                       <Badge variant="purple">{h.target_type}</Badge>
-                      <span className="font-mono text-zinc-100">{h.target_key}</span>
-                      <span className="text-zinc-500">
+                      <span className="font-mono text-[#352C28]">{h.target_key}</span>
+                      <span className="text-[#352C28]0">
                         ({h.department_name ?? "Org-Wide"})
                       </span>
                     </div>
@@ -1020,11 +1020,11 @@ export default function ApplicationUsagePage() {
                       {h.previous_category ? (
                         <ClassificationBadge classification={h.previous_category} />
                       ) : (
-                        <span className="text-[11px] text-zinc-500">New</span>
+                        <span className="text-[11px] text-[#352C28]0">New</span>
                       )}
-                      <span className="text-zinc-500">→</span>
+                      <span className="text-[#352C28]0">→</span>
                       <ClassificationBadge classification={h.new_category} />
-                      <span className="text-[11px] text-zinc-400">
+                      <span className="text-[11px] text-[#776B63]">
                         {new Date(h.changed_at).toLocaleString()}
                       </span>
                     </div>
@@ -1046,7 +1046,7 @@ export default function ApplicationUsagePage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                   <th className="py-2.5 pr-3">Department</th>
                   <th className="py-2.5 pr-3">Employees</th>
                   <th className="py-2.5 pr-3">Productive Hours</th>
@@ -1057,38 +1057,38 @@ export default function ApplicationUsagePage() {
                   <th className="py-2.5 text-right">Score</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {activeDeptAnalytics.items.map((dept) => {
                   const total = Math.max(1, dept.total_usage_seconds);
                   const pPct = (dept.productive_seconds / total) * 100;
                   const nPct = (dept.neutral_seconds / total) * 100;
                   const uPct = (dept.unproductive_seconds / total) * 100;
                   return (
-                    <tr key={dept.department_id} className="hover:bg-zinc-900/50">
-                      <td className="py-3 pr-3 font-medium text-zinc-100">
+                    <tr key={dept.department_id} className="hover:bg-[#E8D9C7]/55/50">
+                      <td className="py-3 pr-3 font-medium text-[#352C28]">
                         {dept.department_name}
                       </td>
-                      <td className="py-3 pr-3 text-zinc-300">{dept.employee_count}</td>
-                      <td className="py-3 pr-3 font-mono text-emerald-400">
+                      <td className="py-3 pr-3 text-[#352C28]">{dept.employee_count}</td>
+                      <td className="py-3 pr-3 font-mono text-[#54856D]">
                         {fmtHours(dept.productive_seconds)}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-violet-300">
+                      <td className="py-3 pr-3 font-mono text-[#8A614A]">
                         {fmtHours(dept.neutral_seconds)}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-rose-400">
+                      <td className="py-3 pr-3 font-mono text-[#BB6666]">
                         {fmtHours(dept.unproductive_seconds)}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-zinc-200">
+                      <td className="py-3 pr-3 font-mono text-[#352C28]">
                         {fmtHours(dept.total_usage_seconds)}
                       </td>
                       <td className="py-3 pr-3">
-                        <div className="flex h-2 w-40 overflow-hidden rounded-full bg-zinc-900">
-                          <div className="bg-emerald-500" style={{ width: `${pPct}%` }} />
-                          <div className="bg-violet-500" style={{ width: `${nPct}%` }} />
-                          <div className="bg-rose-500" style={{ width: `${uPct}%` }} />
+                        <div className="flex h-2 w-40 overflow-hidden rounded-full bg-[#E8D9C7]/55">
+                          <div className="bg-[#54856D]" style={{ width: `${pPct}%` }} />
+                          <div className="bg-[#C99591]" style={{ width: `${nPct}%` }} />
+                          <div className="bg-[#BB6666]" style={{ width: `${uPct}%` }} />
                         </div>
                       </td>
-                      <td className="py-3 text-right font-mono font-semibold text-zinc-100">
+                      <td className="py-3 text-right font-mono font-semibold text-[#352C28]">
                         {dept.productivity_percentage.toFixed(1)}%
                       </td>
                     </tr>

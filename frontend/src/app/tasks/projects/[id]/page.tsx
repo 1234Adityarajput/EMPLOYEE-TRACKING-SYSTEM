@@ -155,7 +155,7 @@ export default function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs text-zinc-400">
+      <div className="py-16 text-center text-xs text-[#776B63]">
         Loading project workspace...
       </div>
     );
@@ -166,12 +166,12 @@ export default function ProjectDetailPage() {
       <div className="space-y-4">
         <Link
           href="/tasks"
-          className="inline-flex items-center gap-1.5 text-xs text-purple-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs text-[#B88B72] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Tasks & Projects
         </Link>
         <Card>
-          <div className="py-10 text-center text-sm text-rose-300">
+          <div className="py-10 text-center text-sm text-[#9E4949]">
             {error ?? "Project unavailable."}
           </div>
         </Card>
@@ -187,40 +187,40 @@ export default function ProjectDetailPage() {
         <div>
           <Link
             href="/tasks"
-            className="mb-2 inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200"
+            className="mb-2 inline-flex items-center gap-1.5 text-xs text-[#776B63] hover:text-[#352C28]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Tasks & Projects
           </Link>
           <div className="flex items-center gap-2.5">
-            <FolderKanban className="h-5 w-5 text-purple-400" />
-            <h1 className="text-xl font-semibold text-zinc-100">{p.name}</h1>
-            <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 font-mono text-xs text-zinc-300">
+            <FolderKanban className="h-5 w-5 text-[#B88B72]" />
+            <h1 className="text-xl font-semibold text-[#352C28]">{p.name}</h1>
+            <span className="rounded border border-[#D5B9A9] bg-[#E8D9C7]/55 px-2 py-0.5 font-mono text-xs text-[#352C28]">
               {p.code}
             </span>
-            <span className="rounded border border-purple-500/40 bg-purple-500/10 px-2 py-0.5 text-xs capitalize text-purple-300">
+            <span className="rounded border border-[#D5B9A9] bg-[#C99591]/12 px-2 py-0.5 text-xs capitalize text-[#8A614A]">
               {p.status.replace("_", " ")}
             </span>
             {isDemoMode && (
-              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+              <span className="rounded border border-[#C59653]/35 bg-[#C59653]/10 px-2 py-0.5 text-[11px] font-medium text-[#8C6429]">
                 DEMO
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             {p.description || "Enterprise project workspace and milestone tracker."}
           </p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-[#111114] px-4 py-2.5 text-xs">
-          <div className="text-zinc-400">
+        <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] px-4 py-2.5 text-xs">
+          <div className="text-[#776B63]">
             Manager:{" "}
-            <span className="font-medium text-zinc-100">
+            <span className="font-medium text-[#352C28]">
               {p.project_manager_name ?? "Unassigned"}
             </span>
           </div>
-          <div className="text-zinc-400">
+          <div className="text-[#776B63]">
             Department:{" "}
-            <span className="font-medium text-zinc-100">
+            <span className="font-medium text-[#352C28]">
               {p.department_name ?? "Cross-Functional"}
             </span>
           </div>
@@ -245,10 +245,10 @@ export default function ProjectDetailPage() {
         ].map((item) => (
           <Card key={item.label}>
             <div className="p-4">
-              <p className="text-[11px] uppercase tracking-wider text-zinc-400">
+              <p className="text-[11px] uppercase tracking-wider text-[#776B63]">
                 {item.label}
               </p>
-              <p className="mt-1 text-xl font-semibold text-zinc-100">
+              <p className="mt-1 text-xl font-semibold text-[#352C28]">
                 {item.val}
               </p>
             </div>
@@ -260,20 +260,20 @@ export default function ProjectDetailPage() {
       <Card>
         <div className="space-y-2 p-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-zinc-300">
+            <span className="font-medium text-[#352C28]">
               Overall Project Completion
             </span>
-            <span className="font-semibold text-emerald-400">
+            <span className="font-semibold text-[#54856D]">
               {p.progress_percent}%
             </span>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E6D8CA]">
             <div
-              className="h-full rounded-full bg-emerald-500 transition-all"
+              className="h-full rounded-full bg-[#54856D] transition-all"
               style={{ width: `${p.progress_percent}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-zinc-500">
+          <div className="flex justify-between text-[11px] text-[#352C28]0">
             <span>Start: {p.start_date}</span>
             <span>Target End: {p.end_date ?? "Open"}</span>
           </div>
@@ -286,24 +286,24 @@ export default function ProjectDetailPage() {
           <CardHeader
             title="Project Team"
             subtitle={`${detail.members.length} assigned members`}
-            action={<Users className="h-4 w-4 text-zinc-400" />}
+            action={<Users className="h-4 w-4 text-[#776B63]" />}
           />
           <div className="space-y-2 p-5">
             {detail.members.length === 0 ? (
-              <p className="text-xs text-zinc-500">No members assigned yet.</p>
+              <p className="text-xs text-[#352C28]0">No members assigned yet.</p>
             ) : (
               detail.members.map((m) => (
                 <div
                   key={m.employee_id}
-                  className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-2 text-xs"
                 >
                   <div>
-                    <p className="font-medium text-zinc-100">{m.employee_name}</p>
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="font-medium text-[#352C28]">{m.employee_name}</p>
+                    <p className="text-[11px] text-[#352C28]0">
                       {m.employee_code} · {m.designation}
                     </p>
                   </div>
-                  <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] uppercase text-zinc-300">
+                  <span className="rounded border border-[#D5B9A9] bg-[#E8D9C7]/55 px-2 py-0.5 text-[10px] uppercase text-[#352C28]">
                     {m.role}
                   </span>
                 </div>
@@ -317,27 +317,27 @@ export default function ProjectDetailPage() {
           <CardHeader
             title="Project Milestones"
             subtitle="Track key delivery dates and checkpoints"
-            action={<Flag className="h-4 w-4 text-emerald-400" />}
+            action={<Flag className="h-4 w-4 text-[#54856D]" />}
           />
           <div className="space-y-3 p-5">
             {detail.milestones.length === 0 ? (
-              <p className="text-xs text-zinc-500">No milestones scheduled.</p>
+              <p className="text-xs text-[#352C28]0">No milestones scheduled.</p>
             ) : (
               <div className="space-y-2">
                 {detail.milestones.map((ms) => (
                   <div
                     key={ms.id}
-                    className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-2 text-xs"
                   >
                     <div>
-                      <p className="font-medium text-zinc-100">{ms.title}</p>
+                      <p className="font-medium text-[#352C28]">{ms.title}</p>
                       {ms.description && (
-                        <p className="text-[11px] text-zinc-500">
+                        <p className="text-[11px] text-[#352C28]0">
                           {ms.description}
                         </p>
                       )}
                     </div>
-                    <span className="flex items-center gap-1 text-[11px] text-zinc-400">
+                    <span className="flex items-center gap-1 text-[11px] text-[#776B63]">
                       <Calendar className="h-3 w-3" /> {ms.due_date}
                     </span>
                   </div>
@@ -348,21 +348,21 @@ export default function ProjectDetailPage() {
             {isPrivileged && (
               <form
                 onSubmit={(e) => void handleAddMilestone(e)}
-                className="space-y-2 border-t border-zinc-800 pt-3"
+                className="space-y-2 border-t border-[#E9DED2] pt-3"
               >
                 <div className="grid gap-2 sm:grid-cols-2">
                   <input
                     value={msTitle}
                     onChange={(e) => setMsTitle(e.target.value)}
                     placeholder="Milestone title"
-                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-100"
+                    className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                     required
                   />
                   <input
                     type="date"
                     value={msDate}
                     onChange={(e) => setMsDate(e.target.value)}
-                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-100"
+                    className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                     required
                   />
                 </div>
@@ -371,12 +371,12 @@ export default function ProjectDetailPage() {
                     value={msDesc}
                     onChange={(e) => setMsDesc(e.target.value)}
                     placeholder="Optional description..."
-                    className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-100"
+                    className="flex-1 rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                   />
                   <button
                     type="submit"
                     disabled={addingMs}
-                    className="inline-flex items-center gap-1 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-purple-500 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add
                   </button>
@@ -396,28 +396,28 @@ export default function ProjectDetailPage() {
           />
           <div className="space-y-2 p-5">
             {detail.recent_tasks.length === 0 ? (
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[#352C28]0">
                 No tasks created in this project yet.
               </p>
             ) : (
               detail.recent_tasks.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-2 text-xs"
                 >
                   <div>
-                    <p className="font-medium text-zinc-100">
-                      <span className="mr-1.5 font-mono text-purple-400">
+                    <p className="font-medium text-[#352C28]">
+                      <span className="mr-1.5 font-mono text-[#B88B72]">
                         {t.task_code}
                       </span>
                       {t.title}
                     </p>
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-[11px] text-[#352C28]0">
                       {t.assigned_employee_name ?? "Unassigned"} · Due{" "}
                       {t.due_date}
                     </p>
                   </div>
-                  <span className="rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] capitalize text-zinc-300">
+                  <span className="rounded border border-[#D5B9A9] bg-[#E8D9C7]/55 px-2 py-0.5 text-[10px] capitalize text-[#352C28]">
                     {t.status.replace("_", " ")}
                   </span>
                 </div>
@@ -433,25 +433,25 @@ export default function ProjectDetailPage() {
           />
           <div className="space-y-2 p-5">
             {detail.recent_activity.length === 0 ? (
-              <p className="text-xs text-zinc-500">No recent activity logged.</p>
+              <p className="text-xs text-[#352C28]0">No recent activity logged.</p>
             ) : (
               detail.recent_activity.map((act) => (
                 <div
                   key={act.id}
-                  className="flex items-center justify-between border-b border-zinc-800/70 py-1.5 text-xs last:border-b-0"
+                  className="flex items-center justify-between border-b border-[#E9DED2] py-1.5 text-xs last:border-b-0"
                 >
                   <div>
-                    <span className="font-medium text-zinc-200">
+                    <span className="font-medium text-[#352C28]">
                       {act.changed_by_name}
                     </span>{" "}
-                    <span className="text-zinc-400">
+                    <span className="text-[#776B63]">
                       &rarr; {act.to_status.replace("_", " ")}
                     </span>
                     {act.comment && (
-                      <p className="text-[11px] text-zinc-500">{act.comment}</p>
+                      <p className="text-[11px] text-[#352C28]0">{act.comment}</p>
                     )}
                   </div>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[11px] text-[#352C28]0">
                     {new Date(act.changed_at).toLocaleDateString()}
                   </span>
                 </div>

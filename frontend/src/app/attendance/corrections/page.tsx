@@ -104,16 +104,16 @@ export default function AttendanceCorrectionsPage() {
     return (
       <div className="mx-auto max-w-[1440px]">
         <Card className="p-8 text-center">
-          <h2 className="text-sm font-semibold text-zinc-100">
+          <h2 className="text-sm font-semibold text-[#352C28]">
             Authentication Required for Attendance Regularization
           </h2>
-          <p className="mt-2 text-xs text-zinc-400">
+          <p className="mt-2 text-xs text-[#776B63]">
             Sign in as an Administrator or Manager to review employee regularization requests and view immutable audit logs.
           </p>
           <button
             type="button"
             onClick={openAuthModal}
-            className="mt-4 rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white"
+            className="mt-4 rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white"
           >
             Sign In
           </button>
@@ -131,8 +131,8 @@ export default function AttendanceCorrectionsPage() {
             onClick={() => setTab("requests")}
             className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
               tab === "requests"
-                ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                : "border-[#E9DED2] bg-white text-[#776B63]"
             }`}
           >
             Correction Requests ({items.length})
@@ -142,8 +142,8 @@ export default function AttendanceCorrectionsPage() {
             onClick={() => setTab("audit")}
             className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
               tab === "audit"
-                ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                : "border-[#E9DED2] bg-white text-[#776B63]"
             }`}
           >
             Audit History ({audits.length})
@@ -154,7 +154,7 @@ export default function AttendanceCorrectionsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as CorrectionStatus | "")}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-200"
+            className="rounded-md border border-[#E9DED2] bg-white px-3 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Statuses</option>
             <option value="pending">Pending</option>
@@ -173,7 +173,7 @@ export default function AttendanceCorrectionsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Employee</th>
                   <th className="px-3 py-3">Date & Type</th>
                   <th className="px-3 py-3">Requested Change</th>
@@ -183,10 +183,10 @@ export default function AttendanceCorrectionsPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {items.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-zinc-500">
+                    <td colSpan={7} className="px-4 py-8 text-center text-[#352C28]0">
                       No correction requests matched.
                     </td>
                   </tr>
@@ -194,18 +194,18 @@ export default function AttendanceCorrectionsPage() {
                   items.map((r) => (
                     <tr key={r.id}>
                       <td className="px-4 py-3">
-                        <div className="font-medium text-zinc-100">{r.employee_name}</div>
-                        <div className="text-[11px] text-zinc-500">
+                        <div className="font-medium text-[#352C28]">{r.employee_name}</div>
+                        <div className="text-[11px] text-[#352C28]0">
                           {r.employee_code} · {r.department_name}
                         </div>
                       </td>
                       <td className="px-3 py-3">
-                        <div className="font-mono text-zinc-200">{r.attendance_date}</div>
-                        <div className="text-[11px] capitalize text-zinc-400">
+                        <div className="font-mono text-[#352C28]">{r.attendance_date}</div>
+                        <div className="text-[11px] capitalize text-[#776B63]">
                           {r.request_type.replace(/_/g, " ")}
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-[11px] text-zinc-300">
+                      <td className="px-3 py-3 text-[11px] text-[#352C28]">
                         {r.requested_check_in_at ? (
                           <div>In: {new Date(r.requested_check_in_at).toLocaleTimeString()}</div>
                         ) : null}
@@ -215,19 +215,19 @@ export default function AttendanceCorrectionsPage() {
                         {r.requested_status ? <div>Status: {r.requested_status}</div> : null}
                       </td>
                       <td className="px-3 py-3 max-w-xs">
-                        <div className="text-zinc-300">{r.reason}</div>
+                        <div className="text-[#352C28]">{r.reason}</div>
                         {r.attachment_name ? (
                           <button
                             type="button"
                             onClick={() => void downloadAttachment(r)}
-                            className="mt-1 inline-flex items-center gap-1 text-[11px] text-violet-300 hover:underline"
+                            className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#8A614A] hover:underline"
                           >
                             <Paperclip className="h-3 w-3" />
                             <span>{r.attachment_name}</span>
                           </button>
                         ) : null}
                       </td>
-                      <td className="px-3 py-3 font-mono text-[10px] text-zinc-400">
+                      <td className="px-3 py-3 font-mono text-[10px] text-[#776B63]">
                         <div>
                           Orig:{" "}
                           {r.original_snapshot_json
@@ -235,7 +235,7 @@ export default function AttendanceCorrectionsPage() {
                             : "None"}
                         </div>
                         {r.corrected_snapshot_json ? (
-                          <div className="text-emerald-400">
+                          <div className="text-[#54856D]">
                             New: {String(r.corrected_snapshot_json.status)} (
                             {String(r.corrected_snapshot_json.total_working_minutes)}m)
                           </div>
@@ -260,7 +260,7 @@ export default function AttendanceCorrectionsPage() {
                             <button
                               type="button"
                               onClick={() => setReviewTarget({ req: r, action: "approve" })}
-                              className="inline-flex items-center gap-1 rounded border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-300 hover:bg-emerald-500/20"
+                              className="inline-flex items-center gap-1 rounded border border-[#54856D]/35 bg-[#54856D]/10 px-2 py-1 text-[11px] text-[#3E6B55] hover:bg-[#54856D]/20"
                             >
                               <CheckCircle2 className="h-3 w-3" />
                               Approve
@@ -268,14 +268,14 @@ export default function AttendanceCorrectionsPage() {
                             <button
                               type="button"
                               onClick={() => setReviewTarget({ req: r, action: "reject" })}
-                              className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
+                              className="inline-flex items-center gap-1 rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-2 py-1 text-[11px] text-[#9E4949] hover:bg-[#BB6666]/20"
                             >
                               <XCircle className="h-3 w-3" />
                               Reject
                             </button>
                           </div>
                         ) : (
-                          <span className="text-[11px] text-zinc-500">
+                          <span className="text-[11px] text-[#352C28]0">
                             {r.reviewer_name ?? "Reviewed"}
                           </span>
                         )}
@@ -296,22 +296,22 @@ export default function AttendanceCorrectionsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-4 py-3">Timestamp</th>
                   <th className="px-3 py-3">Actor</th>
                   <th className="px-3 py-3">Action</th>
                   <th className="px-4 py-3">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {audits.map((a) => (
                   <tr key={a.id}>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-zinc-400">
+                    <td className="px-4 py-2.5 font-mono text-[11px] text-[#776B63]">
                       {new Date(a.occurred_at).toLocaleString()}
                     </td>
-                    <td className="px-3 py-2.5 text-zinc-200">{a.actor_email ?? "system"}</td>
-                    <td className="px-3 py-2.5 font-mono uppercase text-violet-300">{a.action}</td>
-                    <td className="px-4 py-2.5 text-zinc-300">{a.details ?? "—"}</td>
+                    <td className="px-3 py-2.5 text-[#352C28]">{a.actor_email ?? "system"}</td>
+                    <td className="px-3 py-2.5 font-mono uppercase text-[#8A614A]">{a.action}</td>
+                    <td className="px-4 py-2.5 text-[#352C28]">{a.details ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -321,14 +321,14 @@ export default function AttendanceCorrectionsPage() {
       )}
 
       {reviewTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 space-y-4">
-            <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 space-y-4">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               {reviewTarget.action === "approve"
                 ? "Approve Attendance Regularization"
                 : "Reject Attendance Regularization"}
             </h3>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#776B63]">
               {reviewTarget.req.employee_name} · {reviewTarget.req.attendance_date}
             </p>
             <textarea
@@ -340,7 +340,7 @@ export default function AttendanceCorrectionsPage() {
                   ? "Rejection reason (required)..."
                   : "Optional review comments..."
               }
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 p-2.5 text-xs text-zinc-100"
+              className="w-full rounded-md border border-[#E9DED2] bg-white p-2.5 text-xs text-[#352C28]"
             />
             <div className="flex justify-end gap-2 text-xs">
               <button
@@ -349,7 +349,7 @@ export default function AttendanceCorrectionsPage() {
                   setReviewTarget(null);
                   setComments("");
                 }}
-                className="rounded-md border border-zinc-800 px-3 py-1.5 text-zinc-300"
+                className="rounded-md border border-[#E9DED2] px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
@@ -359,8 +359,8 @@ export default function AttendanceCorrectionsPage() {
                 onClick={() => void handleDecision()}
                 className={`rounded-md px-3.5 py-1.5 font-medium text-white ${
                   reviewTarget.action === "approve"
-                    ? "bg-emerald-600 hover:bg-emerald-500"
-                    : "bg-rose-600 hover:bg-rose-500"
+                    ? "bg-[#54856D] hover:bg-[#46705B]"
+                    : "bg-[#BB6666] hover:bg-[#A65353]"
                 }`}
               >
                 {busy ? "Saving..." : "Confirm"}

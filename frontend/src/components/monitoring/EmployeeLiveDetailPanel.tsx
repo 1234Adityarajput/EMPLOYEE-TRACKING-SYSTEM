@@ -82,18 +82,18 @@ export function EmployeeLiveDetailPanel({
   const st = emp ? STATUS_META[emp.status] : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex justify-end bg-[#352C28]/40 backdrop-blur-[1px]">
       <div
         role="dialog"
         aria-modal="true"
-        className="flex h-full w-full max-w-xl flex-col border-l border-zinc-800 bg-[#0d0d11] shadow-2xl"
+        className="flex h-full w-full max-w-xl flex-col border-l border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-zinc-800 px-6 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E9DED2] px-6 py-4">
           {emp && st ? (
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-semibold text-zinc-50">
+                <h2 className="text-base font-semibold text-[#352C28]">
                   {emp.full_name}
                 </h2>
                 <Badge variant="neutral">{emp.employee_code}</Badge>
@@ -104,18 +104,18 @@ export function EmployeeLiveDetailPanel({
                   <Badge variant="amber">DEMO DATA</Badge>
                 ) : null}
               </div>
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-[#776B63]">
                 {emp.designation} · {emp.department_name}
               </p>
             </div>
           ) : (
-            <div className="text-xs text-zinc-400">Loading employee detail...</div>
+            <div className="text-xs text-[#776B63]">Loading employee detail...</div>
           )}
 
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="rounded p-1.5 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#352C28]"
             aria-label="Close detail panel"
           >
             <X className="h-4 w-4" />
@@ -125,15 +125,15 @@ export function EmployeeLiveDetailPanel({
         {/* Body */}
         <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5 text-xs">
           {loading || !detail || !emp ? (
-            <div className="py-12 text-center text-zinc-500">
+            <div className="py-12 text-center text-[#352C28]0">
               Loading live telemetry...
             </div>
           ) : (
             <>
               {/* Current Session */}
-              <section className="rounded-lg border border-zinc-800/90 bg-[#111114] p-4">
+              <section className="rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-zinc-100">
+                  <h3 className="font-semibold text-[#352C28]">
                     Current Work Session
                   </h3>
                   <Badge
@@ -150,43 +150,43 @@ export function EmployeeLiveDetailPanel({
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">Started At</div>
-                    <div className="mt-1 font-mono text-zinc-100">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">Started At</div>
+                    <div className="mt-1 font-mono text-[#352C28]">
                       {fmtTime(emp.session_started_at)}
                     </div>
                   </div>
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">
                       Total Duration
                     </div>
-                    <div className="mt-1 font-mono text-zinc-100">
+                    <div className="mt-1 font-mono text-[#352C28]">
                       {fmtDur(emp.total_session_seconds)}
                     </div>
                   </div>
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">Active Time</div>
-                    <div className="mt-1 font-mono text-emerald-400">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">Active Time</div>
+                    <div className="mt-1 font-mono text-[#54856D]">
                       {fmtDur(emp.active_seconds)}
                     </div>
                   </div>
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">Idle Time</div>
-                    <div className="mt-1 font-mono text-amber-400">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">Idle Time</div>
+                    <div className="mt-1 font-mono text-[#A87A35]">
                       {fmtDur(emp.idle_seconds)}
                     </div>
                   </div>
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">Break Time</div>
-                    <div className="mt-1 font-mono text-violet-300">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">Break Time</div>
+                    <div className="mt-1 font-mono text-[#8A614A]">
                       {fmtDur(emp.break_seconds)}
                     </div>
                   </div>
-                  <div className="rounded border border-zinc-800/70 bg-zinc-950/70 p-2.5">
-                    <div className="text-[10px] text-zinc-500">
+                  <div className="rounded border border-[#E9DED2] bg-[#FAF7F2] p-2.5">
+                    <div className="text-[10px] text-[#352C28]0">
                       Idle Threshold
                     </div>
-                    <div className="mt-1 font-mono text-zinc-300">
+                    <div className="mt-1 font-mono text-[#352C28]">
                       {emp.idle_threshold_seconds > 0
                         ? `${Math.round(emp.idle_threshold_seconds / 60)}m`
                         : "Disabled"}
@@ -196,9 +196,9 @@ export function EmployeeLiveDetailPanel({
               </section>
 
               {/* Device Information */}
-              <section className="rounded-lg border border-zinc-800/90 bg-[#111114] p-4">
+              <section className="rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-zinc-100">
+                  <h3 className="font-semibold text-[#352C28]">
                     Device Information
                   </h3>
                   {emp.device ? (
@@ -233,25 +233,25 @@ export function EmployeeLiveDetailPanel({
                     ].map(([k, v]) => (
                       <div
                         key={k}
-                        className="flex items-center justify-between border-b border-zinc-800/60 pb-1.5 last:border-0"
+                        className="flex items-center justify-between border-b border-[#E9DED2] pb-1.5 last:border-0"
                       >
-                        <span className="text-zinc-400">{k}</span>
-                        <span className="font-mono text-zinc-100">{v}</span>
+                        <span className="text-[#776B63]">{k}</span>
+                        <span className="font-mono text-[#352C28]">{v}</span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-2 text-zinc-500">
+                  <p className="mt-2 text-[#352C28]0">
                     No registered desktop agent device linked to this employee.
                   </p>
                 )}
               </section>
 
               {/* Recent Application Activity */}
-              <section className="rounded-lg border border-zinc-800/90 bg-[#111114] p-4">
+              <section className="rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="flex items-center gap-1.5 font-semibold text-zinc-100">
-                    <AppWindow className="h-3.5 w-3.5 text-violet-400" />
+                  <h3 className="flex items-center gap-1.5 font-semibold text-[#352C28]">
+                    <AppWindow className="h-3.5 w-3.5 text-[#B88B72]" />
                     <span>Recent Application Activity</span>
                   </h3>
                   <Badge variant={isDemoMode ? "amber" : "emerald"}>
@@ -260,7 +260,7 @@ export function EmployeeLiveDetailPanel({
                 </div>
 
                 {detail.recent_applications.length === 0 ? (
-                  <p className="mt-3 text-zinc-500">
+                  <p className="mt-3 text-[#352C28]0">
                     No foreground application telemetry received from the
                     desktop agent yet.
                   </p>
@@ -269,17 +269,17 @@ export function EmployeeLiveDetailPanel({
                     {detail.recent_applications.map((app) => (
                       <div
                         key={app.application_name}
-                        className="flex items-center justify-between rounded border border-zinc-800/70 bg-zinc-950/70 px-3 py-2"
+                        className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] px-3 py-2"
                       >
                         <div>
-                          <div className="font-medium text-zinc-100">
+                          <div className="font-medium text-[#352C28]">
                             {app.application_name}
                           </div>
-                          <div className="text-[10px] text-zinc-500">
+                          <div className="text-[10px] text-[#352C28]0">
                             Last activity: {fmtTime(app.last_activity_at)}
                           </div>
                         </div>
-                        <span className="font-mono text-emerald-400">
+                        <span className="font-mono text-[#54856D]">
                           {fmtDur(app.usage_duration_seconds)}
                         </span>
                       </div>
@@ -289,23 +289,23 @@ export function EmployeeLiveDetailPanel({
               </section>
 
               {/* Activity Timeline */}
-              <section className="rounded-lg border border-zinc-800/90 bg-[#111114] p-4">
+              <section className="rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="flex items-center gap-1.5 font-semibold text-zinc-100">
-                    <Clock className="h-3.5 w-3.5 text-emerald-400" />
+                  <h3 className="flex items-center gap-1.5 font-semibold text-[#352C28]">
+                    <Clock className="h-3.5 w-3.5 text-[#54856D]" />
                     <span>Activity Timeline</span>
                   </h3>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[11px] text-[#352C28]0">
                     {detail.timeline.length} event(s)
                   </span>
                 </div>
 
                 {detail.timeline.length === 0 ? (
-                  <p className="mt-3 text-zinc-500">
+                  <p className="mt-3 text-[#352C28]0">
                     No session or activity events recorded yet.
                   </p>
                 ) : (
-                  <div className="mt-3 divide-y divide-zinc-800/60">
+                  <div className="mt-3 divide-y divide-[#E9DED2]">
                     {detail.timeline.map((ev) => {
                       const Icon = EVENT_ICON[ev.event_type] ?? Activity;
                       return (
@@ -314,14 +314,14 @@ export function EmployeeLiveDetailPanel({
                           className="flex items-start justify-between gap-3 py-2.5"
                         >
                           <div className="flex items-start gap-2.5">
-                            <div className="mt-0.5 rounded border border-zinc-800 bg-zinc-950 p-1.5">
-                              <Icon className="h-3 w-3 text-violet-400" />
+                            <div className="mt-0.5 rounded border border-[#E9DED2] bg-white p-1.5">
+                              <Icon className="h-3 w-3 text-[#B88B72]" />
                             </div>
                             <div>
-                              <div className="font-medium text-zinc-100">
+                              <div className="font-medium text-[#352C28]">
                                 {ev.event_type.replaceAll("_", " ")}
                               </div>
-                              <div className="text-[11px] text-zinc-400">
+                              <div className="text-[11px] text-[#776B63]">
                                 {ev.application_name
                                   ? `App: ${ev.application_name}`
                                   : ev.idle_seconds > 0
@@ -332,7 +332,7 @@ export function EmployeeLiveDetailPanel({
                               </div>
                             </div>
                           </div>
-                          <span className="font-mono text-[11px] text-zinc-500">
+                          <span className="font-mono text-[11px] text-[#352C28]0">
                             {fmtTime(ev.occurred_at)}
                           </span>
                         </div>
@@ -347,17 +347,17 @@ export function EmployeeLiveDetailPanel({
 
         {/* Footer */}
         {emp ? (
-          <div className="flex items-center justify-between border-t border-zinc-800 px-6 py-3 text-xs">
+          <div className="flex items-center justify-between border-t border-[#E9DED2] px-6 py-3 text-xs">
             <Link
               href={`/employees/${emp.employee_id}`}
-              className="text-violet-400 hover:text-violet-300"
+              className="text-[#B88B72] hover:text-[#493A34]"
             >
               Open Full Employee Profile →
             </Link>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-200 hover:bg-zinc-800"
+              className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
             >
               Close
             </button>

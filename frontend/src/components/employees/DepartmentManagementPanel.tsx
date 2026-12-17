@@ -136,7 +136,7 @@ export function DepartmentManagementPanel({
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-violet-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Department</span>
@@ -148,7 +148,7 @@ export function DepartmentManagementPanel({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800/80 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-5 py-3 font-medium">Department</th>
                 <th className="px-4 py-3 font-medium">Description</th>
                 <th className="px-4 py-3 font-medium">Department Head</th>
@@ -157,12 +157,12 @@ export function DepartmentManagementPanel({
                 <th className="px-5 py-3 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {departments.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-xs text-zinc-500"
+                    className="px-5 py-10 text-center text-xs text-[#352C28]0"
                   >
                     No departments created yet. Click &ldquo;Add Department&rdquo;
                     to create your first department.
@@ -170,25 +170,25 @@ export function DepartmentManagementPanel({
                 </tr>
               ) : (
                 departments.map((dept) => (
-                  <tr key={dept.id} className="hover:bg-zinc-900/50">
+                  <tr key={dept.id} className="hover:bg-[#E8D9C7]/55/50">
                     <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2 font-medium text-zinc-100">
-                        <Building2 className="h-3.5 w-3.5 text-violet-400" />
+                      <div className="flex items-center gap-2 font-medium text-[#352C28]">
+                        <Building2 className="h-3.5 w-3.5 text-[#B88B72]" />
                         <span>{dept.name}</span>
                         {dept.is_demo ? (
-                          <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[9px] font-semibold text-amber-300">
+                          <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
                             DEMO
                           </span>
                         ) : null}
                       </div>
                     </td>
-                    <td className="max-w-sm px-4 py-3.5 text-zinc-400">
+                    <td className="max-w-sm px-4 py-3.5 text-[#776B63]">
                       {dept.description || "—"}
                     </td>
-                    <td className="px-4 py-3.5 text-zinc-300">
+                    <td className="px-4 py-3.5 text-[#352C28]">
                       {dept.head_name || "Unassigned"}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-zinc-200">
+                    <td className="px-4 py-3.5 font-mono text-[#352C28]">
                       {dept.employee_count}
                     </td>
                     <td className="px-4 py-3.5">
@@ -204,7 +204,7 @@ export function DepartmentManagementPanel({
                         <button
                           type="button"
                           onClick={() => openEdit(dept)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/55"
                           title="Edit Department"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
@@ -212,7 +212,7 @@ export function DepartmentManagementPanel({
                         <button
                           type="button"
                           onClick={() => openDelete(dept)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:border-rose-500/40 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:border-[#BB6666]/35 hover:bg-[#E8D9C7]/55"
                           title="Delete Department"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -229,20 +229,20 @@ export function DepartmentManagementPanel({
 
       {/* Add / Edit Department Modal */}
       {modalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[1px]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4 backdrop-blur-[1px]">
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
           >
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editingDept ? "Edit Department" : "Add Department"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -253,14 +253,14 @@ export function DepartmentManagementPanel({
               className="space-y-4 p-5 text-xs"
             >
               {formError ? (
-                <div className="rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-rose-300">
+                <div className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-[#9E4949]">
                   {formError}
                 </div>
               ) : null}
 
               <div>
-                <label className="mb-1 block font-medium text-zinc-300">
-                  Department Name <span className="text-rose-400">*</span>
+                <label className="mb-1 block font-medium text-[#352C28]">
+                  Department Name <span className="text-[#BB6666]">*</span>
                 </label>
                 <input
                   type="text"
@@ -268,12 +268,12 @@ export function DepartmentManagementPanel({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Platform Engineering"
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block font-medium text-zinc-300">
+                <label className="mb-1 block font-medium text-[#352C28]">
                   Department Head
                 </label>
                 <input
@@ -281,12 +281,12 @@ export function DepartmentManagementPanel({
                   value={headName}
                   onChange={(e) => setHeadName(e.target.value)}
                   placeholder="Priya Nair"
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block font-medium text-zinc-300">
+                <label className="mb-1 block font-medium text-[#352C28]">
                   Description
                 </label>
                 <textarea
@@ -294,12 +294,12 @@ export function DepartmentManagementPanel({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Responsibilities and team scope..."
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block font-medium text-zinc-300">
+                <label className="mb-1 block font-medium text-[#352C28]">
                   Status
                 </label>
                 <select
@@ -307,7 +307,7 @@ export function DepartmentManagementPanel({
                   onChange={(e) =>
                     setStatus(e.target.value as DepartmentStatus)
                   }
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                 >
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -318,14 +318,14 @@ export function DepartmentManagementPanel({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 font-medium text-zinc-300 hover:bg-zinc-800"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Department"}
                 </button>
@@ -355,14 +355,14 @@ export function DepartmentManagementPanel({
       >
         {deletingDept && deletingDept.employee_count > 0 ? (
           <div>
-            <label className="mb-1 block font-medium text-zinc-300">
+            <label className="mb-1 block font-medium text-[#352C28]">
               Reassign Assigned Employees To{" "}
-              <span className="text-rose-400">*</span>
+              <span className="text-[#BB6666]">*</span>
             </label>
             <select
               value={reassignTargetId}
               onChange={(e) => setReassignTargetId(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             >
               {departments
                 .filter((d) => d.id !== deletingDept.id)
@@ -375,7 +375,7 @@ export function DepartmentManagementPanel({
           </div>
         ) : null}
         {deleteError ? (
-          <div className="rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-rose-300">
+          <div className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-[#9E4949]">
             {deleteError}
           </div>
         ) : null}

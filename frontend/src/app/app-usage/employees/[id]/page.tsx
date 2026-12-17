@@ -90,14 +90,14 @@ export default function EmployeeUsageDetailPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/app-usage"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Usage
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-semibold text-zinc-100">
+              <h1 className="text-lg font-semibold text-[#352C28]">
                 {appData ? appData.employee_name : "Employee Usage Timeline"}
               </h1>
               <Badge variant={isDemoMode ? "amber" : "emerald"}>
@@ -105,7 +105,7 @@ export default function EmployeeUsageDetailPage() {
               </Badge>
             </div>
             {appData ? (
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-[#776B63]">
                 {appData.employee_code} · {appData.department_name} · Period:{" "}
                 {appData.start_date} to {appData.end_date}
               </p>
@@ -114,7 +114,7 @@ export default function EmployeeUsageDetailPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+          <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
             {DATE_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -122,8 +122,8 @@ export default function EmployeeUsageDetailPage() {
                 onClick={() => setDateRange(opt.key)}
                 className={`rounded px-2.5 py-1 text-[11px] font-medium ${
                   dateRange === opt.key
-                    ? "bg-violet-600 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591] text-white"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 {opt.label}
@@ -134,7 +134,7 @@ export default function EmployeeUsageDetailPage() {
             <button
               type="button"
               onClick={openAuthModal}
-              className="rounded-md bg-violet-600 px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white"
             >
               Sign In
             </button>
@@ -142,7 +142,7 @@ export default function EmployeeUsageDetailPage() {
           <button
             type="button"
             onClick={() => setDemoMode(!isDemoMode)}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-300"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28]"
           >
             {isDemoMode ? "Live API" : "Demo"}
           </button>
@@ -150,63 +150,63 @@ export default function EmployeeUsageDetailPage() {
       </div>
 
       {error ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#9E4949]">
           {error}
         </Card>
       ) : null}
 
       {loading && !appData ? (
-        <Card className="p-8 text-center text-xs text-zinc-400">
+        <Card className="p-8 text-center text-xs text-[#776B63]">
           Loading employee application and website timeline...
         </Card>
       ) : appData ? (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Total App Time</span>
-                <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                <Clock className="h-3.5 w-3.5 text-[#776B63]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {fmtUsageDuration(appData.total_usage_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {appData.productivity_percentage.toFixed(1)}% productivity
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Productive</span>
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-emerald-400">
+              <div className="mt-2 text-2xl font-semibold text-[#54856D]">
                 {fmtUsageDuration(appData.productive_seconds)}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Neutral</span>
-                <MinusCircle className="h-3.5 w-3.5 text-violet-400" />
+                <MinusCircle className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-violet-300">
+              <div className="mt-2 text-2xl font-semibold text-[#8A614A]">
                 {fmtUsageDuration(appData.neutral_seconds)}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Unproductive</span>
-                <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                <XCircle className="h-3.5 w-3.5 text-[#BB6666]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-rose-400">
+              <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
                 {fmtUsageDuration(appData.unproductive_seconds)}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Websites Total</span>
-                <Globe className="h-3.5 w-3.5 text-violet-400" />
+                <Globe className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {fmtUsageDuration(webData?.total_website_seconds ?? 0)}
               </div>
             </Card>
@@ -217,12 +217,12 @@ export default function EmployeeUsageDetailPage() {
             <CardHeader
               title="Application Usage Timeline"
               subtitle="Chronological foreground application usage segments"
-              action={<Laptop className="h-4 w-4 text-zinc-400" />}
+              action={<Laptop className="h-4 w-4 text-[#776B63]" />}
             />
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                     <th className="py-2 pr-3">Application</th>
                     <th className="py-2 pr-3">Executable</th>
                     <th className="py-2 pr-3">PID</th>
@@ -232,32 +232,32 @@ export default function EmployeeUsageDetailPage() {
                     <th className="py-2 text-right">Classification</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {appData.timeline.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-6 text-center text-zinc-500">
+                      <td colSpan={7} className="py-6 text-center text-[#352C28]0">
                         No application activity logged for this range.
                       </td>
                     </tr>
                   ) : (
                     appData.timeline.map((row) => (
                       <tr key={row.id}>
-                        <td className="py-2.5 pr-3 font-medium text-zinc-100">
+                        <td className="py-2.5 pr-3 font-medium text-[#352C28]">
                           {row.application_name}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[11px] text-zinc-400">
+                        <td className="py-2.5 pr-3 font-mono text-[11px] text-[#776B63]">
                           {row.executable_name}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-400">
+                        <td className="py-2.5 pr-3 font-mono text-[#776B63]">
                           {row.process_id ?? "—"}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {new Date(row.started_at).toLocaleTimeString()}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {new Date(row.ended_at).toLocaleTimeString()}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-200">
+                        <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                           {fmtUsageDuration(row.duration_seconds)}
                         </td>
                         <td className="py-2.5 text-right">
@@ -276,12 +276,12 @@ export default function EmployeeUsageDetailPage() {
             <CardHeader
               title="Website Usage Timeline"
               subtitle="Domain-only browser intervals during authorized sessions"
-              action={<Globe className="h-4 w-4 text-zinc-400" />}
+              action={<Globe className="h-4 w-4 text-[#776B63]" />}
             />
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                     <th className="py-2 pr-3">Domain</th>
                     <th className="py-2 pr-3">Browser</th>
                     <th className="py-2 pr-3">Start Time</th>
@@ -290,29 +290,29 @@ export default function EmployeeUsageDetailPage() {
                     <th className="py-2 text-right">Classification</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {!webData || webData.timeline.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-6 text-center text-zinc-500">
+                      <td colSpan={6} className="py-6 text-center text-[#352C28]0">
                         No domain activity logged for this range.
                       </td>
                     </tr>
                   ) : (
                     webData.timeline.map((row) => (
                       <tr key={row.id}>
-                        <td className="py-2.5 pr-3 font-mono font-medium text-zinc-100">
+                        <td className="py-2.5 pr-3 font-mono font-medium text-[#352C28]">
                           {row.domain}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {row.browser_name}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {new Date(row.started_at).toLocaleTimeString()}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {new Date(row.ended_at).toLocaleTimeString()}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-200">
+                        <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                           {fmtUsageDuration(row.duration_seconds)}
                         </td>
                         <td className="py-2.5 text-right">

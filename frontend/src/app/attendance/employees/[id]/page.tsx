@@ -20,14 +20,14 @@ import type {
 } from "@/types/attendance-management";
 
 const STATUS_COLORS: Record<AttendanceStatus, string> = {
-  present: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
-  late: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-  absent: "border-rose-500/40 bg-rose-500/15 text-rose-300",
-  half_day: "border-orange-500/40 bg-orange-500/15 text-orange-300",
-  on_leave: "border-violet-500/40 bg-violet-500/15 text-violet-300",
-  holiday: "border-zinc-700 bg-zinc-800/70 text-zinc-200",
-  weekly_off: "border-zinc-800 bg-zinc-900/60 text-zinc-400",
-  pending_verification: "border-amber-500/30 bg-amber-500/10 text-amber-200",
+  present: "border-[#54856D]/35 bg-[#54856D]/14 text-[#3E6B55]",
+  late: "border-[#C59653]/35 bg-[#C59653]/14 text-[#8C6429]",
+  absent: "border-[#BB6666]/35 bg-[#BB6666]/14 text-[#9E4949]",
+  half_day: "border-orange-500/40 bg-[#B88B72]/15 text-[#8A614A]",
+  on_leave: "border-[#D5B9A9] bg-[#C99591]/15 text-[#8A614A]",
+  holiday: "border-[#D5B9A9] bg-[#E6D8CA] text-[#352C28]",
+  weekly_off: "border-[#E9DED2] bg-[#F5EFE6]/70 text-[#776B63]",
+  pending_verification: "border-[#C59653]/30 bg-[#C59653]/10 text-[#7A5722]",
 };
 
 const STATUS_LABEL: Record<AttendanceStatus, string> = {
@@ -241,7 +241,7 @@ export default function EmployeeAttendanceCalendarPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1440px] text-xs text-zinc-500">
+      <div className="mx-auto max-w-[1440px] text-xs text-[#352C28]0">
         Loading employee attendance calendar...
       </div>
     );
@@ -252,13 +252,13 @@ export default function EmployeeAttendanceCalendarPage() {
       <div className="mx-auto max-w-[1440px] space-y-4">
         <Link
           href="/attendance"
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200"
+          className="inline-flex items-center gap-1.5 text-xs text-[#776B63] hover:text-[#352C28]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Attendance</span>
         </Link>
         <Card className="p-8 text-center text-xs">
-          <div className="text-sm font-semibold text-rose-300">
+          <div className="text-sm font-semibold text-[#9E4949]">
             {error ?? "Unable to load calendar."}
           </div>
           <div className="mt-4 flex justify-center gap-2">
@@ -266,7 +266,7 @@ export default function EmployeeAttendanceCalendarPage() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="rounded-md bg-violet-600 px-3 py-2 text-white"
+                className="rounded-md bg-[#C99591] px-3 py-2 text-white"
               >
                 Sign In
               </button>
@@ -274,7 +274,7 @@ export default function EmployeeAttendanceCalendarPage() {
             <button
               type="button"
               onClick={() => setDemoMode(true)}
-              className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
             >
               Enable Demo Mode
             </button>
@@ -291,7 +291,7 @@ export default function EmployeeAttendanceCalendarPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/attendance"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-200"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#776B63] hover:text-[#352C28]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Attendance Dashboard</span>
@@ -306,18 +306,18 @@ export default function EmployeeAttendanceCalendarPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-semibold text-zinc-50">
+              <h1 className="text-xl font-semibold text-[#352C28]">
                 {summary.employee_name}
               </h1>
               <Badge variant="neutral">{summary.employee_code}</Badge>
             </div>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-[#776B63]">
               {summary.designation} · {summary.department_name}
             </p>
           </div>
           <Link
             href={`/employees/${summary.employee_id}`}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             View Employee Profile
           </Link>
@@ -325,23 +325,23 @@ export default function EmployeeAttendanceCalendarPage() {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {[
-            ["Present Days", summary.present_days, "text-emerald-400"],
-            ["Absent Days", summary.absent_days, "text-rose-400"],
-            ["Late Arrivals", summary.late_arrivals, "text-amber-400"],
+            ["Present Days", summary.present_days, "text-[#54856D]"],
+            ["Absent Days", summary.absent_days, "text-[#BB6666]"],
+            ["Late Arrivals", summary.late_arrivals, "text-[#A87A35]"],
             ["Half Days", summary.half_days, "text-orange-400"],
-            ["Leave Days", summary.leave_days, "text-violet-300"],
-            ["Total Hours", `${summary.total_working_hours}h`, "text-zinc-100"],
+            ["Leave Days", summary.leave_days, "text-[#8A614A]"],
+            ["Total Hours", `${summary.total_working_hours}h`, "text-[#352C28]"],
             [
               "Avg Daily Hours",
               `${summary.average_daily_working_hours}h`,
-              "text-emerald-300",
+              "text-[#3E6B55]",
             ],
           ].map(([lbl, val, cls]) => (
             <div
               key={String(lbl)}
-              className="rounded-md border border-zinc-800/80 bg-zinc-950/70 p-3"
+              className="rounded-md border border-[#E9DED2] bg-[#FAF7F2] p-3"
             >
-              <div className="text-[11px] text-zinc-400">{lbl}</div>
+              <div className="text-[11px] text-[#776B63]">{lbl}</div>
               <div className={`mt-1 text-lg font-semibold ${cls}`}>{val}</div>
             </div>
           ))}
@@ -359,7 +359,7 @@ export default function EmployeeAttendanceCalendarPage() {
                 <button
                   type="button"
                   onClick={prevMonth}
-                  className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                  className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                   aria-label="Previous month"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -367,7 +367,7 @@ export default function EmployeeAttendanceCalendarPage() {
                 <button
                   type="button"
                   onClick={nextMonth}
-                  className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                  className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                   aria-label="Next month"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -377,7 +377,7 @@ export default function EmployeeAttendanceCalendarPage() {
           />
 
           <div className="p-5">
-            <div className="mb-2 grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-zinc-500">
+            <div className="mb-2 grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-[#352C28]0">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                 <div key={d}>{d}</div>
               ))}
@@ -385,7 +385,7 @@ export default function EmployeeAttendanceCalendarPage() {
 
             <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: leadingEmptyDays }).map((_, i) => (
-                <div key={`empty-${i}`} className="h-20 rounded-md bg-zinc-950/30" />
+                <div key={`empty-${i}`} className="h-20 rounded-md bg-white/30" />
               ))}
 
               {days.map((day) => {
@@ -393,7 +393,7 @@ export default function EmployeeAttendanceCalendarPage() {
                 const isSelected = selectedDay?.date === day.date;
                 const badgeCls = day.status
                   ? STATUS_COLORS[day.status]
-                  : "border-zinc-800/70 bg-zinc-950/60 text-zinc-400";
+                  : "border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]";
 
                 return (
                   <button
@@ -401,7 +401,7 @@ export default function EmployeeAttendanceCalendarPage() {
                     type="button"
                     onClick={() => setSelectedDay(day)}
                     className={`flex h-20 flex-col justify-between rounded-md border p-2 text-left transition-all ${badgeCls} ${
-                      isSelected ? "ring-2 ring-violet-500" : "hover:border-zinc-600"
+                      isSelected ? "ring-2 ring-[#C99591]" : "hover:border-[#D5B9A9]"
                     }`}
                   >
                     <span className="font-mono text-xs font-semibold">
@@ -427,11 +427,11 @@ export default function EmployeeAttendanceCalendarPage() {
           />
           <div className="p-5 text-xs">
             {!selectedDay ? (
-              <p className="text-zinc-500">Click any date on the calendar.</p>
+              <p className="text-[#352C28]0">Click any date on the calendar.</p>
             ) : (
               <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-zinc-800/70 pb-2.5">
-                  <span className="text-zinc-400">Status</span>
+                <div className="flex items-center justify-between border-b border-[#E9DED2] pb-2.5">
+                  <span className="text-[#776B63]">Status</span>
                   <Badge
                     variant={
                       selectedDay.status === "present"
@@ -477,30 +477,30 @@ export default function EmployeeAttendanceCalendarPage() {
                 ].map(([k, v]) => (
                   <div
                     key={k}
-                    className="flex items-center justify-between border-b border-zinc-800/60 pb-2"
+                    className="flex items-center justify-between border-b border-[#E9DED2] pb-2"
                   >
-                    <span className="inline-flex items-center gap-1.5 text-zinc-400">
-                      <Clock className="h-3 w-3 text-zinc-500" />
+                    <span className="inline-flex items-center gap-1.5 text-[#776B63]">
+                      <Clock className="h-3 w-3 text-[#352C28]0" />
                       {k}
                     </span>
-                    <span className="font-mono text-zinc-100">{v}</span>
+                    <span className="font-mono text-[#352C28]">{v}</span>
                   </div>
                 ))}
 
                 {selectedDay.holiday_name ? (
-                  <div className="rounded-md border border-zinc-700 bg-zinc-900 p-3">
-                    <div className="font-semibold text-zinc-200">
+                  <div className="rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 p-3">
+                    <div className="font-semibold text-[#352C28]">
                       Holiday: {selectedDay.holiday_name}
                     </div>
                   </div>
                 ) : null}
 
                 {selectedDay.leave_type ? (
-                  <div className="rounded-md border border-violet-500/30 bg-violet-500/10 p-3">
-                    <div className="font-semibold capitalize text-violet-200">
+                  <div className="rounded-md border border-[#D5B9A9] bg-[#C99591]/12 p-3">
+                    <div className="font-semibold capitalize text-[#493A34]">
                       Approved {selectedDay.leave_type} Leave
                     </div>
-                    <div className="mt-1 text-zinc-300">
+                    <div className="mt-1 text-[#352C28]">
                       {selectedDay.leave_reason}
                     </div>
                   </div>

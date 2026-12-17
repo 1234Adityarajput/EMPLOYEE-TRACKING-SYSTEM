@@ -143,21 +143,21 @@ export function TaskFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-zinc-800 bg-[#111114] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/40 p-4 backdrop-blur-xs">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+        <div className="flex items-center justify-between border-b border-[#E9DED2] px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold text-zinc-100">
+            <h2 className="text-base font-semibold text-[#352C28]">
               {initialTask ? `Edit Task (${initialTask.task_code})` : "Create Task"}
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#776B63]">
               Assign ownership, project allocation, deadlines, and instructions.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="rounded-lg p-1.5 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#352C28]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -165,33 +165,33 @@ export function TaskFormModal({
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-6">
           {error && (
-            <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+            <div className="rounded-lg border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-xs text-[#9E4949]">
               {error}
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-300">
-              Task Title <span className="text-rose-400">*</span>
+            <label className="mb-1 block text-xs font-medium text-[#352C28]">
+              Task Title <span className="text-[#BB6666]">*</span>
             </label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Implement backend webhook signature verification"
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               required
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Project <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Project <span className="text-[#BB6666]">*</span>
               </label>
               <select
                 value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 required
               >
                 <option value="">Select Project</option>
@@ -204,7 +204,7 @@ export function TaskFormModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Assigned Employee
               </label>
               <select
@@ -217,7 +217,7 @@ export function TaskFormModal({
                     setDepartmentId(found.department_id);
                   }
                 }}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               >
                 <option value="">Unassigned</option>
                 {employees.map((emp) => (
@@ -229,13 +229,13 @@ export function TaskFormModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Department
               </label>
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               >
                 <option value="">Default from Employee/Project</option>
                 {departments.map((d) => (
@@ -248,13 +248,13 @@ export function TaskFormModal({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                <label className="mb-1 block text-xs font-medium text-[#352C28]">
                   Priority
                 </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-2.5 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 >
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -263,45 +263,45 @@ export function TaskFormModal({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                <label className="mb-1 block text-xs font-medium text-[#352C28]">
                   Category
                 </label>
                 <input
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-2.5 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Start Date <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Start Date <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Due Date <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Due Date <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Estimated Hours
               </label>
               <input
@@ -311,19 +311,19 @@ export function TaskFormModal({
                 step="0.5"
                 value={estimatedHours}
                 onChange={(e) => setEstimatedHours(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               />
             </div>
 
             {!initialTask && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                <label className="mb-1 block text-xs font-medium text-[#352C28]">
                   Initial Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 >
                   <option value="to_do">To Do</option>
                   <option value="in_progress">In Progress</option>
@@ -334,7 +334,7 @@ export function TaskFormModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-300">
+            <label className="mb-1 block text-xs font-medium text-[#352C28]">
               Task Description
             </label>
             <textarea
@@ -342,12 +342,12 @@ export function TaskFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Acceptance criteria, technical scope, and expected deliverables..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-300">
+            <label className="mb-1 block text-xs font-medium text-[#352C28]">
               Additional Instructions
             </label>
             <textarea
@@ -355,22 +355,22 @@ export function TaskFormModal({
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
               placeholder="Dependencies, review checklist, or security notes..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
             />
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-zinc-800 pt-4">
+          <div className="flex justify-end gap-2 border-t border-[#E9DED2] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+              className="rounded-lg border border-[#D5B9A9] px-4 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-medium text-white hover:bg-purple-500 disabled:opacity-50"
+              className="rounded-lg bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
             >
               {busy
                 ? "Saving..."

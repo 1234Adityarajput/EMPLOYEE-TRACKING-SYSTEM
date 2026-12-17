@@ -393,7 +393,7 @@ export default function LiveMonitoringPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Live Employee Monitoring
             </h1>
 
@@ -420,14 +420,14 @@ export default function LiveMonitoringPage() {
               </Badge>
             )}
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Monitor workforce activity, work sessions and device connectivity in
             real time.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 font-mono text-[11px] text-zinc-400">
+          <span className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[#776B63]">
             Last sync: {syncLabel}
           </span>
 
@@ -436,7 +436,7 @@ export default function LiveMonitoringPage() {
               <button
                 type="button"
                 onClick={applyNextDeterministicDemoStep}
-                className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 font-medium text-amber-200 hover:bg-amber-500/25"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-1.5 font-medium text-[#7A5722] hover:bg-[#C59653]/25"
               >
                 <Play className="h-3.5 w-3.5" />
                 <span>Step Demo Event</span>
@@ -446,8 +446,8 @@ export default function LiveMonitoringPage() {
                 onClick={() => setDemoAutoStream((s) => !s)}
                 className={`rounded-md border px-3 py-1.5 font-medium ${
                   demoAutoStream
-                    ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-200"
-                    : "border-zinc-800 bg-zinc-900 text-zinc-300"
+                    ? "border-[#54856D]/35 bg-[#54856D]/14 text-[#365D49]"
+                    : "border-[#E9DED2] bg-[#E8D9C7]/55 text-[#352C28]"
                 }`}
               >
                 {demoAutoStream ? "Pause Demo Stream" : "Auto Demo Stream"}
@@ -459,7 +459,7 @@ export default function LiveMonitoringPage() {
                     setDemoAutoStream(false);
                     setDemoMode(false);
                   }}
-                  className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-medium text-emerald-300"
+                  className="rounded-md border border-[#54856D]/30 bg-[#54856D]/10 px-3 py-1.5 font-medium text-[#3E6B55]"
                 >
                   Switch to Live WS
                 </button>
@@ -470,7 +470,7 @@ export default function LiveMonitoringPage() {
               type="button"
               disabled={loading}
               onClick={() => void fetchLiveBoard()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-medium text-zinc-200 hover:bg-zinc-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 font-medium text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -483,17 +483,17 @@ export default function LiveMonitoringPage() {
 
       {/* Connection / Auth / Explicit Demo Mode Banner */}
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   {!backendOnline || !dbReady
                     ? "Live Monitoring Backend Unavailable"
                     : "Administrator Sign-In Required for WebSocket Stream"}
                 </div>
-                <p className="mt-1 max-w-2xl text-zinc-400">
+                <p className="mt-1 max-w-2xl text-[#776B63]">
                   Connect FastAPI + PostgreSQL and sign in as an Administrator
                   to subscribe to real desktop agent WebSocket events, or
                   explicitly enable Demo Mode for a deterministic presentation
@@ -507,7 +507,7 @@ export default function LiveMonitoringPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In / Admin Setup</span>
@@ -519,7 +519,7 @@ export default function LiveMonitoringPage() {
                   setLastSyncedAt(new Date().toISOString());
                   setDemoMode(true);
                 }}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
               >
                 Use Explicit Demo Mode
               </button>
@@ -531,24 +531,24 @@ export default function LiveMonitoringPage() {
       {/* 6 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Total Employees</span>
-            <Users className="h-4 w-4 text-zinc-400" />
+            <Users className="h-4 w-4 text-[#776B63]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeOverview?.total_employees ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             100% monitored roster
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Currently Active</span>
-            <Activity className="h-4 w-4 text-emerald-400" />
+            <Activity className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-emerald-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#54856D]">
             {activeOverview?.currently_active ?? 0}
           </div>
           <div className="mt-1 text-[11px] text-emerald-500/80">
@@ -557,53 +557,53 @@ export default function LiveMonitoringPage() {
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Currently Idle</span>
-            <PauseCircle className="h-4 w-4 text-amber-400" />
+            <PauseCircle className="h-4 w-4 text-[#A87A35]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-amber-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#A87A35]">
             {activeOverview?.currently_idle ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             {activeOverview?.idle_pct ?? 0}% of workforce
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>On Break</span>
-            <Coffee className="h-4 w-4 text-violet-400" />
+            <Coffee className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-violet-300">
+          <div className="mt-2.5 text-2xl font-semibold text-[#8A614A]">
             {activeOverview?.on_break ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             {activeOverview?.break_pct ?? 0}% authorized break
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Offline Employees</span>
-            <Wifi className="h-4 w-4 text-rose-400" />
+            <Wifi className="h-4 w-4 text-[#BB6666]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-rose-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#BB6666]">
             {activeOverview?.offline_employees ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             {activeOverview?.offline_pct ?? 0}% disconnected
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Active Work Sessions</span>
-            <Radio className="h-4 w-4 text-emerald-400" />
+            <Radio className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeOverview?.active_work_sessions ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             HB timeout: {activeOverview?.heartbeat_timeout_seconds ?? 90}s
           </div>
         </Card>

@@ -85,30 +85,30 @@ export function TaskCalendarView({
           });
 
   return (
-    <div className="space-y-4 rounded-xl border border-zinc-800 bg-[#111114] p-4">
+    <div className="space-y-4 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => shiftCursor(-1)}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded-lg border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="min-w-[170px] text-center text-sm font-semibold text-zinc-100">
+          <span className="min-w-[170px] text-center text-sm font-semibold text-[#352C28]">
             {titleLabel}
           </span>
           <button
             type="button"
             onClick={() => shiftCursor(1)}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded-lg border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => setCursorDate(new Date())}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-300 hover:bg-zinc-800"
+            className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1 text-xs text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Today
           </button>
@@ -118,7 +118,7 @@ export function TaskCalendarView({
           <select
             value={selectedProjectId}
             onChange={(e) => onProjectFilterChange(e.target.value)}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Projects</option>
             {projects.map((p) => (
@@ -131,7 +131,7 @@ export function TaskCalendarView({
           <select
             value={selectedEmployeeId}
             onChange={(e) => onEmployeeFilterChange(e.target.value)}
-            className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Employees</option>
             {employees.map((emp) => (
@@ -141,7 +141,7 @@ export function TaskCalendarView({
             ))}
           </select>
 
-          <div className="flex overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 text-xs">
+          <div className="flex overflow-hidden rounded-lg border border-[#E9DED2] bg-white text-xs">
             {(["month", "week", "day"] as CalendarMode[]).map((m) => (
               <button
                 key={m}
@@ -149,8 +149,8 @@ export function TaskCalendarView({
                 onClick={() => setMode(m)}
                 className={`px-3 py-1.5 capitalize ${
                   mode === m
-                    ? "bg-purple-600 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591] text-white"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 {m}
@@ -161,7 +161,7 @@ export function TaskCalendarView({
       </div>
 
       {mode !== "day" && (
-        <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-zinc-500">
+        <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-[#352C28]0">
           {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
             <div key={d}>{d}</div>
           ))}
@@ -185,21 +185,21 @@ export function TaskCalendarView({
               className={`min-h-[108px] rounded-lg border p-2 ${
                 dayIso === todayIso
                   ? "border-purple-500/60 bg-purple-950/15"
-                  : "border-zinc-800/80 bg-zinc-950/60"
+                  : "border-[#E9DED2] bg-[#F5EFE6]/75"
               }`}
             >
               <div className="mb-1.5 flex items-center justify-between text-[11px]">
                 <span
                   className={
                     dayIso === todayIso
-                      ? "font-semibold text-purple-300"
-                      : "text-zinc-400"
+                      ? "font-semibold text-[#8A614A]"
+                      : "text-[#776B63]"
                   }
                 >
                   {day.getDate()}
                 </span>
                 {dayItems.length > 0 && (
-                  <span className="text-[10px] text-zinc-500">
+                  <span className="text-[10px] text-[#352C28]0">
                     {dayItems.length}
                   </span>
                 )}
@@ -211,12 +211,12 @@ export function TaskCalendarView({
                     it.start_date === dayIso && it.due_date !== dayIso;
                   const cls =
                     it.item_type === "milestone"
-                      ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                      ? "border-[#54856D]/35 bg-[#54856D]/14 text-[#3E6B55]"
                       : it.is_overdue && it.status !== "completed"
-                        ? "border-rose-500/40 bg-rose-500/15 text-rose-300"
+                        ? "border-[#BB6666]/35 bg-[#BB6666]/14 text-[#9E4949]"
                         : isStartOnly
-                          ? "border-zinc-700 bg-zinc-900 text-zinc-300"
-                          : "border-purple-500/40 bg-purple-500/15 text-purple-200";
+                          ? "border-[#D5B9A9] bg-[#E8D9C7]/55 text-[#352C28]"
+                          : "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]";
                   return (
                     <button
                       key={`${it.id}-${isStartOnly ? "s" : "d"}`}

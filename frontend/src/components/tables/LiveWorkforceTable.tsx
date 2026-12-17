@@ -11,6 +11,7 @@ interface LiveWorkforceTableProps {
   title?: string;
   subtitle?: string;
   initialPageSize?: number;
+  badgeLabel?: string;
 }
 
 const STATUS_BADGE_MAP: Record<
@@ -52,6 +53,7 @@ export function LiveWorkforceTable({
   title = "Live Workforce Status",
   subtitle = "Real-time employee session & endpoint preview (demo dataset until agent tracking connects).",
   initialPageSize = 6,
+  badgeLabel = "DEMO DATA",
 }: LiveWorkforceTableProps) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"All" | EmployeeLiveStatus>(
@@ -100,11 +102,11 @@ export function LiveWorkforceTable({
         subtitle={subtitle}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="amber" dot>
-              DEMO DATA
+            <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"} dot>
+              {badgeLabel}
             </Badge>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#A59A91]" />
               <input
                 type="text"
                 value={query}
@@ -114,7 +116,7 @@ export function LiveWorkforceTable({
                 }}
                 placeholder="Search name, ID, app..."
                 aria-label="Search workforce table"
-                className="h-7.5 w-48 rounded-md border border-zinc-800 bg-zinc-950 pl-8 pr-2.5 text-xs text-zinc-200 placeholder:text-zinc-500 focus:border-violet-500/60 focus:outline-none"
+                className="h-8 w-48 rounded-[9px] border border-[#E9DED2] bg-white pl-8 pr-2.5 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
 
@@ -125,7 +127,7 @@ export function LiveWorkforceTable({
                 setDepartmentFilter(e.target.value);
                 setPage(1);
               }}
-              className="h-7.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+              className="h-8 rounded-[9px] border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             >
               {departments.map((dept) => (
                 <option key={dept} value={dept}>
@@ -138,7 +140,7 @@ export function LiveWorkforceTable({
       />
 
       {/* Status Filter Pills */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/70 bg-zinc-950/40 px-5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] bg-[#F5EFE6]/70 px-5 py-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {STATUS_OPTIONS.map((status) => {
             const active = statusFilter === status;
@@ -154,45 +156,45 @@ export function LiveWorkforceTable({
                   setStatusFilter(status);
                   setPage(1);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                    : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                    ? "border-[#C99591]/50 bg-[#C99591]/18 text-[#493A34]"
+                    : "border-[#E9DED2] bg-white text-[#776B63] hover:border-[#D5B9A9] hover:text-[#352C28]"
                 }`}
               >
                 <span>{status}</span>
-                <span className="font-mono text-[10px] opacity-75">{count}</span>
+                <span className="font-mono text-[10px] opacity-80">{count}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="text-[11px] text-zinc-500">
+        <div className="text-[11px] text-[#776B63]">
           Showing {filtered.length} employee{filtered.length === 1 ? "" : "s"}
         </div>
       </div>
 
       {/* Data Table */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto bg-white">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-zinc-800/80 bg-zinc-950/60 text-zinc-400">
-              <th className="px-5 py-3 font-medium">Employee</th>
-              <th className="px-4 py-3 font-medium">Employee ID</th>
-              <th className="px-4 py-3 font-medium">Department</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 font-medium">Start Time</th>
-              <th className="px-4 py-3 font-medium">Active Duration</th>
-              <th className="px-4 py-3 font-medium">Current Application</th>
-              <th className="px-5 py-3 font-medium">Device Status</th>
+            <tr className="border-b border-[#E9DED2] bg-[#FAF7F2] text-[#776B63]">
+              <th className="px-5 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Employee</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Employee ID</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Department</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Status</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Start Time</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Active Duration</th>
+              <th className="px-4 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Current Application</th>
+              <th className="px-5 py-3 font-semibold uppercase tracking-[0.04em] text-[11px]">Device Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/60">
+          <tbody className="divide-y divide-[#E9DED2]/70">
             {pagedRows.length === 0 ? (
               <tr>
                 <td
                   colSpan={8}
-                  className="px-5 py-10 text-center text-xs text-zinc-500"
+                  className="px-5 py-10 text-center text-xs text-[#776B63]"
                 >
                   No employees match your current search or status filters.
                 </td>
@@ -208,29 +210,29 @@ export function LiveWorkforceTable({
                     }
                     className={`cursor-pointer transition-colors ${
                       isSelected
-                        ? "bg-violet-500/10"
-                        : "hover:bg-zinc-900/60"
+                        ? "bg-[#C99591]/12"
+                        : "hover:bg-[#FAF7F2]"
                     }`}
                   >
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-900 text-[10px] font-semibold text-zinc-200">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D5B9A9] bg-[#E8D9C7] text-[10px] font-semibold text-[#493A34]">
                           {getInitials(emp.name)}
                         </div>
                         <div>
-                          <div className="font-medium text-zinc-100">
+                          <div className="font-medium text-[#352C28]">
                             {emp.name}
                           </div>
-                          <div className="text-[11px] text-zinc-500">
+                          <div className="text-[11px] text-[#776B63]">
                             {emp.locationLabel}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-zinc-300">
+                    <td className="px-4 py-3 font-mono text-[#776B63]">
                       {emp.employeeCode}
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">
+                    <td className="px-4 py-3 text-[#352C28]">
                       {emp.department}
                     </td>
                     <td className="px-4 py-3">
@@ -238,13 +240,13 @@ export function LiveWorkforceTable({
                         {emp.status}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 font-mono text-zinc-400">
+                    <td className="px-4 py-3 font-mono text-[#776B63]">
                       {emp.workStartTime}
                     </td>
-                    <td className="px-4 py-3 font-mono text-zinc-200">
+                    <td className="px-4 py-3 font-mono font-medium text-[#352C28]">
                       {formatDuration(emp.activeDurationMinutes)}
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">{emp.currentApp}</td>
+                    <td className="px-4 py-3 text-[#352C28]">{emp.currentApp}</td>
                     <td className="px-5 py-3">
                       <Badge
                         variant={
@@ -268,27 +270,27 @@ export function LiveWorkforceTable({
 
       {/* Selected Employee Inspection Panel */}
       {selectedEmployee ? (
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800 bg-zinc-950/90 px-5 py-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E9DED2] bg-[#F5EFE6]/70 px-5 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <div>
-              <span className="font-semibold text-zinc-100">
+              <span className="font-semibold text-[#352C28]">
                 {selectedEmployee.name}
               </span>{" "}
-              <span className="text-zinc-500">
+              <span className="text-[#776B63]">
                 ({selectedEmployee.roleTitle})
               </span>
             </div>
-            <span className="font-mono text-zinc-400">
+            <span className="font-mono text-[#776B63]">
               Host: {selectedEmployee.deviceHost}
             </span>
-            <span className="text-emerald-400">
-              Focus Score: {selectedEmployee.productivityScore}%
+            <span className="font-semibold text-[#54856D]">
+              App Ratio: {selectedEmployee.productivityScore}%
             </span>
           </div>
           <button
             type="button"
             onClick={() => setSelectedEmployee(null)}
-            className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="rounded-lg p-1 text-[#776B63] hover:bg-[#E8D9C7]/60 hover:text-[#352C28]"
             aria-label="Close employee details"
           >
             <X className="h-3.5 w-3.5" />
@@ -297,7 +299,7 @@ export function LiveWorkforceTable({
       ) : null}
 
       {/* Pagination Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 px-5 py-3 text-xs text-zinc-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
         <div className="flex items-center gap-2">
           <span>Rows per page:</span>
           <select
@@ -307,7 +309,7 @@ export function LiveWorkforceTable({
               setPageSize(Number(e.target.value));
               setPage(1);
             }}
-            className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 focus:outline-none"
+            className="rounded-lg border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28] focus:outline-none"
           >
             <option value={6}>6</option>
             <option value={10}>10</option>
@@ -316,14 +318,14 @@ export function LiveWorkforceTable({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-zinc-400">
+          <span className="font-mono text-[11px] text-[#776B63]">
             Page {safePage} of {totalPages}
           </span>
           <button
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={safePage <= 1}
-            className="inline-flex items-center rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900 disabled:opacity-40"
+            className="inline-flex items-center rounded-lg border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/45 disabled:opacity-40"
             aria-label="Previous page"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
@@ -332,7 +334,7 @@ export function LiveWorkforceTable({
             type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={safePage >= totalPages}
-            className="inline-flex items-center rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900 disabled:opacity-40"
+            className="inline-flex items-center rounded-lg border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/45 disabled:opacity-40"
             aria-label="Next page"
           >
             <ChevronRight className="h-3.5 w-3.5" />

@@ -19,23 +19,23 @@ interface UsageAnalyticsChartsProps {
 const CAT_COLORS: Record<string, { label: string; hex: string; barClass: string }> = {
   productive: {
     label: "Productive",
-    hex: "#10b981",
-    barClass: "bg-emerald-500",
+    hex: "#54856D",
+    barClass: "bg-[#54856D]",
   },
   neutral: {
     label: "Neutral",
-    hex: "#8b5cf6",
-    barClass: "bg-violet-500",
+    hex: "#B88B72",
+    barClass: "bg-[#B88B72]",
   },
   unproductive: {
     label: "Unproductive",
-    hex: "#f43f5e",
-    barClass: "bg-rose-500",
+    hex: "#BB6666",
+    barClass: "bg-[#BB6666]",
   },
   unclassified: {
     label: "Unclassified",
-    hex: "#52525b",
-    barClass: "bg-zinc-600",
+    hex: "#A89789",
+    barClass: "bg-[#A89789]",
   },
 };
 
@@ -95,13 +95,13 @@ export function UsageAnalyticsCharts({
                     }
                     className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 transition-colors ${
                       active
-                        ? "border-zinc-700 bg-zinc-900 text-zinc-200"
-                        : "border-zinc-800/80 bg-zinc-950 text-zinc-500"
+                        ? "border-[#D5B9A9] bg-[#E8D9C7]/55 text-[#352C28]"
+                        : "border-[#E9DED2] bg-white text-[#352C28]0"
                     }`}
                   >
                     <span
                       className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: active ? meta.hex : "#3f3f46" }}
+                      style={{ backgroundColor: active ? meta.hex : "#E9DED2" }}
                     />
                     {meta.label}
                   </button>
@@ -112,7 +112,7 @@ export function UsageAnalyticsCharts({
         />
 
         {dailyTrend.length === 0 ? (
-          <div className="flex h-48 items-center justify-center rounded-md border border-zinc-800/80 bg-zinc-950/60 text-xs text-zinc-500">
+          <div className="flex h-48 items-center justify-center rounded-md border border-[#E9DED2] bg-[#F5EFE6]/75 text-xs text-[#352C28]0">
             No usage intervals recorded in this date range.
           </div>
         ) : (
@@ -128,14 +128,14 @@ export function UsageAnalyticsCharts({
                       y1={y}
                       x2={width - padR}
                       y2={y}
-                      stroke="#27272a"
+                      stroke="#E9DED2"
                       strokeDasharray="3 3"
                     />
                     <text
                       x={padL - 8}
                       y={y + 3}
                       textAnchor="end"
-                      className="fill-zinc-500 text-[10px]"
+                      className="fill-[#776B63] text-[10px]"
                     >
                       {hrs}h
                     </text>
@@ -171,14 +171,14 @@ export function UsageAnalyticsCharts({
                         rx={4}
                       />
                     ) : null}
-                    <rect x={x} y={yProd} width={barW} height={pH} fill="#10b981" rx={2} />
-                    <rect x={x} y={yNeu} width={barW} height={nH} fill="#8b5cf6" />
-                    <rect x={x} y={yUnp} width={barW} height={uH} fill="#f43f5e" rx={2} />
+                    <rect x={x} y={yProd} width={barW} height={pH} fill="#54856D" rx={2} />
+                    <rect x={x} y={yNeu} width={barW} height={nH} fill="#C99591" />
+                    <rect x={x} y={yUnp} width={barW} height={uH} fill="#BB6666" rx={2} />
                     <text
                       x={cx}
                       y={height - 8}
                       textAnchor="middle"
-                      className="fill-zinc-400 text-[9px]"
+                      className="fill-[#776B63] text-[9px]"
                     >
                       {pt.date.slice(-5)}
                     </text>
@@ -188,18 +188,18 @@ export function UsageAnalyticsCharts({
             </svg>
 
             {hoveredIdx !== null && dailyTrend[hoveredIdx] ? (
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-zinc-800 bg-zinc-950/90 px-3 py-1.5 text-[11px] text-zinc-300">
-                <span className="font-medium text-zinc-100">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E9DED2] bg-white px-3 py-1.5 text-[11px] text-[#352C28]">
+                <span className="font-medium text-[#352C28]">
                   {dailyTrend[hoveredIdx].date}
                 </span>
                 <div className="flex flex-wrap gap-3">
-                  <span className="text-emerald-400">
+                  <span className="text-[#54856D]">
                     Productive: {fmtUsageDuration(dailyTrend[hoveredIdx].productive_seconds)}
                   </span>
-                  <span className="text-violet-300">
+                  <span className="text-[#8A614A]">
                     Neutral: {fmtUsageDuration(dailyTrend[hoveredIdx].neutral_seconds)}
                   </span>
-                  <span className="text-rose-400">
+                  <span className="text-[#BB6666]">
                     Unproductive: {fmtUsageDuration(dailyTrend[hoveredIdx].unproductive_seconds)}
                   </span>
                 </div>
@@ -215,17 +215,17 @@ export function UsageAnalyticsCharts({
           title="Productivity Distribution"
           subtitle="Share of active tracked duration"
         />
-        <div className="mt-2 rounded-md border border-zinc-800/80 bg-zinc-950/70 p-3">
-          <div className="text-[11px] text-zinc-400">Calculated Productivity Score</div>
-          <div className="mt-1 text-2xl font-semibold text-emerald-400">
+        <div className="mt-2 rounded-md border border-[#E9DED2] bg-[#FAF7F2] p-3">
+          <div className="text-[11px] text-[#776B63]">Calculated Productivity Score</div>
+          <div className="mt-1 text-2xl font-semibold text-[#54856D]">
             {productivityPercentage.toFixed(1)}%
           </div>
-          <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-900">
+          <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-[#E8D9C7]/55">
             {distribution.map((d) =>
               d.percentage > 0 ? (
                 <div
                   key={d.category}
-                  className={CAT_COLORS[d.category]?.barClass ?? "bg-zinc-600"}
+                  className={CAT_COLORS[d.category]?.barClass ?? "bg-[#A89789]"}
                   style={{ width: `${d.percentage}%` }}
                   title={`${d.category}: ${d.percentage}%`}
                 />
@@ -240,18 +240,18 @@ export function UsageAnalyticsCharts({
             return (
               <div key={item.category} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-2 text-zinc-200">
+                  <span className="flex items-center gap-2 text-[#352C28]">
                     <span
                       className="h-2 w-2 rounded-full"
                       style={{ backgroundColor: meta.hex }}
                     />
                     {meta.label}
                   </span>
-                  <span className="font-mono text-zinc-300">
+                  <span className="font-mono text-[#352C28]">
                     {fmtUsageDuration(item.duration_seconds)} ({item.percentage.toFixed(1)}%)
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-900">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8D9C7]/55">
                   <div
                     className={meta.barClass}
                     style={{ width: `${Math.min(100, item.percentage)}%`, height: "100%" }}

@@ -293,7 +293,7 @@ export default function HolidaysPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Holiday Management
             </h1>
             <Badge
@@ -309,21 +309,21 @@ export default function HolidaysPage() {
                   : "Backend Standby"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Configure organization-wide, regional, and department-specific
             holidays respected by attendance calculations.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+          <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setViewMode("list")}
               className={`inline-flex items-center gap-1 rounded px-2.5 py-1.5 font-medium ${
                 viewMode === "list"
-                  ? "bg-zinc-800 text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#E6D8CA] text-[#352C28]"
+                  : "text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -334,8 +334,8 @@ export default function HolidaysPage() {
               onClick={() => setViewMode("calendar")}
               className={`inline-flex items-center gap-1 rounded px-2.5 py-1.5 font-medium ${
                 viewMode === "calendar"
-                  ? "bg-zinc-800 text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#E6D8CA] text-[#352C28]"
+                  : "text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" />
@@ -347,7 +347,7 @@ export default function HolidaysPage() {
             type="button"
             disabled={!isDemoMode && !canUseLiveApi}
             onClick={openAdd}
-            className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Holiday</span>
@@ -356,15 +356,15 @@ export default function HolidaysPage() {
       </div>
 
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   Backend Connection or Sign-In Required
                 </div>
-                <p className="mt-1 text-zinc-400">
+                <p className="mt-1 text-[#776B63]">
                   Sign in with FastAPI + PostgreSQL or enable Demo Mode to
                   manage holidays.
                 </p>
@@ -375,7 +375,7 @@ export default function HolidaysPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In</span>
@@ -384,7 +384,7 @@ export default function HolidaysPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-2 text-xs font-medium text-[#7A5722]"
               >
                 Use Explicit Demo Mode
               </button>
@@ -402,7 +402,7 @@ export default function HolidaysPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   <th className="px-5 py-3 font-medium">Holiday Name</th>
                   <th className="px-4 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium">Type</th>
@@ -411,35 +411,35 @@ export default function HolidaysPage() {
                   <th className="px-5 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-zinc-500">
+                    <td colSpan={6} className="px-5 py-8 text-center text-[#352C28]0">
                       Loading holidays...
                     </td>
                   </tr>
                 ) : holidays.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-zinc-500">
+                    <td colSpan={6} className="px-5 py-8 text-center text-[#352C28]0">
                       No holidays configured.
                     </td>
                   </tr>
                 ) : (
                   holidays.map((hol) => (
-                    <tr key={hol.id} className="hover:bg-zinc-900/50">
-                      <td className="px-5 py-3.5 font-medium text-zinc-100">
+                    <tr key={hol.id} className="hover:bg-[#E8D9C7]/55/50">
+                      <td className="px-5 py-3.5 font-medium text-[#352C28]">
                         {hol.name}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-zinc-300">
+                      <td className="px-4 py-3.5 font-mono text-[#352C28]">
                         {hol.holiday_date}
                       </td>
                       <td className="px-4 py-3.5">
                         <Badge variant="purple">{hol.holiday_type}</Badge>
                       </td>
-                      <td className="px-4 py-3.5 text-zinc-300">
+                      <td className="px-4 py-3.5 text-[#352C28]">
                         {hol.department_name || "All Departments"}
                       </td>
-                      <td className="max-w-xs px-4 py-3.5 text-zinc-400">
+                      <td className="max-w-xs px-4 py-3.5 text-[#776B63]">
                         {hol.description || "—"}
                       </td>
                       <td className="px-5 py-3.5 text-right">
@@ -447,7 +447,7 @@ export default function HolidaysPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(hol)}
-                            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                             title="Edit Holiday"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
@@ -455,7 +455,7 @@ export default function HolidaysPage() {
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(hol)}
-                            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-zinc-900"
+                            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#E8D9C7]/55"
                             title="Delete Holiday"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -477,16 +477,16 @@ export default function HolidaysPage() {
             action={
               <div className="flex flex-wrap items-center gap-3">
                 <div className="hidden items-center gap-2 text-[11px] sm:flex">
-                  <span className="inline-flex items-center gap-1 text-violet-300">
-                    <span className="h-2 w-2 rounded-full bg-violet-400" />
+                  <span className="inline-flex items-center gap-1 text-[#8A614A]">
+                    <span className="h-2 w-2 rounded-full bg-[#B88B72]" />
                     Holiday
                   </span>
-                  <span className="inline-flex items-center gap-1 text-zinc-400">
-                    <span className="h-2 w-2 rounded-full bg-zinc-500" />
+                  <span className="inline-flex items-center gap-1 text-[#776B63]">
+                    <span className="h-2 w-2 rounded-full bg-[#A89789]" />
                     Weekly Off
                   </span>
-                  <span className="inline-flex items-center gap-1 text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1 text-[#3E6B55]">
+                    <span className="h-2 w-2 rounded-full bg-[#54856D]" />
                     Approved Leave
                   </span>
                 </div>
@@ -499,7 +499,7 @@ export default function HolidaysPage() {
                         setMonth(12);
                       } else setMonth((m) => m - 1);
                     }}
-                    className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
+                    className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -511,7 +511,7 @@ export default function HolidaysPage() {
                         setMonth(1);
                       } else setMonth((m) => m + 1);
                     }}
-                    className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300"
+                    className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -520,30 +520,30 @@ export default function HolidaysPage() {
             }
           />
           <div className="p-5">
-            <div className="mb-2 grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-zinc-500">
+            <div className="mb-2 grid grid-cols-7 gap-2 text-center text-[11px] font-medium text-[#352C28]0">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                 <div key={d}>{d}</div>
               ))}
             </div>
             <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: leadingEmpty }).map((_, i) => (
-                <div key={`e-${i}`} className="h-24 rounded bg-zinc-950/30" />
+                <div key={`e-${i}`} className="h-24 rounded bg-white/30" />
               ))}
               {monthDays.map((cell) => (
                 <div
                   key={cell.iso}
                   className={`flex h-24 flex-col justify-between rounded-md border p-2 text-xs ${
                     cell.holidays.length > 0
-                      ? "border-violet-500/40 bg-violet-500/10"
+                      ? "border-[#D5B9A9] bg-[#C99591]/12"
                       : cell.isWeeklyOff
-                        ? "border-zinc-800 bg-zinc-900/40"
-                        : "border-zinc-800/70 bg-zinc-950/60"
+                        ? "border-[#E9DED2] bg-[#F5EFE6]/50"
+                        : "border-[#E9DED2] bg-[#F5EFE6]/75"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-zinc-300">{cell.day}</span>
+                    <span className="font-mono text-[#352C28]">{cell.day}</span>
                     {cell.isWeeklyOff ? (
-                      <span className="rounded bg-zinc-800 px-1 py-0.5 text-[9px] text-zinc-400">
+                      <span className="rounded bg-[#E6D8CA] px-1 py-0.5 text-[9px] text-[#776B63]">
                         OFF
                       </span>
                     ) : null}
@@ -552,7 +552,7 @@ export default function HolidaysPage() {
                     {cell.holidays.map((h) => (
                       <div
                         key={h.id}
-                        className="truncate rounded bg-violet-600/30 px-1 py-0.5 text-[10px] text-violet-200"
+                        className="truncate rounded bg-[#C99591]/30 px-1 py-0.5 text-[10px] text-[#493A34]"
                         title={h.name}
                       >
                         {h.name}
@@ -561,14 +561,14 @@ export default function HolidaysPage() {
                     {cell.leaves.slice(0, 2).map((lv) => (
                       <div
                         key={lv.id}
-                        className="truncate rounded bg-emerald-500/20 px-1 py-0.5 text-[10px] text-emerald-300"
+                        className="truncate rounded bg-[#54856D]/16 px-1 py-0.5 text-[10px] text-[#3E6B55]"
                         title={`${lv.employee_name} (${lv.leave_type})`}
                       >
                         {lv.employee_name.split(" ")[0]} · {lv.leave_type}
                       </div>
                     ))}
                     {cell.leaves.length > 2 ? (
-                      <div className="text-[9px] text-zinc-400">
+                      <div className="text-[9px] text-[#776B63]">
                         +{cell.leaves.length - 2} more leave
                       </div>
                     ) : null}
@@ -582,16 +582,16 @@ export default function HolidaysPage() {
 
       {/* Add / Edit Holiday Modal */}
       {modalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editing ? "Edit Holiday" : "Add Holiday"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -601,7 +601,7 @@ export default function HolidaysPage() {
               className="space-y-4 p-5 text-xs"
             >
               <div>
-                <label className="mb-1 block text-zinc-300">
+                <label className="mb-1 block text-[#352C28]">
                   Holiday Name *
                 </label>
                 <input
@@ -609,29 +609,29 @@ export default function HolidaysPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Date *</label>
+                  <label className="mb-1 block text-[#352C28]">Date *</label>
                   <input
                     type="date"
                     required
                     value={holidayDate}
                     onChange={(e) => setHolidayDate(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Type</label>
+                  <label className="mb-1 block text-[#352C28]">Type</label>
                   <select
                     value={holidayType}
                     onChange={(e) =>
                       setHolidayType(e.target.value as HolidayType)
                     }
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="public">Public Holiday</option>
                     <option value="company">Company Holiday</option>
@@ -642,13 +642,13 @@ export default function HolidaysPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-zinc-300">
+                <label className="mb-1 block text-[#352C28]">
                   Applicable Department
                 </label>
                 <select
                   value={departmentId}
                   onChange={(e) => setDepartmentId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="">All Departments</option>
                   {departments.map((d) => (
@@ -660,12 +660,12 @@ export default function HolidaysPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-zinc-300">Description</label>
+                <label className="mb-1 block text-[#352C28]">Description</label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
 
@@ -673,14 +673,14 @@ export default function HolidaysPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283]"
                 >
                   {saving ? "Saving..." : "Save Holiday"}
                 </button>

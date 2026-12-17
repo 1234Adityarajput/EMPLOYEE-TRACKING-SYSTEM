@@ -40,10 +40,10 @@ export default function DesktopAgentBridgePage() {
           <Badge variant="purple">PySide6 Windows Client</Badge>
           <Badge variant="amber">Foundation Mode · Tracking Inactive</Badge>
         </div>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-50">
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#352C28]">
           Desktop Agent Integration Bridge
         </h1>
-        <p className="mt-1 max-w-2xl text-sm text-zinc-400">
+        <p className="mt-1 max-w-2xl text-sm text-[#776B63]">
           Architectural contract between the Windows PySide6 desktop agent and
           the FastAPI backend. In this foundation release, only the desktop shell,
           SQLite queue setup, and health probe are active.
@@ -56,16 +56,16 @@ export default function DesktopAgentBridgePage() {
           return (
             <Card key={cap.title} className="p-5">
               <div className="flex items-start gap-3">
-                <div className="rounded-md border border-zinc-800 bg-zinc-950 p-2">
-                  <Icon className="h-4 w-4 text-violet-400" />
+                <div className="rounded-md border border-[#E9DED2] bg-white p-2">
+                  <Icon className="h-4 w-4 text-[#B88B72]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-semibold text-zinc-100">
+                    <h2 className="text-sm font-semibold text-[#352C28]">
                       {cap.title}
                     </h2>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-[#776B63]">
                     {cap.detail}
                   </p>
                 </div>
@@ -88,7 +88,7 @@ export default function DesktopAgentBridgePage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800/80 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-5 py-3 font-medium">Simulated Device</th>
                 <th className="px-4 py-3 font-medium">OS Profile</th>
                 <th className="px-4 py-3 font-medium">Session State</th>
@@ -96,13 +96,13 @@ export default function DesktopAgentBridgePage() {
                 <th className="px-5 py-3 font-medium">Origin Tag</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {SIMULATED_AGENT_PREVIEW_ROWS.map((row) => (
-                <tr key={row.deviceAlias} className="hover:bg-zinc-900/50">
-                  <td className="px-5 py-3.5 font-mono text-zinc-200">
+                <tr key={row.deviceAlias} className="hover:bg-[#E8D9C7]/55/50">
+                  <td className="px-5 py-3.5 font-mono text-[#352C28]">
                     {row.deviceAlias}
                   </td>
-                  <td className="px-4 py-3.5 text-zinc-400">{row.osProfile}</td>
+                  <td className="px-4 py-3.5 text-[#776B63]">{row.osProfile}</td>
                   <td className="px-4 py-3.5">
                     <Badge
                       variant={
@@ -116,7 +116,7 @@ export default function DesktopAgentBridgePage() {
                       {row.sessionState}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 text-zinc-400">
+                  <td className="px-4 py-3.5 text-[#776B63]">
                     {row.visibleNotice}
                   </td>
                   <td className="px-5 py-3.5">

@@ -51,13 +51,13 @@ export function ModuleReadinessTable({
         action={
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#352C28]0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter modules..."
-                className="h-7.5 w-44 rounded-md border border-zinc-800 bg-zinc-950 pl-8 pr-2.5 text-xs text-zinc-200 placeholder:text-zinc-500 focus:border-violet-500/60 focus:outline-none"
+                className="h-7.5 w-44 rounded-md border border-[#E9DED2] bg-white pl-8 pr-2.5 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
             <select
@@ -66,7 +66,7 @@ export function ModuleReadinessTable({
               onChange={(e) =>
                 setStageFilter(e.target.value as "all" | ModuleStage)
               }
-              className="h-7.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-xs text-zinc-200 focus:border-violet-500/60 focus:outline-none"
+              className="h-7.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             >
               <option value="all">All Stages</option>
               <option value="foundation_ready">Foundation Ready</option>
@@ -79,19 +79,19 @@ export function ModuleReadinessTable({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-zinc-800/80 bg-zinc-950/60 text-zinc-400">
+            <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
               <th className="px-5 py-3 font-medium">Module</th>
               <th className="px-4 py-3 font-medium">Layer</th>
               <th className="px-4 py-3 font-medium">Stage</th>
               <th className="px-5 py-3 font-medium">Scope</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/60">
+          <tbody className="divide-y divide-[#E9DED2]">
             {filtered.length === 0 ? (
               <tr>
                 <td
                   colSpan={4}
-                  className="px-5 py-8 text-center text-xs text-zinc-500"
+                  className="px-5 py-8 text-center text-xs text-[#352C28]0"
                 >
                   No modules match your current filter.
                 </td>
@@ -106,14 +106,14 @@ export function ModuleReadinessTable({
                     onClick={() => setSelected(isActiveRow ? null : mod)}
                     className={`cursor-pointer transition-colors ${
                       isActiveRow
-                        ? "bg-violet-500/10"
-                        : "hover:bg-zinc-900/60"
+                        ? "bg-[#C99591]/12"
+                        : "hover:bg-[#E8D9C7]/55"
                     }`}
                   >
-                    <td className="px-5 py-3.5 font-medium text-zinc-100">
+                    <td className="px-5 py-3.5 font-medium text-[#352C28]">
                       <div className="flex flex-col">
                         <span>{mod.name}</span>
-                        <span className="mt-0.5 font-mono text-[11px] text-zinc-500">
+                        <span className="mt-0.5 font-mono text-[11px] text-[#352C28]0">
                           {mod.key}
                         </span>
                       </div>
@@ -126,7 +126,7 @@ export function ModuleReadinessTable({
                         {isReady ? "Foundation Ready" : "Phase 2 Planned"}
                       </Badge>
                     </td>
-                    <td className="max-w-md px-5 py-3.5 text-zinc-400">
+                    <td className="max-w-md px-5 py-3.5 text-[#776B63]">
                       {mod.description}
                     </td>
                   </tr>
@@ -138,22 +138,22 @@ export function ModuleReadinessTable({
       </div>
 
       {selected ? (
-        <div className="flex items-start justify-between gap-4 border-t border-zinc-800 bg-zinc-950/90 px-5 py-3.5 text-xs">
+        <div className="flex items-start justify-between gap-4 border-t border-[#E9DED2] bg-white px-5 py-3.5 text-xs">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-zinc-100">{selected.name}</span>
+              <span className="font-semibold text-[#352C28]">{selected.name}</span>
               <Badge variant={selected.stage === "foundation_ready" ? "emerald" : "purple"}>
                 {selected.stage === "foundation_ready"
                   ? "Implemented in Foundation"
                   : "Scheduled for Next Phase"}
               </Badge>
             </div>
-            <p className="mt-1 text-zinc-400">{selected.description}</p>
+            <p className="mt-1 text-[#776B63]">{selected.description}</p>
           </div>
           <button
             type="button"
             onClick={() => setSelected(null)}
-            className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#352C28]"
             aria-label="Close module detail"
           >
             <X className="h-3.5 w-3.5" />

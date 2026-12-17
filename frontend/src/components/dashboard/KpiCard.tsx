@@ -22,10 +22,10 @@ const ICON_MAP: Record<string, typeof Users> = {
 };
 
 const ICON_COLOR_MAP: Record<KpiMetric["accent"], string> = {
-  emerald: "text-emerald-400 border-emerald-500/25 bg-emerald-500/10",
-  purple: "text-violet-400 border-violet-500/25 bg-violet-500/10",
-  amber: "text-amber-400 border-amber-500/25 bg-amber-500/10",
-  neutral: "text-zinc-300 border-zinc-700/70 bg-zinc-900",
+  emerald: "text-[#54856D] border-[#54856D]/25 bg-[#54856D]/10",
+  purple: "text-[#B88B72] border-[#B88B72]/30 bg-[#E8D9C7]/70",
+  amber: "text-[#C59653] border-[#C59653]/30 bg-[#C59653]/10",
+  neutral: "text-[#78665A] border-[#D5B9A9] bg-[#F5EFE6]",
 };
 
 export function KpiCard({ metric }: { metric: KpiMetric }) {
@@ -38,33 +38,41 @@ export function KpiCard({ metric }: { metric: KpiMetric }) {
         : Minus;
 
   const trendClass = metric.trendIsPositive
-    ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/25"
-    : "text-rose-400 bg-rose-500/10 border-rose-500/25";
+    ? "text-[#3E6B55] bg-[#54856D]/12 border-[#54856D]/30"
+    : "text-[#9A4747] bg-[#BB6666]/12 border-[#BB6666]/30";
 
   return (
-    <Card className="p-4 transition-colors hover:border-zinc-700/90">
+    <Card className="p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D5B9A9] hover:shadow-[0_10px_24px_-10px_rgba(73,58,52,0.12)]">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-zinc-400">{metric.label}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#776B63]">
+          {metric.label}
+        </span>
         <div
-          className={`flex h-7 w-7 items-center justify-center rounded-md border ${ICON_COLOR_MAP[metric.accent]}`}
+          className={`flex h-8 w-8 items-center justify-center rounded-[10px] border ${ICON_COLOR_MAP[metric.accent]}`}
         >
-          <Icon className="h-3.5 w-3.5" />
+          <Icon className="h-4 w-4" />
         </div>
       </div>
 
-      <div className="mt-3 text-2xl font-semibold tracking-tight text-zinc-50">
+      <div className="font-heading mt-3 text-2xl font-bold tracking-tight text-[#352C28]">
         {metric.value}
       </div>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <span className="truncate text-[11px] text-zinc-500">
+        <span className="truncate text-[11px] text-[#776B63]">
           {metric.comparison}
         </span>
         <span
-          className={`inline-flex shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium ${trendClass}`}
+          className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${trendClass}`}
         >
           <TrendIcon className="h-2.5 w-2.5" />
-          <span>{metric.trendDirection === "up" ? "Up" : metric.trendDirection === "down" ? "Down" : "Flat"}</span>
+          <span>
+            {metric.trendDirection === "up"
+              ? "Up"
+              : metric.trendDirection === "down"
+                ? "Down"
+                : "Flat"}
+          </span>
         </span>
       </div>
     </Card>

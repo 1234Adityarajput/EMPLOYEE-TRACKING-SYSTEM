@@ -647,7 +647,7 @@ export default function SchedulesAndShiftsPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Work Schedules & Shifts
             </h1>
             <Badge
@@ -663,7 +663,7 @@ export default function SchedulesAndShiftsPage() {
                   : "Backend Standby"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Configure team work schedules, grace periods, and overnight shifts
             crossing midnight.
           </p>
@@ -673,7 +673,7 @@ export default function SchedulesAndShiftsPage() {
           type="button"
           disabled={!isDemoMode && !canUseLiveApi}
           onClick={tab === "schedules" ? openNewSchedule : openNewShift}
-          className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>
@@ -683,15 +683,15 @@ export default function SchedulesAndShiftsPage() {
       </div>
 
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   Backend Connection or Sign-In Required
                 </div>
-                <p className="mt-1 text-zinc-400">
+                <p className="mt-1 text-[#776B63]">
                   Sign in with FastAPI + PostgreSQL or enable Demo Mode to
                   manage schedules and shifts.
                 </p>
@@ -702,7 +702,7 @@ export default function SchedulesAndShiftsPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In</span>
@@ -711,7 +711,7 @@ export default function SchedulesAndShiftsPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-2 text-xs font-medium text-[#7A5722]"
               >
                 Use Explicit Demo Mode
               </button>
@@ -721,14 +721,14 @@ export default function SchedulesAndShiftsPage() {
       ) : null}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-zinc-800/90">
+      <div className="flex items-center gap-2 border-b border-[#E9DED2]">
         <button
           type="button"
           onClick={() => setTab("schedules")}
           className={`border-b-2 px-4 py-2.5 text-xs font-medium ${
             tab === "schedules"
-              ? "border-violet-500 text-zinc-100"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "border-[#C99591] text-[#352C28]"
+              : "border-transparent text-[#776B63] hover:text-[#352C28]"
           }`}
         >
           Work Schedules ({schedules.length})
@@ -738,8 +738,8 @@ export default function SchedulesAndShiftsPage() {
           onClick={() => setTab("shifts")}
           className={`border-b-2 px-4 py-2.5 text-xs font-medium ${
             tab === "shifts"
-              ? "border-violet-500 text-zinc-100"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "border-[#C99591] text-[#352C28]"
+              : "border-transparent text-[#776B63] hover:text-[#352C28]"
           }`}
         >
           Shift Management ({shifts.length})
@@ -750,11 +750,11 @@ export default function SchedulesAndShiftsPage() {
         <div className="space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
             {loading ? (
-              <Card className="p-6 text-xs text-zinc-500">
+              <Card className="p-6 text-xs text-[#352C28]0">
                 Loading work schedules...
               </Card>
             ) : schedules.length === 0 ? (
-              <Card className="p-6 text-xs text-zinc-500">
+              <Card className="p-6 text-xs text-[#352C28]0">
                 No work schedules configured.
               </Card>
             ) : (
@@ -763,8 +763,8 @@ export default function SchedulesAndShiftsPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-violet-400" />
-                        <h2 className="text-sm font-semibold text-zinc-100">
+                        <Clock className="h-4 w-4 text-[#B88B72]" />
+                        <h2 className="text-sm font-semibold text-[#352C28]">
                           {sched.name}
                         </h2>
                         <Badge
@@ -774,7 +774,7 @@ export default function SchedulesAndShiftsPage() {
                           {sched.is_active ? "Active" : "Inactive"}
                         </Badge>
                       </div>
-                      <p className="mt-1 text-xs text-zinc-400">
+                      <p className="mt-1 text-xs text-[#776B63]">
                         {sched.department_name
                           ? `Department: ${sched.department_name}`
                           : "Organization-wide / Custom"}
@@ -785,7 +785,7 @@ export default function SchedulesAndShiftsPage() {
                       <button
                         type="button"
                         onClick={() => openEditSchedule(sched)}
-                        className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                        className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                         title="Edit Schedule"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
@@ -793,7 +793,7 @@ export default function SchedulesAndShiftsPage() {
                       <button
                         type="button"
                         onClick={() => void toggleSchedule(sched)}
-                        className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                        className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                         title={
                           sched.is_active
                             ? "Deactivate Schedule"
@@ -806,18 +806,18 @@ export default function SchedulesAndShiftsPage() {
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded border border-zinc-800/70 bg-zinc-950/60 p-2.5">
-                      <div className="text-[11px] text-zinc-500">Hours</div>
-                      <div className="font-mono text-zinc-200">
+                    <div className="rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-2.5">
+                      <div className="text-[11px] text-[#352C28]0">Hours</div>
+                      <div className="font-mono text-[#352C28]">
                         {sched.start_time.slice(0, 5)} –{" "}
                         {sched.end_time.slice(0, 5)} ({sched.daily_working_hours}h)
                       </div>
                     </div>
-                    <div className="rounded border border-zinc-800/70 bg-zinc-950/60 p-2.5">
-                      <div className="text-[11px] text-zinc-500">
+                    <div className="rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-2.5">
+                      <div className="text-[11px] text-[#352C28]0">
                         Break / Grace
                       </div>
-                      <div className="font-mono text-zinc-200">
+                      <div className="font-mono text-[#352C28]">
                         {sched.break_duration_minutes}m ·{" "}
                         {sched.grace_period_minutes}m grace
                       </div>
@@ -829,27 +829,27 @@ export default function SchedulesAndShiftsPage() {
                       {sched.working_days.map((d) => (
                         <span
                           key={d}
-                          className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] uppercase text-zinc-300"
+                          className="rounded bg-[#E8D9C7]/55 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#352C28]"
                         >
                           {d}
                         </span>
                       ))}
                     </div>
-                    <span className="font-mono text-[11px] text-zinc-500">
+                    <span className="font-mono text-[11px] text-[#352C28]0">
                       {sched.timezone} · Eff. {sched.effective_from}
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2 border-t border-zinc-800/80 pt-3 text-xs">
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E9DED2] pt-3 text-xs">
                     <button
                       type="button"
                       onClick={() => {
                         setSelectedEmpIds([]);
                         setAssignSchedTarget(sched);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                     >
-                      <Users className="h-3.5 w-3.5 text-violet-400" />
+                      <Users className="h-3.5 w-3.5 text-[#B88B72]" />
                       <span>Assign Employees</span>
                     </button>
                     <button
@@ -858,9 +858,9 @@ export default function SchedulesAndShiftsPage() {
                         setSelectedDeptId(departments[0]?.id ?? "");
                         setAssignDeptModalSched(sched);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                     >
-                      <Building2 className="h-3.5 w-3.5 text-emerald-400" />
+                      <Building2 className="h-3.5 w-3.5 text-[#54856D]" />
                       <span>Assign Department</span>
                     </button>
                   </div>
@@ -877,29 +877,29 @@ export default function SchedulesAndShiftsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-5 py-3 font-medium">Employee</th>
                     <th className="px-4 py-3 font-medium">Department</th>
                     <th className="px-4 py-3 font-medium">Schedule</th>
                     <th className="px-5 py-3 font-medium">Effective From</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {schedAssignments.map((a) => (
                     <tr key={a.id}>
-                      <td className="px-5 py-3 font-medium text-zinc-100">
+                      <td className="px-5 py-3 font-medium text-[#352C28]">
                         {a.employee_name}{" "}
-                        <span className="font-mono text-[10px] text-zinc-500">
+                        <span className="font-mono text-[10px] text-[#352C28]0">
                           ({a.employee_code})
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-zinc-300">
+                      <td className="px-4 py-3 text-[#352C28]">
                         {a.department_name}
                       </td>
-                      <td className="px-4 py-3 text-violet-300">
+                      <td className="px-4 py-3 text-[#8A614A]">
                         {a.schedule_name}
                       </td>
-                      <td className="px-5 py-3 font-mono text-zinc-400">
+                      <td className="px-5 py-3 font-mono text-[#776B63]">
                         {a.effective_from}
                       </td>
                     </tr>
@@ -917,7 +917,7 @@ export default function SchedulesAndShiftsPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-semibold text-zinc-100">
+                      <h2 className="text-sm font-semibold text-[#352C28]">
                         {sh.name}
                       </h2>
                       {sh.shift_code ? (
@@ -934,12 +934,12 @@ export default function SchedulesAndShiftsPage() {
                         </Badge>
                       ) : null}
                     </div>
-                    <p className="mt-1 font-mono text-xs text-zinc-400">
+                    <p className="mt-1 font-mono text-xs text-[#776B63]">
                       {sh.start_time.slice(0, 5)} → {sh.end_time.slice(0, 5)} ·{" "}
                       {sh.timezone} · {sh.grace_period_minutes}m grace ·{" "}
                       {sh.assigned_employees_count} assigned
                     </p>
-                    <p className="mt-1 text-[11px] text-zinc-500">
+                    <p className="mt-1 text-[11px] text-[#352C28]0">
                       Dept: {sh.department_name || "All Departments"} · Off:{" "}
                       {(sh.weekly_off_days && sh.weekly_off_days.length > 0
                         ? sh.weekly_off_days
@@ -954,7 +954,7 @@ export default function SchedulesAndShiftsPage() {
                     <button
                       type="button"
                       onClick={() => openEditShift(sh)}
-                      className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                      className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                       title="Edit Shift"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
@@ -962,7 +962,7 @@ export default function SchedulesAndShiftsPage() {
                     <button
                       type="button"
                       onClick={() => void handleDeleteShift(sh)}
-                      className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                      className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#A65353]/10"
                       title="Delete Unused Shift"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -970,8 +970,8 @@ export default function SchedulesAndShiftsPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-3 text-xs">
-                  <span className="text-zinc-500">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E9DED2] pt-3 text-xs">
+                  <span className="text-[#352C28]0">
                     Break: {sh.break_duration_minutes}m · Status:{" "}
                     {sh.is_active ? "Active" : "Inactive"}
                   </span>
@@ -987,9 +987,9 @@ export default function SchedulesAndShiftsPage() {
                         setAssignNotes("");
                         setAssignShiftTarget(sh);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                     >
-                      <Users className="h-3.5 w-3.5 text-violet-400" />
+                      <Users className="h-3.5 w-3.5 text-[#B88B72]" />
                       <span>Bulk Assign</span>
                     </button>
                     {!isDemoMode ? (
@@ -1004,9 +1004,9 @@ export default function SchedulesAndShiftsPage() {
                           setAssignNotes("");
                           setAssignShiftDeptTarget(sh);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                       >
-                        <Building2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <Building2 className="h-3.5 w-3.5 text-[#54856D]" />
                         <span>Dept Assign</span>
                       </button>
                     ) : null}
@@ -1031,8 +1031,8 @@ export default function SchedulesAndShiftsPage() {
                     onClick={() => setShowShiftHistory((v) => !v)}
                     className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium ${
                       showShiftHistory
-                        ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                        : "border-zinc-800 bg-zinc-950 text-zinc-300 hover:bg-zinc-900"
+                        ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                        : "border-[#E9DED2] bg-white text-[#352C28] hover:bg-[#E8D9C7]/55"
                     }`}
                   >
                     <History className="h-3.5 w-3.5" />
@@ -1046,7 +1046,7 @@ export default function SchedulesAndShiftsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-5 py-3 font-medium">Employee</th>
                     <th className="px-4 py-3 font-medium">Department</th>
                     <th className="px-4 py-3 font-medium">Shift</th>
@@ -1056,22 +1056,22 @@ export default function SchedulesAndShiftsPage() {
                     <th className="px-5 py-3 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {shiftAssignments.map((a) => (
                     <tr key={a.id}>
-                      <td className="px-5 py-3 font-medium text-zinc-100">
+                      <td className="px-5 py-3 font-medium text-[#352C28]">
                         {a.employee_name}{" "}
-                        <span className="font-mono text-[10px] text-zinc-500">
+                        <span className="font-mono text-[10px] text-[#352C28]0">
                           ({a.employee_code})
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-zinc-300">
+                      <td className="px-4 py-3 text-[#352C28]">
                         {a.department_name}
                       </td>
-                      <td className="px-4 py-3 text-zinc-100">
+                      <td className="px-4 py-3 text-[#352C28]">
                         {a.shift_name}{" "}
                         {a.shift_code ? (
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-[#352C28]0">
                             [{a.shift_code}]
                           </span>
                         ) : null}{" "}
@@ -1079,13 +1079,13 @@ export default function SchedulesAndShiftsPage() {
                           <Badge variant="amber">Overnight</Badge>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 capitalize text-zinc-400">
+                      <td className="px-4 py-3 capitalize text-[#776B63]">
                         {a.shift_type}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-[#776B63]">
                         {a.effective_from}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-500">
+                      <td className="px-4 py-3 font-mono text-[#352C28]0">
                         {a.effective_to || "Ongoing"}
                       </td>
                       <td className="px-5 py-3">
@@ -1104,16 +1104,16 @@ export default function SchedulesAndShiftsPage() {
 
       {/* Schedule Create/Edit Modal */}
       {schedModalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-lg rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-lg rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editingSched ? "Edit Work Schedule" : "Create Work Schedule"}
               </h3>
               <button
                 type="button"
                 onClick={() => setSchedModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1123,7 +1123,7 @@ export default function SchedulesAndShiftsPage() {
               className="space-y-4 p-5 text-xs"
             >
               <div>
-                <label className="mb-1 block font-medium text-zinc-300">
+                <label className="mb-1 block font-medium text-[#352C28]">
                   Schedule Name *
                 </label>
                 <input
@@ -1131,12 +1131,12 @@ export default function SchedulesAndShiftsPage() {
                   required
                   value={schedName}
                   onChange={(e) => setSchedName(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block font-medium text-zinc-300">
+                <label className="mb-1.5 block font-medium text-[#352C28]">
                   Working Days *
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -1155,8 +1155,8 @@ export default function SchedulesAndShiftsPage() {
                         }
                         className={`rounded border px-2.5 py-1 font-medium ${
                           active
-                            ? "border-violet-500/50 bg-violet-500/20 text-violet-200"
-                            : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                            ? "border-[#D5B9A9] bg-[#C99591]/18 text-[#493A34]"
+                            : "border-[#E9DED2] bg-white text-[#776B63]"
                         }`}
                       >
                         {lbl}
@@ -1168,27 +1168,27 @@ export default function SchedulesAndShiftsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Start Time</label>
+                  <label className="mb-1 block text-[#352C28]">Start Time</label>
                   <input
                     type="time"
                     required
                     value={schedStart}
                     onChange={(e) => setSchedStart(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">End Time</label>
+                  <label className="mb-1 block text-[#352C28]">End Time</label>
                   <input
                     type="time"
                     required
                     value={schedEnd}
                     onChange={(e) => setSchedEnd(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Daily Working Hours
                   </label>
                   <input
@@ -1198,11 +1198,11 @@ export default function SchedulesAndShiftsPage() {
                     max={16}
                     value={schedHours}
                     onChange={(e) => setSchedHours(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Break Duration (min)
                   </label>
                   <input
@@ -1211,11 +1211,11 @@ export default function SchedulesAndShiftsPage() {
                     max={240}
                     value={schedBreak}
                     onChange={(e) => setSchedBreak(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Grace Period (min)
                   </label>
                   <input
@@ -1224,20 +1224,20 @@ export default function SchedulesAndShiftsPage() {
                     max={120}
                     value={schedGrace}
                     onChange={(e) => setSchedGrace(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Time Zone</label>
+                  <label className="mb-1 block text-[#352C28]">Time Zone</label>
                   <input
                     type="text"
                     value={schedTz}
                     onChange={(e) => setSchedTz(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Effective From
                   </label>
                   <input
@@ -1245,17 +1245,17 @@ export default function SchedulesAndShiftsPage() {
                     required
                     value={schedEffective}
                     onChange={(e) => setSchedEffective(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Department (Optional)
                   </label>
                   <select
                     value={schedDeptId}
                     onChange={(e) => setSchedDeptId(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="">All / Custom</option>
                     {departments.map((d) => (
@@ -1271,14 +1271,14 @@ export default function SchedulesAndShiftsPage() {
                 <button
                   type="button"
                   onClick={() => setSchedModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283]"
                 >
                   {saving ? "Saving..." : "Save Schedule"}
                 </button>
@@ -1290,16 +1290,16 @@ export default function SchedulesAndShiftsPage() {
 
       {/* Shift Create/Edit Modal */}
       {shiftModalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editingShift ? "Edit Shift" : "Create Shift"}
               </h3>
               <button
                 type="button"
                 onClick={() => setShiftModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1310,7 +1310,7 @@ export default function SchedulesAndShiftsPage() {
             >
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2">
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Shift Name *
                   </label>
                   <input
@@ -1318,24 +1318,24 @@ export default function SchedulesAndShiftsPage() {
                     required
                     value={shiftName}
                     onChange={(e) => setShiftName(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Shift Code</label>
+                  <label className="mb-1 block text-[#352C28]">Shift Code</label>
                   <input
                     type="text"
                     value={shiftCode}
                     onChange={(e) => setShiftCode(e.target.value)}
                     placeholder="GEN-01"
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Shift Type</label>
+                  <label className="mb-1 block text-[#352C28]">Shift Type</label>
                   <select
                     value={shiftType}
                     onChange={(e) => {
@@ -1343,7 +1343,7 @@ export default function SchedulesAndShiftsPage() {
                       setShiftType(val);
                       if (val === "flexible") setShiftFlexible(true);
                     }}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="general">General Shift</option>
                     <option value="morning">Morning Shift</option>
@@ -1354,36 +1354,36 @@ export default function SchedulesAndShiftsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Time Zone</label>
+                  <label className="mb-1 block text-[#352C28]">Time Zone</label>
                   <input
                     type="text"
                     value={shiftTz}
                     onChange={(e) => setShiftTz(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Start Time</label>
+                  <label className="mb-1 block text-[#352C28]">Start Time</label>
                   <input
                     type="time"
                     required
                     value={shiftStart}
                     onChange={(e) => setShiftStart(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">End Time</label>
+                  <label className="mb-1 block text-[#352C28]">End Time</label>
                   <input
                     type="time"
                     required
                     value={shiftEnd}
                     onChange={(e) => setShiftEnd(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Break (min)
                   </label>
                   <input
@@ -1391,11 +1391,11 @@ export default function SchedulesAndShiftsPage() {
                     min={0}
                     value={shiftBreak}
                     onChange={(e) => setShiftBreak(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Grace (min)
                   </label>
                   <input
@@ -1403,19 +1403,19 @@ export default function SchedulesAndShiftsPage() {
                     min={0}
                     value={shiftGrace}
                     onChange={(e) => setShiftGrace(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-zinc-300">
+                <label className="mb-1 block text-[#352C28]">
                   Applicable Department
                 </label>
                 <select
                   value={shiftDeptId}
                   onChange={(e) => setShiftDeptId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="">Organization-Wide</option>
                   {departments.map((d) => (
@@ -1427,7 +1427,7 @@ export default function SchedulesAndShiftsPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block font-medium text-zinc-300">
+                <label className="mb-1.5 block font-medium text-[#352C28]">
                   Weekly Off Days
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -1446,8 +1446,8 @@ export default function SchedulesAndShiftsPage() {
                         }
                         className={`rounded border px-2 py-1 font-medium ${
                           active
-                            ? "border-amber-500/50 bg-amber-500/20 text-amber-200"
-                            : "border-zinc-800 bg-zinc-950 text-zinc-400"
+                            ? "border-amber-500/50 bg-[#C59653]/16 text-[#7A5722]"
+                            : "border-[#E9DED2] bg-white text-[#776B63]"
                         }`}
                       >
                         {lbl}
@@ -1458,16 +1458,16 @@ export default function SchedulesAndShiftsPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-5">
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={shiftFlexible || shiftType === "flexible"}
                     onChange={(e) => setShiftFlexible(e.target.checked)}
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                   <span>Flexible Start/End (Duration-Based)</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={shiftActive}
@@ -1480,7 +1480,7 @@ export default function SchedulesAndShiftsPage() {
 
               {!(shiftFlexible || shiftType === "flexible") &&
               shiftEnd <= shiftStart ? (
-                <div className="rounded border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-amber-200">
+                <div className="rounded border border-[#C59653]/30 bg-[#C59653]/10 px-3 py-2 text-[#7A5722]">
                   Overnight shift detected: end time crosses midnight into the
                   following day.
                 </div>
@@ -1490,14 +1490,14 @@ export default function SchedulesAndShiftsPage() {
                 <button
                   type="button"
                   onClick={() => setShiftModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283]"
                 >
                   {saving ? "Saving..." : "Save Shift"}
                 </button>
@@ -1509,10 +1509,10 @@ export default function SchedulesAndShiftsPage() {
 
       {/* Assign Schedule / Shift to Employees Modal */}
       {assignSchedTarget || assignShiftTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 Assign{" "}
                 {assignSchedTarget
                   ? assignSchedTarget.name
@@ -1524,35 +1524,35 @@ export default function SchedulesAndShiftsPage() {
                   setAssignSchedTarget(null);
                   setAssignShiftTarget(null);
                 }}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="max-h-72 space-y-2 overflow-y-auto p-5 text-xs">
               {assignShiftTarget ? (
-                <div className="mb-3 space-y-2 rounded border border-zinc-800 bg-zinc-950/80 p-3">
+                <div className="mb-3 space-y-2 rounded border border-[#E9DED2] bg-white p-3">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="mb-1 block text-[11px] text-zinc-400">
+                      <label className="mb-1 block text-[11px] text-[#776B63]">
                         Effective From *
                       </label>
                       <input
                         type="date"
                         value={assignEffectiveFrom}
                         onChange={(e) => setAssignEffectiveFrom(e.target.value)}
-                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-zinc-100"
+                        className="w-full rounded border border-[#E9DED2] bg-white px-2 py-1 text-[#352C28]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11px] text-zinc-400">
+                      <label className="mb-1 block text-[11px] text-[#776B63]">
                         Effective Until (Optional)
                       </label>
                       <input
                         type="date"
                         value={assignEffectiveTo}
                         onChange={(e) => setAssignEffectiveTo(e.target.value)}
-                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-zinc-100"
+                        className="w-full rounded border border-[#E9DED2] bg-white px-2 py-1 text-[#352C28]"
                       />
                     </div>
                   </div>
@@ -1561,7 +1561,7 @@ export default function SchedulesAndShiftsPage() {
                     placeholder="Schedule change notes (optional)"
                     value={assignNotes}
                     onChange={(e) => setAssignNotes(e.target.value)}
-                    className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-100"
+                    className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28]"
                   />
                 </div>
               ) : null}
@@ -1570,13 +1570,13 @@ export default function SchedulesAndShiftsPage() {
                 return (
                   <label
                     key={emp.id}
-                    className="flex cursor-pointer items-center justify-between rounded border border-zinc-800 bg-zinc-950/70 px-3 py-2"
+                    className="flex cursor-pointer items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] px-3 py-2"
                   >
                     <div>
-                      <span className="font-medium text-zinc-100">
+                      <span className="font-medium text-[#352C28]">
                         {emp.full_name}
                       </span>{" "}
-                      <span className="text-zinc-500">
+                      <span className="text-[#352C28]0">
                         ({emp.department_name})
                       </span>
                     </div>
@@ -1590,20 +1590,20 @@ export default function SchedulesAndShiftsPage() {
                             : [...prev, emp.id]
                         )
                       }
-                      className="h-4 w-4 accent-violet-500"
+                      className="h-4 w-4 accent-[#C99591]"
                     />
                   </label>
                 );
               })}
             </div>
-            <div className="flex justify-end gap-2 border-t border-zinc-800 px-5 py-3 text-xs">
+            <div className="flex justify-end gap-2 border-t border-[#E9DED2] px-5 py-3 text-xs">
               <button
                 type="button"
                 onClick={() => {
                   setAssignSchedTarget(null);
                   setAssignShiftTarget(null);
                 }}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
@@ -1615,7 +1615,7 @@ export default function SchedulesAndShiftsPage() {
                     ? handleAssignScheduleEmployees()
                     : handleAssignShiftEmployees())
                 }
-                className="rounded-md bg-violet-600 px-3.5 py-1.5 font-medium text-white disabled:opacity-40"
+                className="rounded-md bg-[#C99591] px-3.5 py-1.5 font-medium text-white disabled:opacity-40"
               >
                 Assign ({selectedEmpIds.length})
               </button>
@@ -1626,18 +1626,18 @@ export default function SchedulesAndShiftsPage() {
 
       {/* Assign Shift to Department Modal */}
       {assignShiftDeptTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               Assign {assignShiftDeptTarget.name} to Department
             </h3>
             <div className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-zinc-300">Department</label>
+                <label className="mb-1 block text-[#352C28]">Department</label>
                 <select
                   value={selectedDeptId}
                   onChange={(e) => setSelectedDeptId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -1648,35 +1648,35 @@ export default function SchedulesAndShiftsPage() {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Effective From
                   </label>
                   <input
                     type="date"
                     value={assignEffectiveFrom}
                     onChange={(e) => setAssignEffectiveFrom(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Effective Until
                   </label>
                   <input
                     type="date"
                     value={assignEffectiveTo}
                     onChange={(e) => setAssignEffectiveTo(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Notes</label>
+                <label className="mb-1 block text-[#352C28]">Notes</label>
                 <input
                   type="text"
                   value={assignNotes}
                   onChange={(e) => setAssignNotes(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
             </div>
@@ -1684,7 +1684,7 @@ export default function SchedulesAndShiftsPage() {
               <button
                 type="button"
                 onClick={() => setAssignShiftDeptTarget(null)}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
@@ -1692,7 +1692,7 @@ export default function SchedulesAndShiftsPage() {
                 type="button"
                 disabled={saving || !selectedDeptId}
                 onClick={() => void handleAssignShiftDepartment()}
-                className="rounded-md bg-violet-600 px-3.5 py-1.5 font-medium text-white"
+                className="rounded-md bg-[#C99591] px-3.5 py-1.5 font-medium text-white"
               >
                 {saving ? "Assigning..." : "Assign Department"}
               </button>
@@ -1703,17 +1703,17 @@ export default function SchedulesAndShiftsPage() {
 
       {/* Assign Schedule to Department Modal */}
       {assignDeptModalSched ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               Assign {assignDeptModalSched.name} to Department
             </h3>
             <div className="mt-4">
-              <label className="mb-1 block text-zinc-300">Department</label>
+              <label className="mb-1 block text-[#352C28]">Department</label>
               <select
                 value={selectedDeptId}
                 onChange={(e) => setSelectedDeptId(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -1726,7 +1726,7 @@ export default function SchedulesAndShiftsPage() {
               <button
                 type="button"
                 onClick={() => setAssignDeptModalSched(null)}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
@@ -1734,7 +1734,7 @@ export default function SchedulesAndShiftsPage() {
                 type="button"
                 disabled={saving || !selectedDeptId}
                 onClick={() => void handleAssignScheduleDepartment()}
-                className="rounded-md bg-violet-600 px-3.5 py-1.5 font-medium text-white"
+                className="rounded-md bg-[#C99591] px-3.5 py-1.5 font-medium text-white"
               >
                 Assign Department
               </button>

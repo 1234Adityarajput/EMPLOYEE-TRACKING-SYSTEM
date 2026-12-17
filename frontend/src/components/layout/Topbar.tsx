@@ -144,23 +144,23 @@ export function Topbar({
   const dbReady = healthProbe?.data?.database.status === "connected";
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-zinc-800/90 bg-[#0b0b0e]/95 px-4 backdrop-blur-sm lg:px-7">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E9DED2] bg-[#FAF7F2]/95 px-4 backdrop-blur-sm lg:px-7">
       {/* Left: Mobile Trigger + Title & Breadcrumb */}
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
-          className="rounded-md border border-zinc-800 p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 lg:hidden"
+          className="rounded-[10px] border border-[#E9DED2] bg-white p-1.5 text-[#776B63] hover:bg-[#E8D9C7]/45 hover:text-[#352C28] lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="h-4 w-4" />
         </button>
 
         <div className="min-w-0">
-          <div className="text-[11px] font-medium text-zinc-500">
+          <div className="text-[11px] font-medium text-[#776B63]">
             {routeMeta.breadcrumb}
           </div>
-          <h1 className="truncate text-sm font-semibold tracking-tight text-zinc-100 sm:text-base">
+          <h1 className="font-heading truncate text-sm font-semibold tracking-tight text-[#352C28] sm:text-base">
             {routeMeta.label}
           </h1>
         </div>
@@ -170,7 +170,7 @@ export function Topbar({
       <div className="flex items-center gap-2 sm:gap-2.5">
         {/* Global Search */}
         <div ref={searchRef} className="relative hidden md:block">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#A59A91]" />
           <input
             type="text"
             value={searchQuery}
@@ -181,20 +181,20 @@ export function Topbar({
             }}
             placeholder="Search employees, pages, apps..."
             aria-label="Global search"
-            className="h-8.5 w-56 rounded-md border border-zinc-800 bg-zinc-950/90 pl-8 pr-3 text-xs text-zinc-200 placeholder:text-zinc-500 focus:w-72 focus:border-violet-500/60 focus:outline-none transition-all"
+            className="h-9 w-56 rounded-[10px] border border-[#E9DED2] bg-white pl-8.5 pr-3 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:w-72 focus:border-[#D5B9A9] focus:outline-none transition-all"
           />
 
           {searchOpen && searchQuery.trim().length > 0 ? (
-            <div className="absolute right-0 mt-2 w-80 rounded-lg border border-zinc-800 bg-[#111114] p-2 shadow-2xl">
+            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-2 shadow-[0_16px_40px_-14px_rgba(73,58,52,0.2)]">
               {!hasResults ? (
-                <div className="px-3 py-4 text-center text-xs text-zinc-500">
+                <div className="px-3 py-4 text-center text-xs text-[#776B63]">
                   No matches found for &ldquo;{searchQuery}&rdquo;
                 </div>
               ) : (
                 <div className="space-y-2 text-xs">
                   {searchResults.pages.length > 0 ? (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A59A91]">
                         Pages
                       </div>
                       {searchResults.pages.map((page) => (
@@ -206,10 +206,10 @@ export function Topbar({
                             setSearchOpen(false);
                             setSearchQuery("");
                           }}
-                          className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-200 hover:bg-zinc-900"
+                          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/60"
                         >
                           <span>{page.label}</span>
-                          <span className="text-[10px] text-zinc-500">
+                          <span className="text-[10px] text-[#776B63]">
                             {page.href}
                           </span>
                         </button>
@@ -219,9 +219,9 @@ export function Topbar({
 
                   {searchResults.employees.length > 0 ? (
                     <div>
-                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A59A91]">
                         <span>Employees</span>
-                        <span className="text-amber-400">DEMO</span>
+                        <span className="text-[#C59653]">DEMO</span>
                       </div>
                       {searchResults.employees.map((emp) => (
                         <button
@@ -232,10 +232,10 @@ export function Topbar({
                             setSearchOpen(false);
                             setSearchQuery("");
                           }}
-                          className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-200 hover:bg-zinc-900"
+                          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/60"
                         >
                           <span>{emp.name}</span>
-                          <span className="font-mono text-[10px] text-zinc-400">
+                          <span className="font-mono text-[10px] text-[#776B63]">
                             {emp.employeeCode} · {emp.department}
                           </span>
                         </button>
@@ -245,9 +245,9 @@ export function Topbar({
 
                   {searchResults.apps.length > 0 ? (
                     <div>
-                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A59A91]">
                         <span>Applications</span>
-                        <span className="text-amber-400">DEMO</span>
+                        <span className="text-[#C59653]">DEMO</span>
                       </div>
                       {searchResults.apps.map((app) => (
                         <button
@@ -258,10 +258,10 @@ export function Topbar({
                             setSearchOpen(false);
                             setSearchQuery("");
                           }}
-                          className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-zinc-200 hover:bg-zinc-900"
+                          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/60"
                         >
                           <span>{app.appName}</span>
-                          <span className="text-[10px] text-zinc-400">
+                          <span className="text-[10px] text-[#776B63]">
                             {app.classification}
                           </span>
                         </button>
@@ -275,10 +275,20 @@ export function Topbar({
         </div>
 
         {/* Date Display */}
-        <div className="hidden items-center gap-1.5 rounded-md border border-zinc-800/80 bg-zinc-950/70 px-2.5 py-1.5 text-xs text-zinc-400 xl:flex">
-          <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+        <div className="hidden items-center gap-1.5 rounded-[10px] border border-[#E9DED2] bg-white px-3 py-1.5 text-xs text-[#776B63] xl:flex">
+          <Calendar className="h-3.5 w-3.5 text-[#A89789]" />
           <span>{formattedDate}</span>
         </div>
+
+        {/* Help Center Link */}
+        <Link
+          href="/connectivity"
+          title="Platform Help & API Diagnostics"
+          aria-label="Platform Help & API Diagnostics"
+          className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#E9DED2] bg-white text-[#776B63] transition-colors hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/45 hover:text-[#352C28] sm:inline-flex"
+        >
+          <span className="text-xs font-semibold">?</span>
+        </Link>
 
         {/* Live Backend Status Pill */}
         <Link
@@ -308,22 +318,22 @@ export function Topbar({
               setNotifOpen((prev) => !prev);
               setProfileOpen(false);
             }}
-            className="relative rounded-md border border-zinc-800 bg-zinc-900/90 p-2 text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-800"
+            className="relative rounded-[10px] border border-[#E9DED2] bg-white p-2 text-[#776B63] transition-colors hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/45 hover:text-[#352C28]"
             aria-label="Toggle notifications"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 ? (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-violet-600 px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C99591] px-1 text-[10px] font-semibold text-white">
                 {unreadCount}
               </span>
             ) : null}
           </button>
 
           {notifOpen ? (
-            <div className="absolute right-0 mt-2 w-96 rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-              <div className="flex items-center justify-between border-b border-zinc-800 px-3.5 py-2.5">
+            <div className="absolute right-0 mt-2 w-96 rounded-2xl border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_20px_50px_-14px_rgba(73,58,52,0.22)]">
+              <div className="flex items-center justify-between border-b border-[#E9DED2] px-3.5 py-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-zinc-100">
+                  <span className="font-heading text-xs font-semibold text-[#352C28]">
                     Notification Center
                   </span>
                   {isDemoMode ? (
@@ -344,7 +354,7 @@ export function Topbar({
                   <button
                     type="button"
                     onClick={onMarkAllNotificationsRead}
-                    className="inline-flex items-center gap-1 text-[11px] text-violet-400 hover:text-violet-300"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#B88B72] hover:text-[#493A34]"
                   >
                     <Check className="h-3 w-3" />
                     <span>Mark all read</span>
@@ -352,9 +362,9 @@ export function Topbar({
                 ) : null}
               </div>
 
-              <div className="max-h-80 divide-y divide-zinc-800/70 overflow-y-auto">
+              <div className="max-h-80 divide-y divide-[#E9DED2]/70 overflow-y-auto">
                 {notifications.length === 0 ? (
-                  <div className="px-4 py-8 text-center text-xs text-zinc-500">
+                  <div className="px-4 py-8 text-center text-xs text-[#776B63]">
                     {currentUser
                       ? "No notifications yet. Real-time events appear here."
                       : "Sign in or enable Demo Mode to view notifications."}
@@ -372,17 +382,17 @@ export function Topbar({
                     return (
                       <div
                         key={item.id}
-                        className={`flex items-start gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-zinc-900/70 ${
-                          !item.read ? "bg-violet-500/5" : ""
+                        className={`flex items-start gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-[#E8D9C7]/45 ${
+                          !item.read ? "bg-[#C99591]/10" : ""
                         }`}
                       >
                         <IconComp
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
                             item.severity === "critical"
-                              ? "text-rose-400"
+                              ? "text-[#BB6666]"
                               : item.severity === "warning"
-                                ? "text-amber-400"
-                                : "text-violet-400"
+                                ? "text-[#C59653]"
+                                : "text-[#B88B72]"
                           }`}
                         />
                         <button
@@ -395,30 +405,30 @@ export function Topbar({
                           className="min-w-0 flex-1 text-left"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="truncate text-xs font-medium text-zinc-100">
+                            <span className="truncate text-xs font-medium text-[#352C28]">
                               {item.title}
                             </span>
                             <div className="flex shrink-0 items-center gap-1.5">
                               <span
-                                className={`rounded px-1 py-0.5 text-[9px] font-semibold uppercase ${
+                                className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
                                   item.severity === "critical"
-                                    ? "bg-rose-500/15 text-rose-300"
+                                    ? "bg-[#BB6666]/15 text-[#9E4E4E]"
                                     : item.severity === "warning"
-                                      ? "bg-amber-500/15 text-amber-300"
-                                      : "bg-violet-500/15 text-violet-300"
+                                      ? "bg-[#C59653]/15 text-[#9C7234]"
+                                      : "bg-[#B88B72]/15 text-[#8A614A]"
                                 }`}
                               >
                                 {item.severity}
                               </span>
                               {!item.read ? (
-                                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#C99591]" />
                               ) : null}
                             </div>
                           </div>
-                          <p className="mt-0.5 line-clamp-2 text-[11px] text-zinc-400">
+                          <p className="mt-0.5 line-clamp-2 text-[11px] text-[#776B63]">
                             {item.description}
                           </p>
-                          <span className="mt-1 block text-[10px] text-zinc-500">
+                          <span className="mt-1 block text-[10px] text-[#A59A91]">
                             {item.timestampLabel}
                           </span>
                         </button>
@@ -426,7 +436,7 @@ export function Topbar({
                           <button
                             type="button"
                             onClick={() => onDeleteNotification(item.id)}
-                            className="mt-0.5 rounded p-1 text-zinc-500 hover:bg-zinc-800 hover:text-rose-400"
+                            className="mt-0.5 rounded p-1 text-[#A59A91] hover:bg-[#E8D9C7]/60 hover:text-[#BB6666]"
                             title="Delete notification"
                           >
                             <Trash2 className="h-3 w-3" />
@@ -438,11 +448,11 @@ export function Topbar({
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-zinc-800 px-3.5 py-2 text-xs">
+              <div className="flex items-center justify-between border-t border-[#E9DED2] px-3.5 py-2.5 text-xs">
                 <Link
                   href="/notifications"
                   onClick={() => setNotifOpen(false)}
-                  className="font-medium text-violet-400 hover:text-violet-300"
+                  className="font-medium text-[#B88B72] hover:text-[#493A34]"
                 >
                   View all notifications →
                 </Link>
@@ -450,14 +460,14 @@ export function Topbar({
                   <Link
                     href="/alerts"
                     onClick={() => setNotifOpen(false)}
-                    className="text-zinc-400 hover:text-zinc-200"
+                    className="text-[#776B63] hover:text-[#352C28]"
                   >
                     Alerts
                   </Link>
                   <Link
                     href="/notifications/preferences"
                     onClick={() => setNotifOpen(false)}
-                    className="text-zinc-400 hover:text-zinc-200"
+                    className="text-[#776B63] hover:text-[#352C28]"
                   >
                     Preferences
                   </Link>
@@ -475,10 +485,10 @@ export function Topbar({
               setProfileOpen((prev) => !prev);
               setNotifOpen(false);
             }}
-            className="inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 text-xs text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28] transition-colors hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/40"
             aria-label="Open admin profile menu"
           >
-            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600/25 text-[10px] font-semibold text-violet-300">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C99591]/25 text-[10px] font-semibold text-[#493A34]">
               {currentUser
                 ? currentUser.full_name
                     .split(" ")
@@ -491,19 +501,19 @@ export function Topbar({
             <span className="hidden font-medium sm:inline">
               {currentUser ? currentUser.full_name.split(" ")[0] : "Admin"}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#776B63]" />
           </button>
 
           {profileOpen ? (
-            <div className="absolute right-0 mt-2 w-64 rounded-lg border border-zinc-800 bg-[#111114] p-1.5 shadow-2xl">
-              <div className="border-b border-zinc-800 px-2.5 py-2">
+            <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E9DED2] bg-[#FAF7F2] p-1.5 shadow-[0_20px_50px_-14px_rgba(73,58,52,0.22)]">
+              <div className="border-b border-[#E9DED2] px-2.5 py-2">
                 <div className="flex items-center gap-2">
-                  <UserCircle2 className="h-4 w-4 text-violet-400" />
+                  <UserCircle2 className="h-4 w-4 text-[#B88B72]" />
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-zinc-100">
+                    <div className="truncate font-heading text-xs font-semibold text-[#352C28]">
                       {currentUser ? currentUser.full_name : "Unauthenticated Session"}
                     </div>
-                    <div className="truncate text-[11px] text-zinc-500">
+                    <div className="truncate text-[11px] text-[#A59A91]">
                       {currentUser
                         ? `${currentUser.email} (${currentUser.role})`
                         : "Sign in to edit PostgreSQL records"}
@@ -520,7 +530,7 @@ export function Topbar({
                       onSignOut();
                       setProfileOpen(false);
                     }}
-                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-rose-300 hover:bg-zinc-900"
+                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-[#BB6666] hover:bg-[#E8D9C7]/50"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     <span>Sign Out</span>
@@ -530,7 +540,7 @@ export function Topbar({
                     <Link
                       href="/login"
                       onClick={() => setProfileOpen(false)}
-                      className="flex items-center gap-2 rounded px-2.5 py-1.5 text-violet-300 hover:bg-zinc-900"
+                      className="flex items-center gap-2 rounded px-2.5 py-1.5 text-[#B88B72] hover:bg-[#E8D9C7]/50"
                     >
                       <KeyRound className="h-3.5 w-3.5" />
                       <span>Login Page</span>
@@ -541,9 +551,9 @@ export function Topbar({
                         setProfileOpen(false);
                         onOpenAuthModal();
                       }}
-                      className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-zinc-300 hover:bg-zinc-900"
+                      className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/50"
                     >
-                      <KeyRound className="h-3.5 w-3.5 text-zinc-400" />
+                      <KeyRound className="h-3.5 w-3.5 text-[#776B63]" />
                       <span>Quick Sign In Modal</span>
                     </button>
                   </>
@@ -555,7 +565,7 @@ export function Topbar({
                     setProfileOpen(false);
                   }}
                   disabled={loading}
-                  className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-zinc-300 hover:bg-zinc-900"
+                  className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/50"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
                   <span>Probe Backend API</span>
@@ -563,17 +573,17 @@ export function Topbar({
                 <Link
                   href="/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2 rounded px-2.5 py-1.5 text-zinc-300 hover:bg-zinc-900"
+                  className="flex items-center gap-2 rounded px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/50"
                 >
-                  <Settings className="h-3.5 w-3.5 text-zinc-400" />
+                  <Settings className="h-3.5 w-3.5 text-[#776B63]" />
                   <span>Workspace Settings</span>
                 </Link>
                 <Link
                   href="/security"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2 rounded px-2.5 py-1.5 text-zinc-300 hover:bg-zinc-900"
+                  className="flex items-center gap-2 rounded px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/50"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#54856D]" />
                   <span>Security Posture</span>
                 </Link>
               </div>

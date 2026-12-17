@@ -81,10 +81,10 @@ export function AnalyticsFilterBar({
   scopeLabel,
 }: AnalyticsFilterBarProps) {
   return (
-    <div className="space-y-3 rounded-lg border border-zinc-800/90 bg-[#111114] p-4">
+    <div className="space-y-3 rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Calendar className="mr-1 h-3.5 w-3.5 text-violet-400" />
+          <Calendar className="mr-1 h-3.5 w-3.5 text-[#B88B72]" />
           {DATE_PRESETS.map((p) => (
             <button
               key={p.value}
@@ -92,8 +92,8 @@ export function AnalyticsFilterBar({
               onClick={() => onDateRangeChange(p.value)}
               className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 dateRange === p.value
-                  ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                  ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                  : "border-[#E9DED2] bg-white text-[#776B63] hover:border-[#D5B9A9] hover:text-[#352C28]"
               }`}
             >
               {p.label}
@@ -116,7 +116,7 @@ export function AnalyticsFilterBar({
               type="button"
               onClick={onRefresh}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1 text-[11px] font-medium text-[#352C28] hover:border-[#D5B9A9] hover:text-[#352C28] disabled:opacity-50"
             >
               <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
               <span>Refresh</span>
@@ -126,7 +126,7 @@ export function AnalyticsFilterBar({
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <Filter className="h-3.5 w-3.5 text-zinc-500" />
+        <Filter className="h-3.5 w-3.5 text-[#352C28]0" />
 
         {dateRange === "custom" ? (
           <>
@@ -134,14 +134,14 @@ export function AnalyticsFilterBar({
               type="date"
               value={startDate}
               onChange={(e) => onStartDateChange(e.target.value)}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             />
-            <span className="text-xs text-zinc-500">to</span>
+            <span className="text-xs text-[#352C28]0">to</span>
             <input
               type="date"
               value={endDate}
               onChange={(e) => onEndDateChange(e.target.value)}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             />
           </>
         ) : null}
@@ -152,7 +152,7 @@ export function AnalyticsFilterBar({
             value={search ?? ""}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search employee name or code..."
-            className="w-52 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-500"
+            className="w-52 rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28] placeholder:text-[#A59A91]"
           />
         ) : null}
 
@@ -160,7 +160,7 @@ export function AnalyticsFilterBar({
           <select
             value={departmentId ?? ""}
             onChange={(e) => onDepartmentChange(e.target.value)}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -175,7 +175,7 @@ export function AnalyticsFilterBar({
           <select
             value={employeeId ?? ""}
             onChange={(e) => onEmployeeChange(e.target.value)}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Employees</option>
             {employees.map((emp) => (
@@ -190,7 +190,7 @@ export function AnalyticsFilterBar({
           <select
             value={projectId ?? ""}
             onChange={(e) => onProjectChange(e.target.value)}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
           >
             <option value="">All Projects</option>
             {projects.map((p) => (
@@ -205,7 +205,7 @@ export function AnalyticsFilterBar({
           <select
             value={timezone}
             onChange={(e) => onTimezoneChange(e.target.value)}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+            className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             title="Report Timezone"
           >
             {TIMEZONES.map((tz) => (

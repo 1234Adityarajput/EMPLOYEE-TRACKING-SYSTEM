@@ -9,19 +9,19 @@ import type {
 
 function makeDemoSvgFrame(title: string, app: string, timeLabel: string): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
-    <rect width="960" height="540" fill="#09090b"/>
-    <rect x="24" y="24" width="912" height="44" rx="8" fill="#18181b" stroke="#27272a"/>
-    <circle cx="48" cy="46" r="6" fill="#10b981"/>
-    <text x="68" y="51" fill="#e4e4e7" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">${app} — DEMO FRAME</text>
+    <rect width="960" height="540" fill="#F5EFE6"/>
+    <rect x="24" y="24" width="912" height="44" rx="8" fill="#FAF7F2" stroke="#E9DED2"/>
+    <circle cx="48" cy="46" r="6" fill="#54856D"/>
+    <text x="68" y="51" fill="#352C28" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">${app} — DEMO FRAME</text>
     <text x="916" y="51" text-anchor="end" fill="#a1a1aa" font-family="monospace" font-size="12">${timeLabel}</text>
-    <rect x="24" y="84" width="210" height="432" rx="8" fill="#111114" stroke="#23232a"/>
-    <rect x="250" y="84" width="686" height="432" rx="8" fill="#111114" stroke="#23232a"/>
+    <rect x="24" y="84" width="210" height="432" rx="8" fill="#FAF7F2" stroke="#E9DED2"/>
+    <rect x="250" y="84" width="686" height="432" rx="8" fill="#FAF7F2" stroke="#E9DED2"/>
     <rect x="280" y="120" width="420" height="16" rx="4" fill="#7c3aed" opacity="0.35"/>
     <rect x="280" y="154" width="540" height="12" rx="4" fill="#27272a"/>
     <rect x="280" y="178" width="490" height="12" rx="4" fill="#27272a"/>
-    <rect x="280" y="202" width="380" height="12" rx="4" fill="#10b981" opacity="0.4"/>
+    <rect x="280" y="202" width="380" height="12" rx="4" fill="#54856D" opacity="0.4"/>
     <text x="593" y="340" text-anchor="middle" fill="#a1a1aa" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600">${title}</text>
-    <text x="593" y="370" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="13">SIMULATED DEMO SCREENSHOT — NOT A LIVE WORKSTATION CAPTURE</text>
+    <text x="593" y="370" text-anchor="middle" fill="#776B63" font-family="monospace" font-size="13">SIMULATED DEMO SCREENSHOT — NOT A LIVE WORKSTATION CAPTURE</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

@@ -545,7 +545,7 @@ class _NumberedCanvas(rl_canvas.Canvas):
     def _draw_page_footer(self, page_count: int) -> None:
         self.saveState()
         self.setFont("Helvetica", 8)
-        self.setFillColor(colors.HexColor("#71717a"))
+        self.setFillColor(colors.HexColor("#776B63"))
         width, _ = self._pagesize
         self.drawString(16 * mm, 10 * mm, "Workforce360 Enterprise Analytics · Confidential")
         self.drawRightString(
@@ -584,21 +584,21 @@ def _render_pdf_bytes(
         "W360Title",
         parent=styles["Heading1"],
         fontSize=16,
-        textColor=colors.HexColor("#18181b"),
+        textColor=colors.HexColor("#352C28"),
         spaceAfter=4,
     )
     sub_style = ParagraphStyle(
         "W360Sub",
         parent=styles["Normal"],
         fontSize=9,
-        textColor=colors.HexColor("#52525b"),
+        textColor=colors.HexColor("#776B63"),
         spaceAfter=8,
     )
     section_style = ParagraphStyle(
         "W360Section",
         parent=styles["Heading3"],
         fontSize=11,
-        textColor=colors.HexColor("#4c1d95"),
+        textColor=colors.HexColor("#493A34"),
         spaceBefore=6,
         spaceAfter=4,
     )
@@ -634,9 +634,10 @@ def _render_pdf_bytes(
         kpi_tbl.setStyle(
             TableStyle(
                 [
-                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f4f4f5")),
-                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#d4d4d8")),
-                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e4e4e7")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FAF7F2")),
+                    ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor("#352C28")),
+                    ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#D5B9A9")),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E9DED2")),
                     ("FONTNAME", (0, 0), (-1, -1), "Helvetica-Bold"),
                     ("FONTSIZE", (0, 0), (-1, -1), 8.5),
                     ("PADDING", (0, 0), (-1, -1), 6),
@@ -660,7 +661,7 @@ def _render_pdf_bytes(
         bc.categoryAxis.labels.fontSize = 7
         bc.valueAxis.valueMin = 0
         bc.valueAxis.labels.fontSize = 7
-        bc.bars[0].fillColor = colors.HexColor("#7c3aed")
+        bc.bars[0].fillColor = colors.HexColor("#C99591")
         drawing.add(bc)
         story.append(drawing)
         story.append(Spacer(1, 6))
@@ -679,12 +680,13 @@ def _render_pdf_bytes(
         tbl.setStyle(
             TableStyle(
                 [
-                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e1b4b")),
-                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#493A34")),
+                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#FAF7F2")),
+                    ("TEXTCOLOR", (0, 1), (-1, -1), colors.HexColor("#352C28")),
                     ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                     ("FONTSIZE", (0, 0), (-1, -1), 7.5),
-                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#fafafa")]),
-                    ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#d4d4d8")),
+                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F5EFE6")]),
+                    ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#E9DED2")),
                     ("PADDING", (0, 0), (-1, -1), 4),
                 ]
             )

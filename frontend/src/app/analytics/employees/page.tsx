@@ -117,14 +117,14 @@ export default function EmployeeAnalyticsListPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
             <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real employee productivity records.
           </span>
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In
           </button>
@@ -170,7 +170,7 @@ export default function EmployeeAnalyticsListPage() {
       />
 
       {error ? (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div className="rounded-lg border border-[#BB6666]/30 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#8C3B3B]">
           {error}
         </div>
       ) : null}
@@ -184,7 +184,7 @@ export default function EmployeeAnalyticsListPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-4 py-3 font-medium">Employee</th>
                 <th className="px-3 py-3 font-medium">Department</th>
                 <th className="px-3 py-3 font-medium">Designation</th>
@@ -199,61 +199,61 @@ export default function EmployeeAnalyticsListPage() {
                 <th className="px-4 py-3 font-medium text-right">Profile</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {data.items.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="px-5 py-10 text-center text-zinc-500">
+                  <td colSpan={12} className="px-5 py-10 text-center text-[#352C28]0">
                     No employees matched the current filters.
                   </td>
                 </tr>
               ) : (
                 data.items.map((emp) => (
-                  <tr key={emp.employee_id} className="hover:bg-zinc-900/50">
+                  <tr key={emp.employee_id} className="hover:bg-[#E8D9C7]/55/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-zinc-100">{emp.employee_name}</div>
-                      <div className="font-mono text-[11px] text-zinc-500">{emp.employee_code}</div>
+                      <div className="font-medium text-[#352C28]">{emp.employee_name}</div>
+                      <div className="font-mono text-[11px] text-[#352C28]0">{emp.employee_code}</div>
                     </td>
-                    <td className="px-3 py-3 text-zinc-300">{emp.department_name}</td>
-                    <td className="px-3 py-3 text-zinc-400">{emp.designation}</td>
-                    <td className="px-3 py-3 font-mono text-zinc-100">{emp.total_working_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-emerald-400">{emp.active_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-amber-300">{emp.idle_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-violet-300">{emp.break_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-emerald-300">{emp.productive_app_hours}h</td>
+                    <td className="px-3 py-3 text-[#352C28]">{emp.department_name}</td>
+                    <td className="px-3 py-3 text-[#776B63]">{emp.designation}</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">{emp.total_working_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#54856D]">{emp.active_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#8C6429]">{emp.idle_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#8A614A]">{emp.break_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#3E6B55]">{emp.productive_app_hours}h</td>
                     <td className="px-3 py-3 font-mono">
                       {emp.productivity_percentage !== null ? (
-                        <span className="font-semibold text-emerald-400">
+                        <span className="font-semibold text-[#54856D]">
                           {emp.productivity_percentage}%
                         </span>
                       ) : (
-                        <span className="text-zinc-500">No data</span>
+                        <span className="text-[#352C28]0">No data</span>
                       )}
                     </td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">
-                      <span className="text-emerald-400">{emp.tasks_completed}</span> /{" "}
-                      <span className="text-zinc-300">{emp.tasks_pending}</span> /{" "}
-                      <span className={emp.tasks_overdue > 0 ? "text-rose-400" : "text-zinc-500"}>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">
+                      <span className="text-[#54856D]">{emp.tasks_completed}</span> /{" "}
+                      <span className="text-[#352C28]">{emp.tasks_pending}</span> /{" "}
+                      <span className={emp.tasks_overdue > 0 ? "text-[#BB6666]" : "text-[#352C28]0"}>
                         {emp.tasks_overdue}
                       </span>
                     </td>
                     <td className="px-3 py-3 font-mono">
                       {emp.attendance_percentage !== null ? (
-                        <span className="text-zinc-200">{emp.attendance_percentage}%</span>
+                        <span className="text-[#352C28]">{emp.attendance_percentage}%</span>
                       ) : (
-                        <span className="text-zinc-500">—</span>
+                        <span className="text-[#352C28]0">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       {showLive ? (
                         <Link
                           href={`/analytics/employees/${emp.employee_id}`}
-                          className="inline-flex items-center gap-1 rounded border border-violet-500/40 bg-violet-500/10 px-2.5 py-1 text-[11px] font-medium text-violet-200 hover:bg-violet-500/20"
+                          className="inline-flex items-center gap-1 rounded border border-[#D5B9A9] bg-[#C99591]/12 px-2.5 py-1 text-[11px] font-medium text-[#493A34] hover:bg-[#C99591]/25"
                         >
                           <span>Inspect</span>
                           <ArrowRight className="h-3 w-3" />
                         </Link>
                       ) : (
-                        <span className="text-[11px] text-zinc-500">Sign in</span>
+                        <span className="text-[11px] text-[#352C28]0">Sign in</span>
                       )}
                     </td>
                   </tr>
@@ -263,7 +263,7 @@ export default function EmployeeAnalyticsListPage() {
           </table>
         </div>
 
-        <div className="flex items-center justify-between border-t border-zinc-800/80 px-5 py-3 text-xs text-zinc-400">
+        <div className="flex items-center justify-between border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
           <span>
             Page {data.page} of {data.total_pages} ({data.total} employees)
           </span>
@@ -272,7 +272,7 @@ export default function EmployeeAnalyticsListPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-300 disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28] disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               Prev
@@ -281,7 +281,7 @@ export default function EmployeeAnalyticsListPage() {
               type="button"
               disabled={page >= data.total_pages}
               onClick={() => setPage((p) => p + 1)}
-              className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-300 disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28] disabled:opacity-40"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" />

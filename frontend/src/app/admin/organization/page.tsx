@@ -96,10 +96,10 @@ export default function OrganizationSettingsPage() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
             Organization Settings
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Company identity, default work schedule, regional formatting, device approval requirement, and security thresholds persisted in PostgreSQL.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function OrganizationSettingsPage() {
           type="button"
           onClick={() => void load()}
           disabled={!authToken || loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Reload
@@ -121,57 +121,57 @@ export default function OrganizationSettingsPage() {
       {form && (
         <form onSubmit={handleSave} className="space-y-6">
           {/* Company Profile */}
-          <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E9DED2] pb-3">
               <div className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-violet-400" />
-                <h2 className="text-sm font-semibold text-zinc-100">Company Profile</h2>
+                <Building2 className="h-4 w-4 text-[#B88B72]" />
+                <h2 className="text-sm font-semibold text-[#352C28]">Company Profile</h2>
               </div>
-              <span className="text-[11px] text-zinc-500">
+              <span className="text-[11px] text-[#352C28]0">
                 Updated: {formatDateTime(form.updated_at)}
               </span>
             </div>
             <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-2">
               <div>
-                <label className="mb-1 block text-zinc-400">Organization Name</label>
+                <label className="mb-1 block text-[#776B63]">Organization Name</label>
                 <input
                   required
                   value={form.organization_name}
                   onChange={(e) => setForm({ ...form, organization_name: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Official Email</label>
+                <label className="mb-1 block text-[#776B63]">Official Email</label>
                 <input
                   type="email"
                   value={form.official_email ?? ""}
                   onChange={(e) => setForm({ ...form, official_email: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Contact Number</label>
+                <label className="mb-1 block text-[#776B63]">Contact Number</label>
                 <input
                   value={form.contact_number ?? ""}
                   onChange={(e) => setForm({ ...form, contact_number: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Website</label>
+                <label className="mb-1 block text-[#776B63]">Website</label>
                 <input
                   value={form.website ?? ""}
                   onChange={(e) => setForm({ ...form, website: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="mb-1 block text-zinc-400">Headquarters / Address</label>
+                <label className="mb-1 block text-[#776B63]">Headquarters / Address</label>
                 <input
                   value={form.address ?? ""}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
             </div>
@@ -179,25 +179,25 @@ export default function OrganizationSettingsPage() {
 
           {/* Regional & Working Configuration */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs">
-              <h2 className="mb-4 border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
+            <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs">
+              <h2 className="mb-4 border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
                 Regional Configuration
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-zinc-400">Default Time Zone</label>
+                  <label className="mb-1 block text-[#776B63]">Default Time Zone</label>
                   <input
                     value={form.timezone}
                     onChange={(e) => setForm({ ...form, timezone: e.target.value })}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-400">Week Start Day</label>
+                  <label className="mb-1 block text-[#776B63]">Week Start Day</label>
                   <select
                     value={form.week_start_day}
                     onChange={(e) => setForm({ ...form, week_start_day: e.target.value })}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="Monday">Monday</option>
                     <option value="Sunday">Sunday</option>
@@ -205,11 +205,11 @@ export default function OrganizationSettingsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-400">Date Format</label>
+                  <label className="mb-1 block text-[#776B63]">Date Format</label>
                   <select
                     value={form.date_format}
                     onChange={(e) => setForm({ ...form, date_format: e.target.value })}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="YYYY-MM-DD">YYYY-MM-DD</option>
                     <option value="DD/MM/YYYY">DD/MM/YYYY</option>
@@ -217,11 +217,11 @@ export default function OrganizationSettingsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-400">Time Format</label>
+                  <label className="mb-1 block text-[#776B63]">Time Format</label>
                   <select
                     value={form.time_format}
                     onChange={(e) => setForm({ ...form, time_format: e.target.value })}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="24h">24-hour</option>
                     <option value="12h">12-hour (AM/PM)</option>
@@ -230,13 +230,13 @@ export default function OrganizationSettingsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs">
-              <h2 className="mb-4 border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
+            <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs">
+              <h2 className="mb-4 border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
                 Working Schedule Defaults
               </h2>
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-zinc-400">Default Working Days</label>
+                  <label className="mb-1.5 block text-[#776B63]">Default Working Days</label>
                   <div className="flex flex-wrap gap-1.5">
                     {WEEK_DAYS.map((d) => {
                       const active = form.default_working_days_json.includes(d);
@@ -247,8 +247,8 @@ export default function OrganizationSettingsPage() {
                           onClick={() => toggleDay(d)}
                           className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${
                             active
-                              ? "border-violet-500/50 bg-violet-500/20 text-violet-200"
-                              : "border-zinc-800 bg-zinc-950 text-zinc-500"
+                              ? "border-[#D5B9A9] bg-[#C99591]/18 text-[#493A34]"
+                              : "border-[#E9DED2] bg-white text-[#352C28]0"
                           }`}
                         >
                           {d}
@@ -259,7 +259,7 @@ export default function OrganizationSettingsPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-zinc-400">Daily Hours</label>
+                    <label className="mb-1 block text-[#776B63]">Daily Hours</label>
                     <input
                       type="number"
                       step="0.5"
@@ -269,11 +269,11 @@ export default function OrganizationSettingsPage() {
                       onChange={(e) =>
                         setForm({ ...form, default_daily_hours: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                      className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-zinc-400">Default Break (min)</label>
+                    <label className="mb-1 block text-[#776B63]">Default Break (min)</label>
                     <input
                       type="number"
                       min={0}
@@ -282,19 +282,19 @@ export default function OrganizationSettingsPage() {
                       onChange={(e) =>
                         setForm({ ...form, default_break_minutes: Number(e.target.value) })
                       }
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                      className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-zinc-400">Default Shift</label>
+                    <label className="mb-1 block text-[#776B63]">Default Shift</label>
                     <input
                       value={form.default_shift_name}
                       onChange={(e) => setForm({ ...form, default_shift_name: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                      className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-zinc-400">Idle Threshold (sec)</label>
+                    <label className="mb-1 block text-[#776B63]">Idle Threshold (sec)</label>
                     <input
                       type="number"
                       min={60}
@@ -306,7 +306,7 @@ export default function OrganizationSettingsPage() {
                           default_idle_threshold_seconds: Number(e.target.value),
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                      className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                     />
                   </div>
                 </div>
@@ -315,13 +315,13 @@ export default function OrganizationSettingsPage() {
           </div>
 
           {/* Enterprise Security & Device Approval Rules */}
-          <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs">
-            <h2 className="mb-4 border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
+          <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs">
+            <h2 className="mb-4 border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
               Device Approval & Authentication Lockout Rules
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="mb-1 block text-zinc-400">Min Password Length</label>
+                <label className="mb-1 block text-[#776B63]">Min Password Length</label>
                 <input
                   type="number"
                   min={6}
@@ -330,11 +330,11 @@ export default function OrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, password_min_length: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Max Failed Login Attempts</label>
+                <label className="mb-1 block text-[#776B63]">Max Failed Login Attempts</label>
                 <input
                   type="number"
                   min={3}
@@ -343,11 +343,11 @@ export default function OrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, max_failed_login_attempts: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Lockout Duration (min)</label>
+                <label className="mb-1 block text-[#776B63]">Lockout Duration (min)</label>
                 <input
                   type="number"
                   min={1}
@@ -356,11 +356,11 @@ export default function OrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, lockout_duration_minutes: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Session Expiration (min)</label>
+                <label className="mb-1 block text-[#776B63]">Session Expiration (min)</label>
                 <input
                   type="number"
                   min={5}
@@ -369,12 +369,12 @@ export default function OrganizationSettingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, session_expiration_minutes: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-6">
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={form.require_device_approval}
@@ -384,7 +384,7 @@ export default function OrganizationSettingsPage() {
                 />
                 Require Admin Approval Before Issuing Windows Device Credentials
               </label>
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={form.password_require_special}
@@ -394,7 +394,7 @@ export default function OrganizationSettingsPage() {
                 />
                 Require Special Characters in Passwords
               </label>
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={form.allow_optional_2fa}
@@ -411,7 +411,7 @@ export default function OrganizationSettingsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-2 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C99591] px-5 py-2 text-xs font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
             >
               <Save className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Save Organization Settings"}

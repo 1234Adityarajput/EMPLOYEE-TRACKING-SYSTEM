@@ -460,9 +460,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       }}
     >
       {isLoginRoute ? (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100">{children}</div>
+        <div className="min-h-screen bg-[#F5EFE6] text-[#352C28]">{children}</div>
       ) : (
-        <div className="flex min-h-screen bg-[#09090b] text-zinc-100">
+        <div className="flex min-h-screen bg-[#F5EFE6] text-[#352C28]">
           <Sidebar
             open={sidebarOpen}
             collapsed={sidebarCollapsed}

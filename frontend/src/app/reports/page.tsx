@@ -158,14 +158,14 @@ export default function AdvancedReportBuilderPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
             <Badge variant="amber">AUTH REQUIRED</Badge> Backend PDF, Excel XLSX, and CSV report generation requires signing in.
           </span>
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In to Build Reports
           </button>
@@ -174,24 +174,24 @@ export default function AdvancedReportBuilderPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2 text-xs">
-          <Link href="/reports/working-hours" className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-300 hover:border-zinc-700">
+          <Link href="/reports/working-hours" className="rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:border-[#D5B9A9]">
             Working Hours
           </Link>
-          <Link href="/reports/attendance" className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-300 hover:border-zinc-700">
+          <Link href="/reports/attendance" className="rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:border-[#D5B9A9]">
             Attendance
           </Link>
-          <Link href="/reports/application-usage" className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-300 hover:border-zinc-700">
+          <Link href="/reports/application-usage" className="rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:border-[#D5B9A9]">
             App & Web Usage
           </Link>
-          <Link href="/reports/tasks" className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-300 hover:border-zinc-700">
+          <Link href="/reports/tasks" className="rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:border-[#D5B9A9]">
             Tasks & Projects
           </Link>
         </div>
         <div className="flex gap-2 text-xs">
-          <Link href="/reports/scheduled" className="rounded border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-violet-200">
+          <Link href="/reports/scheduled" className="rounded border border-[#D5B9A9] bg-[#C99591]/12 px-3 py-1.5 text-[#493A34]">
             Scheduled Reports
           </Link>
-          <Link href="/reports/history" className="rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-200">
+          <Link href="/reports/history" className="rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28]">
             Report History
           </Link>
         </div>
@@ -214,12 +214,12 @@ export default function AdvancedReportBuilderPage() {
                   onClick={() => setCategory(c.value)}
                   className={`rounded-lg border p-3 text-left transition-colors ${
                     active
-                      ? "border-violet-500/60 bg-violet-500/15"
-                      : "border-zinc-800 bg-zinc-950/70 hover:border-zinc-700"
+                      ? "border-[#D5B9A9] bg-[#C99591]/15"
+                      : "border-[#E9DED2] bg-[#FAF7F2] hover:border-[#D5B9A9]"
                   }`}
                 >
-                  <div className="text-xs font-semibold text-zinc-100">{c.label}</div>
-                  <div className="mt-1 text-[11px] text-zinc-400">{c.desc}</div>
+                  <div className="text-xs font-semibold text-[#352C28]">{c.label}</div>
+                  <div className="mt-1 text-[11px] text-[#776B63]">{c.desc}</div>
                 </button>
               );
             })}
@@ -228,21 +228,21 @@ export default function AdvancedReportBuilderPage() {
           {/* Form Fields */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Report Name</span>
+              <span className="text-[#776B63]">Report Name</span>
               <input
                 type="text"
                 value={reportName}
                 onChange={(e) => setReportName(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Export Format</span>
+              <span className="text-[#776B63]">Export Format</span>
               <select
                 value={fileFormat}
                 onChange={(e) => setFileFormat(e.target.value as ReportFormat)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="pdf">PDF (Branded + KPIs + Chart + Page #)</option>
                 <option value="xlsx">Excel XLSX (Multi-Sheet Workbook)</option>
@@ -251,11 +251,11 @@ export default function AdvancedReportBuilderPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Date Range</span>
+              <span className="text-[#776B63]">Date Range</span>
               <select
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value as AnalyticsDatePreset)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="today">Today</option>
                 <option value="yesterday">Yesterday</option>
@@ -268,11 +268,11 @@ export default function AdvancedReportBuilderPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Grouping</span>
+              <span className="text-[#776B63]">Grouping</span>
               <select
                 value={grouping}
                 onChange={(e) => setGrouping(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="employee">By Employee</option>
                 <option value="department">By Department</option>
@@ -287,32 +287,32 @@ export default function AdvancedReportBuilderPage() {
             {dateRange === "custom" ? (
               <>
                 <label className="space-y-1 text-xs">
-                  <span className="text-zinc-400">Start Date</span>
+                  <span className="text-[#776B63]">Start Date</span>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </label>
                 <label className="space-y-1 text-xs">
-                  <span className="text-zinc-400">End Date</span>
+                  <span className="text-[#776B63]">End Date</span>
                   <input
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </label>
               </>
             ) : null}
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Department Filter</span>
+              <span className="text-[#776B63]">Department Filter</span>
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="">All Permitted Departments</option>
                 {departments.map((d) => (
@@ -324,11 +324,11 @@ export default function AdvancedReportBuilderPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Employee Filter</span>
+              <span className="text-[#776B63]">Employee Filter</span>
               <select
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="">All Permitted Employees</option>
                 {employees.map((e) => (
@@ -340,11 +340,11 @@ export default function AdvancedReportBuilderPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Project Filter</span>
+              <span className="text-[#776B63]">Project Filter</span>
               <select
                 value={projectId}
                 onChange={(e) => setProjectId(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               >
                 <option value="">All Projects</option>
                 {projects.map((p) => (
@@ -356,12 +356,12 @@ export default function AdvancedReportBuilderPage() {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-zinc-400">Sort Order & Timezone</span>
+              <span className="text-[#776B63]">Sort Order & Timezone</span>
               <div className="flex gap-2">
                 <select
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
-                  className="w-1/2 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-2 text-zinc-100"
+                  className="w-1/2 rounded-md border border-[#E9DED2] bg-white px-2 py-2 text-[#352C28]"
                 >
                   <option value="desc">Descending</option>
                   <option value="asc">Ascending</option>
@@ -370,14 +370,14 @@ export default function AdvancedReportBuilderPage() {
                   type="text"
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="w-1/2 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-2 text-zinc-100"
+                  className="w-1/2 rounded-md border border-[#E9DED2] bg-white px-2 py-2 text-[#352C28]"
                   placeholder="UTC"
                 />
               </div>
             </label>
 
             <label className="space-y-1 text-xs sm:col-span-2">
-              <span className="text-zinc-400">
+              <span className="text-[#776B63]">
                 Optional Metric Columns (comma-separated, leave blank for all)
               </span>
               <input
@@ -385,7 +385,7 @@ export default function AdvancedReportBuilderPage() {
                 value={selectedMetricsText}
                 onChange={(e) => setSelectedMetricsText(e.target.value)}
                 placeholder="e.g. total_working_hours, active_hours, productivity_percentage"
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder:text-zinc-600"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] placeholder:text-[#A59A91]"
               />
             </label>
           </div>
@@ -395,16 +395,16 @@ export default function AdvancedReportBuilderPage() {
               type="button"
               disabled={busy}
               onClick={() => void handlePreview()}
-              className="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-4 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-50"
             >
-              <Eye className="h-3.5 w-3.5 text-violet-400" />
+              <Eye className="h-3.5 w-3.5 text-[#B88B72]" />
               <span>Preview Report</span>
             </button>
             <button
               type="button"
               disabled={busy}
               onClick={() => void handleGenerateAndDownload()}
-              className="inline-flex items-center gap-2 rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
             >
               {fileFormat === "pdf" ? (
                 <FileText className="h-3.5 w-3.5" />
@@ -416,7 +416,7 @@ export default function AdvancedReportBuilderPage() {
               <span>Generate & Download {fileFormat.toUpperCase()}</span>
             </button>
             {generated ? (
-              <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#54856D]">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>
                   Saved {generated.report_name} ({(generated.file_size_bytes / 1024).toFixed(1)} KB)
@@ -433,20 +433,20 @@ export default function AdvancedReportBuilderPage() {
             title={`Preview: ${preview.report_name}`}
             subtitle={`${preview.start_date} to ${preview.end_date} (${preview.timezone}) · ${preview.total_rows} rows`}
           />
-          <div className="grid gap-2 border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3 sm:grid-cols-4">
+          <div className="grid gap-2 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 sm:grid-cols-4">
             {Object.entries(preview.summary_kpis)
               .slice(0, 8)
               .map(([k, v]) => (
                 <div key={k} className="text-xs">
-                  <span className="text-zinc-500">{k.replace(/_/g, " ")}: </span>
-                  <span className="font-mono text-zinc-200">{String(v)}</span>
+                  <span className="text-[#352C28]0">{k.replace(/_/g, " ")}: </span>
+                  <span className="font-mono text-[#352C28]">{String(v)}</span>
                 </div>
               ))}
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                   {preview.columns.map((c) => (
                     <th key={c} className="px-3 py-2.5 font-medium">
                       {c.replace(/_/g, " ")}
@@ -454,12 +454,12 @@ export default function AdvancedReportBuilderPage() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-[#E9DED2]">
                 {preview.rows.length === 0 ? (
                   <tr>
                     <td
                       colSpan={Math.max(1, preview.columns.length)}
-                      className="px-4 py-8 text-center text-zinc-500"
+                      className="px-4 py-8 text-center text-[#352C28]0"
                     >
                       No records matched your selected criteria.
                     </td>
@@ -468,7 +468,7 @@ export default function AdvancedReportBuilderPage() {
                   preview.rows.map((r, idx) => (
                     <tr key={idx}>
                       {preview.columns.map((c) => (
-                        <td key={c} className="px-3 py-2 font-mono text-zinc-300">
+                        <td key={c} className="px-3 py-2 font-mono text-[#352C28]">
                           {r[c] === null || r[c] === undefined ? "—" : String(r[c])}
                         </td>
                       ))}

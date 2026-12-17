@@ -89,11 +89,11 @@ function AttendanceDetailInner() {
   if (!showLive) {
     return (
       <Card className="p-8 text-center">
-        <p className="text-xs text-zinc-400">Sign in to inspect detailed attendance timelines.</p>
+        <p className="text-xs text-[#776B63]">Sign in to inspect detailed attendance timelines.</p>
         <button
           type="button"
           onClick={openAuthModal}
-          className="mt-3 rounded-md bg-violet-600 px-4 py-2 text-xs text-white"
+          className="mt-3 rounded-md bg-[#C99591] px-4 py-2 text-xs text-white"
         >
           Sign In
         </button>
@@ -106,7 +106,7 @@ function AttendanceDetailInner() {
       <div className="flex items-center justify-between">
         <Link
           href="/attendance"
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-100"
+          className="inline-flex items-center gap-1.5 text-xs text-[#776B63] hover:text-[#352C28]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Attendance</span>
@@ -115,7 +115,7 @@ function AttendanceDetailInner() {
           <button
             type="button"
             onClick={() => setEditOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs text-violet-200"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#D5B9A9] bg-[#C99591]/12 px-3 py-1.5 text-xs text-[#493A34]"
           >
             <Edit3 className="h-3.5 w-3.5" />
             <span>Regularize Record</span>
@@ -124,17 +124,17 @@ function AttendanceDetailInner() {
       </div>
 
       {editOpen ? (
-        <Card className="border-violet-500/30 p-5 space-y-3">
-          <div className="text-xs font-semibold text-zinc-100">
+        <Card className="border-[#D5B9A9] p-5 space-y-3">
+          <div className="text-xs font-semibold text-[#352C28]">
             Audited Direct Regularization
           </div>
           <div className="grid gap-3 sm:grid-cols-3 text-xs">
             <label className="space-y-1">
-              <span className="text-zinc-400">Corrected Status</span>
+              <span className="text-[#776B63]">Corrected Status</span>
               <select
                 value={newStatus}
                 onChange={(e) => setNewStatus(e.target.value as AttendanceStatus11)}
-                className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
               >
                 <option value="present">Present</option>
                 <option value="half_day">Half Day</option>
@@ -144,29 +144,29 @@ function AttendanceDetailInner() {
               </select>
             </label>
             <label className="space-y-1">
-              <span className="text-zinc-400">Break Minutes</span>
+              <span className="text-[#776B63]">Break Minutes</span>
               <input
                 type="number"
                 value={newBreakMins}
                 onChange={(e) => setNewBreakMins(Number(e.target.value))}
-                className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-zinc-400">Audit Reason</span>
+              <span className="text-[#776B63]">Audit Reason</span>
               <input
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Required reason..."
-                className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-zinc-100"
+                className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-2 text-[#352C28]"
               />
             </label>
           </div>
           <button
             type="button"
             onClick={() => void handleDirectRegularize()}
-            className="rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white"
+            className="rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white"
           >
             Apply Regularization
           </button>
@@ -174,7 +174,7 @@ function AttendanceDetailInner() {
       ) : null}
 
       {loading || !detail ? (
-        <Card className="p-8 text-center text-xs text-zinc-500">
+        <Card className="p-8 text-center text-xs text-[#352C28]0">
           {loading ? "Loading attendance detail..." : "Specify an employeeId and date query parameter."}
         </Card>
       ) : (
@@ -183,7 +183,7 @@ function AttendanceDetailInner() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg font-semibold text-zinc-100">
+                  <h1 className="text-lg font-semibold text-[#352C28]">
                     {detail.employee_name}
                   </h1>
                   <Badge variant="purple">{detail.employee_code}</Badge>
@@ -191,39 +191,39 @@ function AttendanceDetailInner() {
                     {detail.is_regularized ? "Regularized" : detail.status}
                   </Badge>
                 </div>
-                <p className="mt-1 text-xs text-zinc-400">
+                <p className="mt-1 text-xs text-[#776B63]">
                   {detail.department_name} · {detail.designation} · Shift:{" "}
                   {detail.assigned_shift ?? "Default"} · Date: {detail.attendance_date}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
                 <div>
-                  <div className="text-zinc-500">Scheduled Login</div>
-                  <div className="font-mono text-zinc-300">
+                  <div className="text-[#352C28]0">Scheduled Login</div>
+                  <div className="font-mono text-[#352C28]">
                     {detail.scheduled_login_time
                       ? new Date(detail.scheduled_login_time).toLocaleTimeString()
                       : "—"}
                   </div>
                 </div>
                 <div>
-                  <div className="text-zinc-500">Actual First Login</div>
-                  <div className="font-mono text-emerald-300">
+                  <div className="text-[#352C28]0">Actual First Login</div>
+                  <div className="font-mono text-[#3E6B55]">
                     {detail.actual_first_login
                       ? new Date(detail.actual_first_login).toLocaleTimeString()
                       : "—"}
                   </div>
                 </div>
                 <div>
-                  <div className="text-zinc-500">Scheduled Logout</div>
-                  <div className="font-mono text-zinc-300">
+                  <div className="text-[#352C28]0">Scheduled Logout</div>
+                  <div className="font-mono text-[#352C28]">
                     {detail.scheduled_logout_time
                       ? new Date(detail.scheduled_logout_time).toLocaleTimeString()
                       : "—"}
                   </div>
                 </div>
                 <div>
-                  <div className="text-zinc-500">Actual Last Logout</div>
-                  <div className="font-mono text-emerald-300">
+                  <div className="text-[#352C28]0">Actual Last Logout</div>
+                  <div className="font-mono text-[#3E6B55]">
                     {detail.actual_last_logout
                       ? new Date(detail.actual_last_logout).toLocaleTimeString()
                       : "—"}
@@ -232,7 +232,7 @@ function AttendanceDetailInner() {
               </div>
             </div>
 
-            <div className="mt-4 grid gap-3 border-t border-zinc-800/80 pt-4 sm:grid-cols-6">
+            <div className="mt-4 grid gap-3 border-t border-[#E9DED2] pt-4 sm:grid-cols-6">
               {[
                 ["Tracked", `${(detail.total_tracked_minutes / 60).toFixed(2)}h`],
                 ["Active", `${(detail.active_minutes / 60).toFixed(2)}h`],
@@ -241,9 +241,9 @@ function AttendanceDetailInner() {
                 ["Late Arrival", `${detail.late_arrival_minutes}m`],
                 ["Early Departure", `${detail.early_departure_minutes}m`],
               ].map(([lbl, v]) => (
-                <div key={lbl} className="rounded border border-zinc-800 bg-zinc-950/60 p-3">
-                  <div className="text-[11px] text-zinc-500">{lbl}</div>
-                  <div className="mt-1 font-mono text-sm font-semibold text-zinc-100">{v}</div>
+                <div key={lbl} className="rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
+                  <div className="text-[11px] text-[#352C28]0">{lbl}</div>
+                  <div className="mt-1 font-mono text-sm font-semibold text-[#352C28]">{v}</div>
                 </div>
               ))}
             </div>
@@ -254,7 +254,7 @@ function AttendanceDetailInner() {
               title="Chronological Attendance & Telemetry Timeline"
               subtitle="Distinguishes actual workstation timestamps from system-calculated schedule boundaries"
             />
-            <div className="divide-y divide-zinc-800/60">
+            <div className="divide-y divide-[#E9DED2]">
               {detail.timeline.map((ev, idx) => (
                 <div
                   key={`${ev.timestamp}-${idx}`}
@@ -262,14 +262,14 @@ function AttendanceDetailInner() {
                 >
                   <div className="flex items-center gap-2.5">
                     {ev.source === "actual_timestamp" ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
                     ) : (
-                      <Clock className="h-3.5 w-3.5 text-violet-400" />
+                      <Clock className="h-3.5 w-3.5 text-[#B88B72]" />
                     )}
                     <div>
-                      <span className="font-medium text-zinc-100">{ev.title}</span>
+                      <span className="font-medium text-[#352C28]">{ev.title}</span>
                       {ev.details ? (
-                        <span className="ml-2 text-zinc-500">· {ev.details}</span>
+                        <span className="ml-2 text-[#352C28]0">· {ev.details}</span>
                       ) : null}
                     </div>
                   </div>
@@ -277,7 +277,7 @@ function AttendanceDetailInner() {
                     <Badge variant={ev.source === "actual_timestamp" ? "emerald" : "purple"}>
                       {ev.source === "actual_timestamp" ? "Actual Timestamp" : "System Calculated"}
                     </Badge>
-                    <span className="font-mono text-zinc-400">
+                    <span className="font-mono text-[#776B63]">
                       {new Date(ev.timestamp).toLocaleString()}
                     </span>
                   </div>
@@ -293,7 +293,7 @@ function AttendanceDetailInner() {
 
 export default function AttendanceDetailPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-xs text-zinc-500">Loading...</div>}>
+    <Suspense fallback={<div className="p-8 text-xs text-[#352C28]0">Loading...</div>}>
       <AttendanceDetailInner />
     </Suspense>
   );

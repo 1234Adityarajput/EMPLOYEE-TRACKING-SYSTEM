@@ -314,14 +314,14 @@ export default function ScreenshotsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-lg font-semibold text-zinc-100">
+            <h1 className="text-lg font-semibold text-[#352C28]">
               Screenshot Monitoring
             </h1>
             <Badge variant={isDemoMode ? "amber" : "emerald"}>
               {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#776B63]">
             Review employee work activity through policy-controlled screen captures.
           </p>
         </div>
@@ -330,15 +330,15 @@ export default function ScreenshotsPage() {
           <button
             type="button"
             onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
             {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
           </button>
           <button
             type="button"
             onClick={() => void handleExportMetadata()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Download className="h-3.5 w-3.5" />
             Export Metadata CSV
@@ -347,10 +347,10 @@ export default function ScreenshotsPage() {
       </div>
 
       {/* Transparency Policy Notice */}
-      <Card className="border-violet-500/30 bg-violet-500/5 px-4 py-3">
+      <Card className="border-[#D5B9A9] bg-[#C99591]/8 px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 text-zinc-200">
-            <Eye className="h-4 w-4 shrink-0 text-violet-400" />
+          <div className="flex items-center gap-2.5 text-[#352C28]">
+            <Eye className="h-4 w-4 shrink-0 text-[#B88B72]" />
             <span>
               <strong>Policy &amp; Privacy Enforcement:</strong> Screenshots capture only during active work sessions with visible agent awareness, suppress login/private apps, pause on breaks, and honor retention expiry rules.
             </span>
@@ -362,16 +362,16 @@ export default function ScreenshotsPage() {
       </Card>
 
       {!isDemoMode && !authToken ? (
-        <Card className="border-violet-500/30 bg-violet-500/5 p-5">
+        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-zinc-300">
+            <p className="text-xs text-[#352C28]">
               Admin authentication is required to view stored screenshots and configure retention policies.
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 Sign In as Admin
@@ -379,7 +379,7 @@ export default function ScreenshotsPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs text-zinc-300"
+                className="rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3.5 py-2 text-xs text-[#352C28]"
               >
                 Use Demo Mode
               </button>
@@ -407,8 +407,8 @@ export default function ScreenshotsPage() {
                   onClick={() => setTab(t.id)}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
                     tab === t.id
-                      ? "border border-violet-500/40 bg-violet-500/15 text-zinc-100"
-                      : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                      ? "border border-[#D5B9A9] bg-[#C99591]/15 text-[#352C28]"
+                      : "text-[#776B63] hover:bg-[#E8D9C7]/55 hover:text-[#352C28]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -419,7 +419,7 @@ export default function ScreenshotsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+            <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
               {DATE_OPTIONS.map((opt) => (
                 <button
                   key={opt.key}
@@ -430,8 +430,8 @@ export default function ScreenshotsPage() {
                   }}
                   className={`rounded px-2.5 py-1 text-[11px] font-medium ${
                     dateRange === opt.key
-                      ? "bg-violet-600 text-white"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#C99591] text-white"
+                      : "text-[#776B63] hover:text-[#352C28]"
                   }`}
                 >
                   {opt.label}
@@ -444,13 +444,13 @@ export default function ScreenshotsPage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
               </div>
             ) : null}
@@ -459,7 +459,7 @@ export default function ScreenshotsPage() {
       </Card>
 
       {error ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#9E4949]">
           {error}
         </Card>
       ) : null}
@@ -468,56 +468,56 @@ export default function ScreenshotsPage() {
       {activeSummary ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Total Screenshots</span>
-              <Camera className="h-3.5 w-3.5 text-violet-400" />
+              <Camera className="h-3.5 w-3.5 text-[#B88B72]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-zinc-100">
+            <div className="mt-2 text-2xl font-semibold text-[#352C28]">
               {activeSummary.total_screenshots}
             </div>
           </Card>
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Captured Today</span>
-              <Clock className="h-3.5 w-3.5 text-emerald-400" />
+              <Clock className="h-3.5 w-3.5 text-[#54856D]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-emerald-400">
+            <div className="mt-2 text-2xl font-semibold text-[#54856D]">
               {activeSummary.captured_today}
             </div>
           </Card>
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Employees Monitored</span>
-              <Users className="h-3.5 w-3.5 text-violet-400" />
+              <Users className="h-3.5 w-3.5 text-[#B88B72]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-zinc-100">
+            <div className="mt-2 text-2xl font-semibold text-[#352C28]">
               {activeSummary.employees_monitored}
             </div>
           </Card>
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Pending Uploads</span>
-              <UploadCloud className="h-3.5 w-3.5 text-amber-400" />
+              <UploadCloud className="h-3.5 w-3.5 text-[#A87A35]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-amber-300">
+            <div className="mt-2 text-2xl font-semibold text-[#8C6429]">
               {activeSummary.pending_uploads}
             </div>
           </Card>
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Failed Uploads</span>
-              <AlertCircle className="h-3.5 w-3.5 text-rose-400" />
+              <AlertCircle className="h-3.5 w-3.5 text-[#BB6666]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-rose-400">
+            <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
               {activeSummary.failed_uploads}
             </div>
           </Card>
           <Card className="p-4">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400">
+            <div className="flex items-center justify-between text-[11px] text-[#776B63]">
               <span>Storage Used</span>
-              <HardDrive className="h-3.5 w-3.5 text-zinc-400" />
+              <HardDrive className="h-3.5 w-3.5 text-[#776B63]" />
             </div>
-            <div className="mt-2 text-2xl font-semibold text-zinc-100">
+            <div className="mt-2 text-2xl font-semibold text-[#352C28]">
               {fmtBytes(activeSummary.total_storage_bytes)}
             </div>
           </Card>
@@ -540,14 +540,14 @@ export default function ScreenshotsPage() {
                   <button
                     type="button"
                     onClick={() => void handleBulkDelete()}
-                    className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-xs text-rose-300"
+                    className="inline-flex items-center gap-1 rounded border border-[#BB6666]/35 bg-[#BB6666]/14 px-2.5 py-1 text-xs text-[#9E4949]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete Selected ({selectedIds.size})
                   </button>
                 ) : null}
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#352C28]0" />
                   <input
                     value={search}
                     onChange={(e) => {
@@ -555,7 +555,7 @@ export default function ScreenshotsPage() {
                       setPage(1);
                     }}
                     placeholder="Search employee or app..."
-                    className="rounded-md border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-200"
+                    className="rounded-md border border-[#E9DED2] bg-white py-1.5 pl-8 pr-3 text-xs text-[#352C28]"
                   />
                 </div>
                 <select
@@ -564,7 +564,7 @@ export default function ScreenshotsPage() {
                     setDepartmentId(e.target.value);
                     setPage(1);
                   }}
-                  className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                  className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                 >
                   <option value="">All Departments</option>
                   {effectiveDepartments.map((d) => (
@@ -579,21 +579,21 @@ export default function ScreenshotsPage() {
                     setUploadStatus(e.target.value as ScreenshotUploadStatus | "");
                     setPage(1);
                   }}
-                  className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                  className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
                 >
                   <option value="">All Upload Statuses</option>
                   <option value="uploaded">Uploaded</option>
                   <option value="pending">Pending</option>
                   <option value="failed">Failed</option>
                 </select>
-                <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+                <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
                   <button
                     type="button"
                     onClick={() => setViewMode("grid")}
                     className={`rounded p-1 ${
                       viewMode === "grid"
-                        ? "bg-zinc-800 text-zinc-100"
-                        : "text-zinc-500"
+                        ? "bg-[#E6D8CA] text-[#352C28]"
+                        : "text-[#352C28]0"
                     }`}
                     title="Grid view"
                   >
@@ -604,8 +604,8 @@ export default function ScreenshotsPage() {
                     onClick={() => setViewMode("list")}
                     className={`rounded p-1 ${
                       viewMode === "list"
-                        ? "bg-zinc-800 text-zinc-100"
-                        : "text-zinc-500"
+                        ? "bg-[#E6D8CA] text-[#352C28]"
+                        : "text-[#352C28]0"
                     }`}
                     title="List view"
                   >
@@ -617,11 +617,11 @@ export default function ScreenshotsPage() {
           />
 
           {loading ? (
-            <div className="py-12 text-center text-xs text-zinc-500">
+            <div className="py-12 text-center text-xs text-[#352C28]0">
               Loading screenshots...
             </div>
           ) : activeItems.length === 0 ? (
-            <div className="py-12 text-center text-xs text-zinc-500">
+            <div className="py-12 text-center text-xs text-[#352C28]0">
               No screenshots recorded for this filter selection.
             </div>
           ) : viewMode === "grid" ? (
@@ -629,10 +629,10 @@ export default function ScreenshotsPage() {
               {activeItems.map((shot, idx) => (
                 <div
                   key={shot.id}
-                  className="group rounded-lg border border-zinc-800 bg-zinc-950/75 p-3.5 transition-colors hover:border-violet-500/40"
+                  className="group rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-3.5 transition-colors hover:border-[#D5B9A9]"
                 >
                   <div className="mb-2 flex items-center justify-between text-xs">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-zinc-400">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[#776B63]">
                       <input
                         type="checkbox"
                         checked={selectedIds.has(shot.id)}
@@ -668,18 +668,18 @@ export default function ScreenshotsPage() {
 
                   <div className="mt-3 space-y-1 text-xs">
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold text-zinc-100">
+                      <div className="font-semibold text-[#352C28]">
                         {shot.employee_name}
                       </div>
-                      <span className="font-mono text-[10px] text-zinc-500">
+                      <span className="font-mono text-[10px] text-[#352C28]0">
                         {shot.employee_code}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                    <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                       <span>{shot.department_name}</span>
                       <span>{shot.device_name}</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                    <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                       <span>
                         {new Date(shot.captured_at).toLocaleDateString()}{" "}
                         {new Date(shot.captured_at).toLocaleTimeString()}
@@ -689,13 +689,13 @@ export default function ScreenshotsPage() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between pt-2">
-                      <span className="truncate font-mono text-[10px] text-zinc-500">
+                      <span className="truncate font-mono text-[10px] text-[#352C28]0">
                         Session {shot.work_session_id.slice(0, 8)}
                       </span>
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/screenshots/employees/${shot.employee_id}`}
-                          className="inline-flex items-center gap-1 text-[11px] text-violet-300 hover:text-violet-200"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#8A614A] hover:text-[#493A34]"
                         >
                           <History className="h-3 w-3" />
                           History
@@ -703,7 +703,7 @@ export default function ScreenshotsPage() {
                         <button
                           type="button"
                           onClick={() => setViewerIndex(idx)}
-                          className="inline-flex items-center gap-1 text-[11px] text-emerald-400 hover:text-emerald-300"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#54856D] hover:text-[#3E6B55]"
                         >
                           <CheckSquare className="h-3 w-3" />
                           Inspect
@@ -718,7 +718,7 @@ export default function ScreenshotsPage() {
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                     <th className="py-2 pr-3">Employee</th>
                     <th className="py-2 pr-3">Department</th>
                     <th className="py-2 pr-3">Device</th>
@@ -729,31 +729,31 @@ export default function ScreenshotsPage() {
                     <th className="py-2 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {activeItems.map((shot, idx) => (
-                    <tr key={shot.id} className="hover:bg-zinc-900/50">
+                    <tr key={shot.id} className="hover:bg-[#E8D9C7]/55/50">
                       <td className="py-2.5 pr-3">
-                        <div className="font-medium text-zinc-100">
+                        <div className="font-medium text-[#352C28]">
                           {shot.employee_name}
                         </div>
-                        <div className="font-mono text-[10px] text-zinc-500">
+                        <div className="font-mono text-[10px] text-[#352C28]0">
                           {shot.employee_code}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-3 text-zinc-300">
+                      <td className="py-2.5 pr-3 text-[#352C28]">
                         {shot.department_name}
                       </td>
-                      <td className="py-2.5 pr-3 text-zinc-300">
+                      <td className="py-2.5 pr-3 text-[#352C28]">
                         {shot.device_name}
                       </td>
-                      <td className="py-2.5 pr-3 text-zinc-300">
+                      <td className="py-2.5 pr-3 text-[#352C28]">
                         {new Date(shot.captured_at).toLocaleString()}
                       </td>
-                      <td className="py-2.5 pr-3 text-zinc-400">
+                      <td className="py-2.5 pr-3 text-[#776B63]">
                         {shot.active_application ?? "—"} ·{" "}
                         {shot.image_format.toUpperCase()}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-zinc-300">
+                      <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                         {fmtBytes(shot.file_size_bytes)}
                       </td>
                       <td className="py-2.5 pr-3">
@@ -772,14 +772,14 @@ export default function ScreenshotsPage() {
                           <button
                             type="button"
                             onClick={() => setViewerIndex(idx)}
-                            className="rounded border border-zinc-800 px-2 py-1 text-[11px] text-zinc-200 hover:border-violet-500/40"
+                            className="rounded border border-[#E9DED2] px-2 py-1 text-[11px] text-[#352C28] hover:border-[#D5B9A9]"
                           >
                             View
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleDownload(shot)}
-                            className="rounded border border-zinc-800 px-2 py-1 text-[11px] text-zinc-300"
+                            className="rounded border border-[#E9DED2] px-2 py-1 text-[11px] text-[#352C28]"
                           >
                             Download
                           </button>
@@ -793,7 +793,7 @@ export default function ScreenshotsPage() {
           )}
 
           {!isDemoMode && totalPages > 1 ? (
-            <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+            <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
               <span>
                 Page {page} of {totalPages}
               </span>
@@ -802,7 +802,7 @@ export default function ScreenshotsPage() {
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -810,7 +810,7 @@ export default function ScreenshotsPage() {
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                 >
                   Next
                 </button>

@@ -137,14 +137,14 @@ export default function WorkingHoursReportsPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
             <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real deduplicated working hours and export PDF/XLSX/CSV.
           </span>
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In
           </button>
@@ -187,8 +187,8 @@ export default function WorkingHoursReportsPage() {
               }}
               className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 grouping === g.value
-                  ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700"
+                  ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                  : "border-[#E9DED2] bg-white text-[#776B63] hover:border-[#D5B9A9]"
               }`}
             >
               {g.label}
@@ -203,9 +203,9 @@ export default function WorkingHoursReportsPage() {
               type="button"
               disabled={exporting}
               onClick={() => void handleExport(fmt)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#111114] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-violet-500/40 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#352C28] hover:border-[#D5B9A9] disabled:opacity-50"
             >
-              <Download className="h-3.5 w-3.5 text-violet-400" />
+              <Download className="h-3.5 w-3.5 text-[#B88B72]" />
               <span>Export {fmt.toUpperCase()}</span>
             </button>
           ))}
@@ -225,8 +225,8 @@ export default function WorkingHoursReportsPage() {
           ["Interruptions", String(data.summary.total_interruptions ?? 0)],
         ].map(([label, val]) => (
           <Card key={label} className="p-3.5">
-            <div className="text-[11px] text-zinc-400">{label}</div>
-            <div className="mt-1 font-mono text-lg font-semibold text-zinc-100">
+            <div className="text-[11px] text-[#776B63]">{label}</div>
+            <div className="mt-1 font-mono text-lg font-semibold text-[#352C28]">
               {val}
             </div>
           </Card>
@@ -241,7 +241,7 @@ export default function WorkingHoursReportsPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-4 py-3 font-medium">Entity / Period</th>
                 <th className="px-3 py-3 font-medium">Department</th>
                 <th className="px-3 py-3 font-medium">First Login</th>
@@ -255,38 +255,38 @@ export default function WorkingHoursReportsPage() {
                 <th className="px-4 py-3 font-medium">Sessions / Interrupts</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {data.items.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-5 py-8 text-center text-zinc-500">
+                  <td colSpan={11} className="px-5 py-8 text-center text-[#352C28]0">
                     No working hours records in this date window.
                   </td>
                 </tr>
               ) : (
                 data.items.map((r, idx) => (
-                  <tr key={`${r.employee_id}-${r.period_label}-${idx}`} className="hover:bg-zinc-900/50">
+                  <tr key={`${r.employee_id}-${r.period_label}-${idx}`} className="hover:bg-[#E8D9C7]/55/50">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-zinc-100">{r.employee_name}</div>
-                      <div className="text-[11px] text-zinc-500">
+                      <div className="font-medium text-[#352C28]">{r.employee_name}</div>
+                      <div className="text-[11px] text-[#352C28]0">
                         {r.employee_code} · {r.period_label}
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-zinc-300">{r.department_name}</td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-zinc-400">
+                    <td className="px-3 py-3 text-[#352C28]">{r.department_name}</td>
+                    <td className="px-3 py-3 font-mono text-[11px] text-[#776B63]">
                       {r.first_login ? new Date(r.first_login).toLocaleString() : "—"}
                     </td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-zinc-400">
+                    <td className="px-3 py-3 font-mono text-[11px] text-[#776B63]">
                       {r.last_logout ? new Date(r.last_logout).toLocaleString() : "—"}
                     </td>
-                    <td className="px-3 py-3 font-mono text-zinc-200">{r.total_session_hours}h</td>
-                    <td className="px-3 py-3 font-mono font-semibold text-violet-300">
+                    <td className="px-3 py-3 font-mono text-[#352C28]">{r.total_session_hours}h</td>
+                    <td className="px-3 py-3 font-mono font-semibold text-[#8A614A]">
                       {r.total_tracked_hours}h
                     </td>
-                    <td className="px-3 py-3 font-mono text-emerald-400">{r.active_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-amber-300">{r.idle_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-zinc-300">{r.break_hours}h</td>
-                    <td className="px-3 py-3 font-mono text-rose-300">{r.overtime_hours}h</td>
-                    <td className="px-4 py-3 font-mono text-zinc-300">
+                    <td className="px-3 py-3 font-mono text-[#54856D]">{r.active_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#8C6429]">{r.idle_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#352C28]">{r.break_hours}h</td>
+                    <td className="px-3 py-3 font-mono text-[#9E4949]">{r.overtime_hours}h</td>
+                    <td className="px-4 py-3 font-mono text-[#352C28]">
                       {r.work_sessions_count} / {r.session_interruptions}
                     </td>
                   </tr>
@@ -295,7 +295,7 @@ export default function WorkingHoursReportsPage() {
             </tbody>
           </table>
         </div>
-        <div className="flex items-center justify-between border-t border-zinc-800/80 px-5 py-3 text-xs text-zinc-400">
+        <div className="flex items-center justify-between border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
           <span>
             Page {data.page} of {data.total_pages} ({data.total} rows)
           </span>
@@ -304,7 +304,7 @@ export default function WorkingHoursReportsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               Prev
@@ -313,7 +313,7 @@ export default function WorkingHoursReportsPage() {
               type="button"
               disabled={page >= data.total_pages}
               onClick={() => setPage((p) => p + 1)}
-              className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" />

@@ -111,19 +111,19 @@ export function ScreenshotViewerModal({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col bg-[#352C28]/85 backdrop-blur-sm"
     >
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-[#0c0c10] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] bg-[#0c0c10] px-4 py-3">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold text-zinc-100">
+          <span className="text-sm font-semibold text-[#352C28]">
             {item.employee_name}
           </span>
-          <span className="font-mono text-xs text-zinc-400">
+          <span className="font-mono text-xs text-[#776B63]">
             {item.employee_code}
           </span>
           {isDemoMode ? <Badge variant="amber">DEMO</Badge> : null}
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-[#352C28]0">
             {currentIndex + 1} / {items.length}
           </span>
         </div>
@@ -133,7 +133,7 @@ export function ScreenshotViewerModal({
             type="button"
             disabled={currentIndex <= 0}
             onClick={() => onSelectIndex(currentIndex - 1)}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800 disabled:opacity-40"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-40"
             title="Previous screenshot"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -142,24 +142,24 @@ export function ScreenshotViewerModal({
             type="button"
             disabled={currentIndex >= items.length - 1}
             onClick={() => onSelectIndex(currentIndex + 1)}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800 disabled:opacity-40"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-40"
             title="Next screenshot"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-          <div className="mx-1 h-5 w-px bg-zinc-800" />
+          <div className="mx-1 h-5 w-px bg-[#E6D8CA]" />
           <button
             type="button"
             onClick={() => {
               setFitToScreen(false);
               setZoom((z) => Math.max(50, z - 25));
             }}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
             title="Zoom out"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
-          <span className="min-w-11 text-center font-mono text-xs text-zinc-300">
+          <span className="min-w-11 text-center font-mono text-xs text-[#352C28]">
             {fitToScreen ? "FIT" : `${zoom}%`}
           </span>
           <button
@@ -168,7 +168,7 @@ export function ScreenshotViewerModal({
               setFitToScreen(false);
               setZoom((z) => Math.min(200, z + 25));
             }}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
             title="Zoom in"
           >
             <ZoomIn className="h-4 w-4" />
@@ -181,8 +181,8 @@ export function ScreenshotViewerModal({
             }}
             className={`rounded border px-2.5 py-1 text-xs ${
               fitToScreen
-                ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                : "border-zinc-800 bg-zinc-900 text-zinc-300"
+                ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                : "border-[#E9DED2] bg-[#E8D9C7]/55 text-[#352C28]"
             }`}
           >
             Fit to Screen
@@ -190,7 +190,7 @@ export function ScreenshotViewerModal({
           <button
             type="button"
             onClick={() => void toggleFullscreen()}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
             title="Toggle full-screen"
           >
             {isFullscreen ? (
@@ -202,7 +202,7 @@ export function ScreenshotViewerModal({
           <button
             type="button"
             onClick={() => onDownload(item)}
-            className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-[#E8D9C7]/55 px-2.5 py-1.5 text-xs text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Download className="h-3.5 w-3.5" />
             Download
@@ -211,7 +211,7 @@ export function ScreenshotViewerModal({
             <button
               type="button"
               onClick={() => onRequestDelete(item)}
-              className="rounded border border-rose-500/40 bg-rose-500/10 p-1.5 text-rose-300 hover:bg-rose-500/20"
+              className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 p-1.5 text-[#9E4949] hover:bg-[#BB6666]/20"
               title="Delete screenshot"
             >
               <Trash2 className="h-4 w-4" />
@@ -220,7 +220,7 @@ export function ScreenshotViewerModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800"
+            className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
             title="Close viewer"
           >
             <X className="h-4 w-4" />
@@ -232,11 +232,11 @@ export function ScreenshotViewerModal({
       <div className="flex flex-1 overflow-hidden">
         <div className="flex flex-1 items-center justify-center overflow-auto bg-[#060608] p-4">
           {errMsg ? (
-            <div className="rounded-md border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+            <div className="rounded-md border border-[#BB6666]/35 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#9E4949]">
               {errMsg}
             </div>
           ) : !imgUrl ? (
-            <div className="text-xs text-zinc-400">Loading original capture...</div>
+            <div className="text-xs text-[#776B63]">Loading original capture...</div>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
@@ -247,63 +247,63 @@ export function ScreenshotViewerModal({
                   ? { maxHeight: "100%", maxWidth: "100%", objectFit: "contain" }
                   : { width: `${zoom}%`, maxWidth: "none" }
               }
-              className="rounded border border-zinc-800 shadow-2xl"
+              className="rounded border border-[#E9DED2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
             />
           )}
         </div>
 
-        <aside className="hidden w-80 shrink-0 overflow-y-auto border-l border-zinc-800 bg-[#0d0d11] p-4 lg:block">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <aside className="hidden w-80 shrink-0 overflow-y-auto border-l border-[#E9DED2] bg-[#FAF7F2] p-4 lg:block">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#776B63]">
             Capture Metadata
           </h3>
           <dl className="mt-3 space-y-2.5 text-xs">
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Employee</dt>
-              <dd className="text-right font-medium text-zinc-100">{item.employee_name}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Employee</dt>
+              <dd className="text-right font-medium text-[#352C28]">{item.employee_name}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Employee ID</dt>
-              <dd className="font-mono text-zinc-200">{item.employee_code}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Employee ID</dt>
+              <dd className="font-mono text-[#352C28]">{item.employee_code}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Department</dt>
-              <dd className="text-zinc-200">{item.department_name}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Department</dt>
+              <dd className="text-[#352C28]">{item.department_name}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Captured At</dt>
-              <dd className="text-right text-zinc-200">
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Captured At</dt>
+              <dd className="text-right text-[#352C28]">
                 {new Date(item.captured_at).toLocaleString()}
               </dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Device</dt>
-              <dd className="text-zinc-200">{item.device_name}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Device</dt>
+              <dd className="text-[#352C28]">{item.device_name}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Work Session</dt>
-              <dd className="font-mono text-[11px] text-zinc-300">
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Work Session</dt>
+              <dd className="font-mono text-[11px] text-[#352C28]">
                 {item.work_session_id.slice(0, 8)}...
               </dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Active App</dt>
-              <dd className="text-zinc-200">{item.active_application ?? "—"}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Active App</dt>
+              <dd className="text-[#352C28]">{item.active_application ?? "—"}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Resolution</dt>
-              <dd className="font-mono text-zinc-200">
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Resolution</dt>
+              <dd className="font-mono text-[#352C28]">
                 {item.image_width > 0
                   ? `${item.image_width} × ${item.image_height}`
                   : "Unknown"}{" "}
                 ({item.image_format.toUpperCase()})
               </dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">File Size</dt>
-              <dd className="font-mono text-zinc-200">{fmtBytes(item.file_size_bytes)}</dd>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">File Size</dt>
+              <dd className="font-mono text-[#352C28]">{fmtBytes(item.file_size_bytes)}</dd>
             </div>
-            <div className="flex justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <dt className="text-zinc-500">Upload Status</dt>
+            <div className="flex justify-between gap-2 border-b border-[#E9DED2] pb-2">
+              <dt className="text-[#352C28]0">Upload Status</dt>
               <dd>
                 <Badge
                   variant={
@@ -319,8 +319,8 @@ export function ScreenshotViewerModal({
               </dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="text-zinc-500">Retention Expiry</dt>
-              <dd className="text-right text-zinc-300">
+              <dt className="text-[#352C28]0">Retention Expiry</dt>
+              <dd className="text-right text-[#352C28]">
                 {item.retention_expires_at
                   ? new Date(item.retention_expires_at).toLocaleDateString()
                   : "Never"}

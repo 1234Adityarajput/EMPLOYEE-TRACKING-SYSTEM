@@ -58,20 +58,20 @@ type WorkspaceTab = "tasks" | "projects" | "my_tasks" | "calendar" | "workload";
 type TaskViewMode = "table" | "kanban";
 
 const STATUS_BADGE: Record<TaskStatus, string> = {
-  to_do: "border-zinc-700 bg-zinc-800/80 text-zinc-300",
-  in_progress: "border-purple-500/40 bg-purple-500/15 text-purple-300",
-  blocked: "border-rose-500/40 bg-rose-500/15 text-rose-300",
-  submitted: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-  under_review: "border-indigo-500/40 bg-indigo-500/15 text-indigo-300",
-  completed: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
-  rejected: "border-orange-500/40 bg-orange-500/15 text-orange-300",
+  to_do: "border-[#D5B9A9] bg-[#E6D8CA] text-[#352C28]",
+  in_progress: "border-[#D5B9A9] bg-[#C99591]/15 text-[#8A614A]",
+  blocked: "border-[#BB6666]/35 bg-[#BB6666]/14 text-[#9E4949]",
+  submitted: "border-[#C59653]/35 bg-[#C59653]/14 text-[#8C6429]",
+  under_review: "border-indigo-500/40 bg-[#7189A8]/14 text-[#4E698A]",
+  completed: "border-[#54856D]/35 bg-[#54856D]/14 text-[#3E6B55]",
+  rejected: "border-orange-500/40 bg-[#B88B72]/15 text-[#8A614A]",
 };
 
 const PRIORITY_BADGE: Record<TaskPriority, string> = {
-  critical: "text-rose-400",
-  high: "text-amber-400",
-  medium: "text-purple-400",
-  low: "text-zinc-400",
+  critical: "text-[#BB6666]",
+  high: "text-[#A87A35]",
+  medium: "text-[#B88B72]",
+  low: "text-[#776B63]",
 };
 
 function fmtHours(sec: number): string {
@@ -751,13 +751,13 @@ export default function TasksAndProjectsPage() {
       <div className="mx-auto max-w-2xl py-16">
         <Card>
           <div className="space-y-4 p-5 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#D5B9A9] bg-[#C99591]/12 text-[#8A614A]">
               <FolderKanban className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-semibold text-zinc-100">
+            <h1 className="text-xl font-semibold text-[#352C28]">
               Tasks & Project Management
             </h1>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#776B63]">
               Sign in with your Workforce360 account to manage real projects,
               task assignments, approvals, and time tracking — or launch Demo
               Mode with clearly labeled sample records.
@@ -766,14 +766,14 @@ export default function TasksAndProjectsPage() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-medium text-white hover:bg-purple-500"
+                className="rounded-lg bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 Sign In to Live Backend
               </button>
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-300 hover:bg-amber-500/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#C59653]/35 bg-[#C59653]/10 px-4 py-2 text-xs font-medium text-[#8C6429] hover:bg-[#C59653]/22"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Enter Demo Mode
               </button>
@@ -790,20 +790,20 @@ export default function TasksAndProjectsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
+            <h1 className="text-xl font-semibold tracking-tight text-[#352C28]">
               Tasks & Projects
             </h1>
             {isDemoMode ? (
-              <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+              <span className="rounded-md border border-[#C59653]/35 bg-[#C59653]/10 px-2 py-0.5 text-[11px] font-medium text-[#8C6429]">
                 DEMO MODE
               </span>
             ) : (
-              <span className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+              <span className="rounded-md border border-[#54856D]/35 bg-[#54856D]/10 px-2 py-0.5 text-[11px] font-medium text-[#3E6B55]">
                 LIVE DATABASE
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Assign deliverables, track project velocity, review submissions, and
             balance team workload.
           </p>
@@ -813,7 +813,7 @@ export default function TasksAndProjectsPage() {
           <button
             type="button"
             onClick={() => void handleExportCsv()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Download className="h-3.5 w-3.5" /> Export CSV
           </button>
@@ -825,7 +825,7 @@ export default function TasksAndProjectsPage() {
                   setEditingProject(null);
                   setProjectModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
               >
                 <Plus className="h-3.5 w-3.5" /> New Project
               </button>
@@ -836,7 +836,7 @@ export default function TasksAndProjectsPage() {
                   setEditingTaskDetail(null);
                   setTaskModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-purple-500"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <Plus className="h-3.5 w-3.5" /> Create Task
               </button>
@@ -846,7 +846,7 @@ export default function TasksAndProjectsPage() {
       </div>
 
       {isDemoMode && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-2.5 text-xs text-[#7A5722]">
           <span>
             Viewing simulated <strong>DEMO</strong> tasks, projects, and workload
             analytics. No live PostgreSQL records are shown here.
@@ -854,7 +854,7 @@ export default function TasksAndProjectsPage() {
           <button
             type="button"
             onClick={() => (authToken ? setDemoMode(false) : openAuthModal())}
-            className="rounded border border-amber-400/40 px-2.5 py-1 font-medium text-amber-200 hover:bg-amber-500/20"
+            className="rounded border border-amber-400/40 px-2.5 py-1 font-medium text-[#7A5722] hover:bg-[#C59653]/22"
           >
             {authToken ? "Switch to Live Data" : "Sign In for Live Data"}
           </button>
@@ -862,14 +862,14 @@ export default function TasksAndProjectsPage() {
       )}
 
       {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="rounded-xl border border-[#BB6666]/35 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#9E4949]">
           {error}
         </div>
       )}
 
       {/* 6 KPI Cards + Date Range Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-white p-1 text-xs">
           {(
             [
               { id: "today", label: "Today" },
@@ -884,8 +884,8 @@ export default function TasksAndProjectsPage() {
               onClick={() => setDateRange(f.id)}
               className={`rounded-md px-3 py-1 transition ${
                 dateRange === f.id
-                  ? "bg-purple-600 text-white"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#C99591] text-white"
+                  : "text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               {f.label}
@@ -899,14 +899,14 @@ export default function TasksAndProjectsPage() {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28]"
             />
-            <span className="text-zinc-500">to</span>
+            <span className="text-[#352C28]0">to</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28]"
             />
           </div>
         )}
@@ -918,37 +918,37 @@ export default function TasksAndProjectsPage() {
             label: "Total Tasks",
             value: analytics.total_tasks,
             icon: ListTodo,
-            accent: "text-zinc-100",
+            accent: "text-[#352C28]",
           },
           {
             label: "Pending Tasks",
             value: analytics.pending_tasks,
             icon: Clock,
-            accent: "text-zinc-300",
+            accent: "text-[#352C28]",
           },
           {
             label: "In Progress",
             value: analytics.in_progress_tasks,
             icon: PlayCircle,
-            accent: "text-purple-400",
+            accent: "text-[#B88B72]",
           },
           {
             label: "Completed Tasks",
             value: analytics.completed_tasks,
             icon: CheckCircle2,
-            accent: "text-emerald-400",
+            accent: "text-[#54856D]",
           },
           {
             label: "Overdue Tasks",
             value: analytics.overdue_tasks,
             icon: AlertTriangle,
-            accent: "text-rose-400",
+            accent: "text-[#BB6666]",
           },
           {
             label: "Awaiting Review",
             value: analytics.awaiting_review_tasks,
             icon: ClipboardCheck,
-            accent: "text-amber-400",
+            accent: "text-[#A87A35]",
           },
         ].map((kpi) => {
           const Icon = kpi.icon;
@@ -956,7 +956,7 @@ export default function TasksAndProjectsPage() {
             <Card key={kpi.label}>
               <div className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#776B63]">
                     {kpi.label}
                   </p>
                   <p className={`mt-1 text-2xl font-semibold ${kpi.accent}`}>
@@ -974,7 +974,7 @@ export default function TasksAndProjectsPage() {
       <TaskAnalyticsCharts analytics={analytics} />
 
       {/* Workspace Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] pb-2">
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: "tasks" as const, label: "All Tasks", icon: ListTodo },
@@ -993,8 +993,8 @@ export default function TasksAndProjectsPage() {
                 onClick={() => setTab(item.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   tab === item.id
-                    ? "bg-purple-600/20 text-purple-300 ring-1 ring-purple-500/40"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                    ? "bg-[#C99591]/20 text-[#8A614A] ring-1 ring-purple-500/40"
+                    : "text-[#776B63] hover:bg-[#E8D9C7]/55 hover:text-[#352C28]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -1005,14 +1005,14 @@ export default function TasksAndProjectsPage() {
         </div>
 
         {tab === "tasks" && (
-          <div className="flex overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 text-xs">
+          <div className="flex overflow-hidden rounded-lg border border-[#E9DED2] bg-white text-xs">
             <button
               type="button"
               onClick={() => setTaskView("table")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${
                 taskView === "table"
-                  ? "bg-purple-600 text-white"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#C99591] text-white"
+                  : "text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               <Table2 className="h-3.5 w-3.5" /> Table
@@ -1022,8 +1022,8 @@ export default function TasksAndProjectsPage() {
               onClick={() => setTaskView("kanban")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${
                 taskView === "kanban"
-                  ? "bg-purple-600 text-white"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#C99591] text-white"
+                  : "text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               <Kanban className="h-3.5 w-3.5" /> Kanban Board
@@ -1035,9 +1035,9 @@ export default function TasksAndProjectsPage() {
       {/* TAB 1: ALL TASKS (TABLE + KANBAN) */}
       {tab === "tasks" && (
         <div className="space-y-4">
-          <div className="grid gap-2.5 rounded-xl border border-zinc-800 bg-[#111114] p-3 md:grid-cols-6">
+          <div className="grid gap-2.5 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-3 md:grid-cols-6">
             <div className="relative md:col-span-2">
-              <Search className="absolute top-2.5 left-3 h-3.5 w-3.5 text-zinc-500" />
+              <Search className="absolute top-2.5 left-3 h-3.5 w-3.5 text-[#352C28]0" />
               <input
                 value={search}
                 onChange={(e) => {
@@ -1045,7 +1045,7 @@ export default function TasksAndProjectsPage() {
                   setPage(1);
                 }}
                 placeholder="Search title or TSK code..."
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-1.5 pr-3 pl-8 text-xs text-zinc-100"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white py-1.5 pr-3 pl-8 text-xs text-[#352C28]"
               />
             </div>
 
@@ -1055,7 +1055,7 @@ export default function TasksAndProjectsPage() {
                 setProjectFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Projects</option>
               {projects.map((p) => (
@@ -1071,7 +1071,7 @@ export default function TasksAndProjectsPage() {
                 setDepartmentFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -1087,7 +1087,7 @@ export default function TasksAndProjectsPage() {
                 setPriorityFilter(e.target.value as TaskPriority | "");
                 setPage(1);
               }}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Priorities</option>
               <option value="low">Low</option>
@@ -1102,7 +1102,7 @@ export default function TasksAndProjectsPage() {
                 setStatusFilter(e.target.value as TaskStatus | "");
                 setPage(1);
               }}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Statuses</option>
               <option value="to_do">To Do</option>
@@ -1121,7 +1121,7 @@ export default function TasksAndProjectsPage() {
                   setEmployeeFilter(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
               >
                 <option value="">All Employees</option>
                 {employees.map((emp) => (
@@ -1132,7 +1132,7 @@ export default function TasksAndProjectsPage() {
               </select>
             )}
 
-            <label className="flex items-center gap-2 px-2 text-xs text-zinc-300">
+            <label className="flex items-center gap-2 px-2 text-xs text-[#352C28]">
               <input
                 type="checkbox"
                 checked={overdueOnly}
@@ -1155,7 +1155,7 @@ export default function TasksAndProjectsPage() {
                 setSortBy(f);
                 setSortOrder(o);
               }}
-              className="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-lg border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="due_date:asc">Sort: Due Date (Soonest)</option>
               <option value="due_date:desc">Sort: Due Date (Latest)</option>
@@ -1166,7 +1166,7 @@ export default function TasksAndProjectsPage() {
 
           {loading ? (
             <Card>
-              <div className="py-10 text-center text-xs text-zinc-400">
+              <div className="py-10 text-center text-xs text-[#776B63]">
                 Loading tasks...
               </div>
             </Card>
@@ -1181,7 +1181,7 @@ export default function TasksAndProjectsPage() {
               <div className="p-0">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-zinc-800 bg-zinc-950/60 text-[11px] uppercase tracking-wider text-zinc-400">
+                    <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[11px] uppercase tracking-wider text-[#776B63]">
                       <tr>
                         <th className="px-4 py-3">Task ID</th>
                         <th className="px-4 py-3">Task Title</th>
@@ -1195,12 +1195,12 @@ export default function TasksAndProjectsPage() {
                         <th className="px-4 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-800/70">
+                    <tbody className="divide-y divide-[#E9DED2]">
                       {tasks.length === 0 ? (
                         <tr>
                           <td
                             colSpan={10}
-                            className="px-4 py-10 text-center text-zinc-500"
+                            className="px-4 py-10 text-center text-[#352C28]0"
                           >
                             No tasks match the active filters.
                           </td>
@@ -1209,12 +1209,12 @@ export default function TasksAndProjectsPage() {
                         tasks.map((t) => (
                           <tr
                             key={t.id}
-                            className="hover:bg-zinc-900/50"
+                            className="hover:bg-[#E8D9C7]/55/50"
                           >
-                            <td className="px-4 py-3 font-mono text-purple-300">
+                            <td className="px-4 py-3 font-mono text-[#8A614A]">
                               {t.task_code}
                               {t.is_demo && (
-                                <span className="ml-1.5 rounded bg-amber-500/15 px-1 py-0.5 text-[9px] text-amber-300">
+                                <span className="ml-1.5 rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] text-[#8C6429]">
                                   DEMO
                                 </span>
                               )}
@@ -1223,29 +1223,29 @@ export default function TasksAndProjectsPage() {
                               <button
                                 type="button"
                                 onClick={() => void openTaskDrawer(t)}
-                                className="text-left font-medium text-zinc-100 hover:text-purple-300"
+                                className="text-left font-medium text-[#352C28] hover:text-[#8A614A]"
                               >
                                 {t.title}
                               </button>
-                              <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-zinc-800">
+                              <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-[#E6D8CA]">
                                 <div
-                                  className="h-full rounded-full bg-emerald-500"
+                                  className="h-full rounded-full bg-[#54856D]"
                                   style={{ width: `${t.progress_percent}%` }}
                                 />
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-zinc-300">
+                            <td className="px-4 py-3 text-[#352C28]">
                               <Link
                                 href={`/tasks/projects/${t.project_id}`}
-                                className="hover:text-purple-300 hover:underline"
+                                className="hover:text-[#8A614A] hover:underline"
                               >
                                 {t.project_name}
                               </Link>
                             </td>
-                            <td className="px-4 py-3 text-zinc-300">
+                            <td className="px-4 py-3 text-[#352C28]">
                               {t.assigned_employee_name ?? "Unassigned"}
                             </td>
-                            <td className="px-4 py-3 text-zinc-400">
+                            <td className="px-4 py-3 text-[#776B63]">
                               {t.department_name ?? "—"}
                             </td>
                             <td
@@ -1264,19 +1264,19 @@ export default function TasksAndProjectsPage() {
                                 {t.status.replace("_", " ")}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-zinc-400">
+                            <td className="px-4 py-3 text-[#776B63]">
                               <div>{t.start_date}</div>
                               <div
                                 className={
                                   t.is_overdue && t.status !== "completed"
-                                    ? "font-medium text-rose-400"
-                                    : "text-zinc-500"
+                                    ? "font-medium text-[#BB6666]"
+                                    : "text-[#352C28]0"
                                 }
                               >
                                 Due: {t.due_date}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-zinc-300 tabular-nums">
+                            <td className="px-4 py-3 text-[#352C28] tabular-nums">
                               {t.estimated_hours}h / {fmtHours(t.actual_seconds)}
                             </td>
                             <td className="px-4 py-3 text-right">
@@ -1284,7 +1284,7 @@ export default function TasksAndProjectsPage() {
                                 <button
                                   type="button"
                                   onClick={() => void openTaskDrawer(t)}
-                                  className="rounded border border-zinc-700 px-2 py-1 text-[11px] text-zinc-200 hover:bg-zinc-800"
+                                  className="rounded border border-[#D5B9A9] px-2 py-1 text-[11px] text-[#352C28] hover:bg-[#E8D9C7]/75"
                                 >
                                   Open
                                 </button>
@@ -1302,7 +1302,7 @@ export default function TasksAndProjectsPage() {
                                         }
                                         setTaskModalOpen(true);
                                       }}
-                                      className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                                      className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#352C28]"
                                       title="Edit Task"
                                     >
                                       <Edit3 className="h-3.5 w-3.5" />
@@ -1316,7 +1316,7 @@ export default function TasksAndProjectsPage() {
                                           label: `${t.task_code}: ${t.title}`,
                                         })
                                       }
-                                      className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-rose-400"
+                                      className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#BB6666]"
                                       title="Archive Task"
                                     >
                                       <Archive className="h-3.5 w-3.5" />
@@ -1333,7 +1333,7 @@ export default function TasksAndProjectsPage() {
                 </div>
 
                 {showLive && liveTaskPages > 1 && (
-                  <div className="flex items-center justify-between border-t border-zinc-800 px-4 py-3 text-xs text-zinc-400">
+                  <div className="flex items-center justify-between border-t border-[#E9DED2] px-4 py-3 text-xs text-[#776B63]">
                     <span>
                       Page {page} of {liveTaskPages} ({liveTaskTotal} total tasks)
                     </span>
@@ -1342,7 +1342,7 @@ export default function TasksAndProjectsPage() {
                         type="button"
                         disabled={page <= 1}
                         onClick={() => setPage((p) => p - 1)}
-                        className="rounded border border-zinc-700 px-2.5 py-1 disabled:opacity-40"
+                        className="rounded border border-[#D5B9A9] px-2.5 py-1 disabled:opacity-40"
                       >
                         Prev
                       </button>
@@ -1350,7 +1350,7 @@ export default function TasksAndProjectsPage() {
                         type="button"
                         disabled={page >= liveTaskPages}
                         onClick={() => setPage((p) => p + 1)}
-                        className="rounded border border-zinc-700 px-2.5 py-1 disabled:opacity-40"
+                        className="rounded border border-[#D5B9A9] px-2.5 py-1 disabled:opacity-40"
                       >
                         Next
                       </button>
@@ -1372,37 +1372,37 @@ export default function TasksAndProjectsPage() {
                 title={p.name}
                 subtitle={`${p.code}${p.client_name ? ` · ${p.client_name}` : ""}`}
                 action={
-                  <span className="rounded border border-purple-500/40 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium uppercase text-purple-300">
+                  <span className="rounded border border-[#D5B9A9] bg-[#C99591]/12 px-2 py-0.5 text-[10px] font-medium uppercase text-[#8A614A]">
                     {p.status.replace("_", " ")}
                   </span>
                 }
               />
               <div className="space-y-3 p-5 text-xs">
-                <p className="line-clamp-2 text-zinc-400">
+                <p className="line-clamp-2 text-[#776B63]">
                   {p.description || "No project description provided."}
                 </p>
-                <div className="grid grid-cols-2 gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 p-2.5">
+                <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#E9DED2] bg-[#F5EFE6]/75 p-2.5">
                   <div>
-                    <span className="text-zinc-500">Manager:</span>{" "}
-                    <span className="text-zinc-200">
+                    <span className="text-[#352C28]0">Manager:</span>{" "}
+                    <span className="text-[#352C28]">
                       {p.project_manager_name ?? "Unassigned"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-zinc-500">Team:</span>{" "}
-                    <span className="text-zinc-200">{p.member_count} members</span>
+                    <span className="text-[#352C28]0">Team:</span>{" "}
+                    <span className="text-[#352C28]">{p.member_count} members</span>
                   </div>
                   <div>
-                    <span className="text-zinc-500">Tasks:</span>{" "}
-                    <span className="text-zinc-200">
+                    <span className="text-[#352C28]0">Tasks:</span>{" "}
+                    <span className="text-[#352C28]">
                       {p.completed_tasks}/{p.total_tasks} done
                     </span>
                   </div>
                   <div>
-                    <span className="text-zinc-500">Overdue:</span>{" "}
+                    <span className="text-[#352C28]0">Overdue:</span>{" "}
                     <span
                       className={
-                        p.overdue_tasks > 0 ? "text-rose-400" : "text-emerald-400"
+                        p.overdue_tasks > 0 ? "text-[#BB6666]" : "text-[#54856D]"
                       }
                     >
                       {p.overdue_tasks}
@@ -1411,22 +1411,22 @@ export default function TasksAndProjectsPage() {
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between text-[11px]">
-                    <span className="text-zinc-400">Progress</span>
-                    <span className="font-semibold text-emerald-400">
+                    <span className="text-[#776B63]">Progress</span>
+                    <span className="font-semibold text-[#54856D]">
                       {p.progress_percent}%
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E6D8CA]">
                     <div
-                      className="h-full rounded-full bg-emerald-500"
+                      className="h-full rounded-full bg-[#54856D]"
                       style={{ width: `${p.progress_percent}%` }}
                     />
                   </div>
                 </div>
-                <div className="flex items-center justify-between border-t border-zinc-800 pt-2">
+                <div className="flex items-center justify-between border-t border-[#E9DED2] pt-2">
                   <Link
                     href={`/tasks/projects/${p.id}`}
-                    className="font-medium text-purple-400 hover:underline"
+                    className="font-medium text-[#B88B72] hover:underline"
                   >
                     View Project Details &rarr;
                   </Link>
@@ -1438,7 +1438,7 @@ export default function TasksAndProjectsPage() {
                           setEditingProject(p);
                           setProjectModalOpen(true);
                         }}
-                        className="rounded border border-zinc-700 px-2 py-1 text-[11px] text-zinc-200 hover:bg-zinc-800"
+                        className="rounded border border-[#D5B9A9] px-2 py-1 text-[11px] text-[#352C28] hover:bg-[#E8D9C7]/75"
                       >
                         Edit
                       </button>
@@ -1452,7 +1452,7 @@ export default function TasksAndProjectsPage() {
                               label: `[${p.code}] ${p.name}`,
                             })
                           }
-                          className="rounded border border-zinc-700 px-2 py-1 text-[11px] text-rose-300 hover:bg-zinc-800"
+                          className="rounded border border-[#D5B9A9] px-2 py-1 text-[11px] text-[#9E4949] hover:bg-[#E8D9C7]/75"
                         >
                           Archive
                         </button>
@@ -1480,8 +1480,8 @@ export default function TasksAndProjectsPage() {
             ].map((s) => (
               <Card key={s.label}>
                 <div className="p-3">
-                  <p className="text-[11px] text-zinc-400">{s.label}</p>
-                  <p className="mt-1 text-xl font-semibold text-zinc-100">
+                  <p className="text-[11px] text-[#776B63]">{s.label}</p>
+                  <p className="mt-1 text-xl font-semibold text-[#352C28]">
                     {s.val}
                   </p>
                 </div>
@@ -1492,7 +1492,7 @@ export default function TasksAndProjectsPage() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {myTasksSummary.items.length === 0 ? (
               <Card className="md:col-span-2 lg:col-span-3">
-                <div className="py-10 text-center text-xs text-zinc-500">
+                <div className="py-10 text-center text-xs text-[#352C28]0">
                   No tasks currently assigned to your employee profile.
                 </div>
               </Card>
@@ -1501,7 +1501,7 @@ export default function TasksAndProjectsPage() {
                 <Card key={t.id}>
                   <div className="space-y-3 p-4">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-purple-300">
+                      <span className="font-mono text-[#8A614A]">
                         {t.task_code}
                       </span>
                       <span
@@ -1513,32 +1513,32 @@ export default function TasksAndProjectsPage() {
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-zinc-100">
+                      <h3 className="text-sm font-semibold text-[#352C28]">
                         {t.title}
                       </h3>
-                      <p className="text-xs text-zinc-400">{t.project_name}</p>
+                      <p className="text-xs text-[#776B63]">{t.project_name}</p>
                     </div>
-                    <div className="flex justify-between text-[11px] text-zinc-400">
+                    <div className="flex justify-between text-[11px] text-[#776B63]">
                       <span>Priority: {t.priority.toUpperCase()}</span>
                       <span
                         className={
                           t.is_overdue && t.status !== "completed"
-                            ? "text-rose-400"
+                            ? "text-[#BB6666]"
                             : ""
                         }
                       >
                         Due: {t.due_date}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between border-t border-zinc-800 pt-2">
-                      <span className="text-[11px] text-zinc-500">
+                    <div className="flex items-center justify-between border-t border-[#E9DED2] pt-2">
+                      <span className="text-[11px] text-[#352C28]0">
                         Est {t.estimated_hours}h · Logged{" "}
                         {fmtHours(t.actual_seconds)}
                       </span>
                       <button
                         type="button"
                         onClick={() => void openTaskDrawer(t)}
-                        className="rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-purple-500"
+                        className="rounded-lg bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B98283]"
                       >
                         Open Workspace
                       </button>
@@ -1575,7 +1575,7 @@ export default function TasksAndProjectsPage() {
           <div className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-zinc-800 bg-zinc-950/60 text-[11px] uppercase tracking-wider text-zinc-400">
+                <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[11px] uppercase tracking-wider text-[#776B63]">
                   <tr>
                     <th className="px-4 py-3">Employee</th>
                     <th className="px-4 py-3">Department</th>
@@ -1588,59 +1588,59 @@ export default function TasksAndProjectsPage() {
                     <th className="px-4 py-3">Capacity Flag</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {workloadItems.length === 0 ? (
                     <tr>
                       <td
                         colSpan={9}
-                        className="px-4 py-8 text-center text-zinc-500"
+                        className="px-4 py-8 text-center text-[#352C28]0"
                       >
                         No active employee assignments recorded.
                       </td>
                     </tr>
                   ) : (
                     workloadItems.map((w) => (
-                      <tr key={w.employee_id} className="hover:bg-zinc-900/50">
-                        <td className="px-4 py-3 font-medium text-zinc-100">
+                      <tr key={w.employee_id} className="hover:bg-[#E8D9C7]/55/50">
+                        <td className="px-4 py-3 font-medium text-[#352C28]">
                           {w.employee_name}{" "}
-                          <span className="ml-1 font-mono text-[10px] text-zinc-500">
+                          <span className="ml-1 font-mono text-[10px] text-[#352C28]0">
                             {w.employee_code}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-zinc-400">
+                        <td className="px-4 py-3 text-[#776B63]">
                           {w.department_name}
                         </td>
-                        <td className="px-4 py-3 text-purple-300">
+                        <td className="px-4 py-3 text-[#8A614A]">
                           {w.active_tasks}
                         </td>
-                        <td className="px-4 py-3 text-zinc-300">
+                        <td className="px-4 py-3 text-[#352C28]">
                           {w.pending_tasks}
                         </td>
                         <td
                           className={`px-4 py-3 font-medium ${
                             w.overdue_tasks > 0
-                              ? "text-rose-400"
-                              : "text-zinc-400"
+                              ? "text-[#BB6666]"
+                              : "text-[#776B63]"
                           }`}
                         >
                           {w.overdue_tasks}
                         </td>
-                        <td className="px-4 py-3 text-emerald-400">
+                        <td className="px-4 py-3 text-[#54856D]">
                           {w.completed_tasks}
                         </td>
-                        <td className="px-4 py-3 tabular-nums text-zinc-200">
+                        <td className="px-4 py-3 tabular-nums text-[#352C28]">
                           {w.estimated_hours.toFixed(1)}h
                         </td>
-                        <td className="px-4 py-3 tabular-nums text-zinc-400">
+                        <td className="px-4 py-3 tabular-nums text-[#776B63]">
                           {w.actual_hours.toFixed(1)}h
                         </td>
                         <td className="px-4 py-3">
                           {w.is_high_workload ? (
-                            <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+                            <span className="rounded border border-[#C59653]/35 bg-[#C59653]/10 px-2 py-0.5 text-[10px] font-medium text-[#8C6429]">
                               High Load
                             </span>
                           ) : (
-                            <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                            <span className="rounded border border-[#54856D]/30 bg-[#54856D]/10 px-2 py-0.5 text-[10px] font-medium text-[#3E6B55]">
                               Balanced
                             </span>
                           )}

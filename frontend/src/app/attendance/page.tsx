@@ -493,7 +493,7 @@ export default function AttendancePage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Attendance & Work Schedules
             </h1>
             <Badge
@@ -509,7 +509,7 @@ export default function AttendancePage() {
                   : "Backend Standby"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Track daily presence, late arrivals, overnight shift calculations,
             holidays, and approved leaves.
           </p>
@@ -518,31 +518,31 @@ export default function AttendancePage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/attendance/corrections"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Corrections
           </Link>
           <Link
             href="/attendance/settings"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Rules & Settings
           </Link>
           <Link
             href="/schedules"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Schedules & Shifts
           </Link>
           <Link
             href="/holidays"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Holidays
           </Link>
           <Link
             href="/leaves"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Leave Requests
           </Link>
@@ -551,7 +551,7 @@ export default function AttendancePage() {
               type="button"
               disabled={recalculating}
               onClick={() => void handleRecalculate()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-violet-500/40 bg-violet-500/15 px-3 py-2 text-xs font-medium text-violet-200 hover:bg-violet-500/25 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#D5B9A9] bg-[#C99591]/15 px-3 py-2 text-xs font-medium text-[#493A34] hover:bg-[#B98283]/25 disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${recalculating ? "animate-spin" : ""}`}
@@ -563,7 +563,7 @@ export default function AttendancePage() {
             type="button"
             disabled={!isDemoMode && !canUseLiveApi}
             onClick={() => void handleExportCsv()}
-            className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -573,17 +573,17 @@ export default function AttendancePage() {
 
       {/* Explicit Connection / Auth / Demo Mode Banner */}
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div className="text-xs">
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   {!backendOnline || !dbReady
                     ? "FastAPI / PostgreSQL Connection Required"
                     : "Admin Sign-In Required"}
                 </div>
-                <p className="mt-1 max-w-2xl text-zinc-400">
+                <p className="mt-1 max-w-2xl text-[#776B63]">
                   Connect to your FastAPI + PostgreSQL backend or explicitly
                   enable Demo Mode to inspect attendance metrics, trends, and
                   calendars.
@@ -596,7 +596,7 @@ export default function AttendancePage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In / Admin Setup</span>
@@ -605,7 +605,7 @@ export default function AttendancePage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
               >
                 Use Explicit Demo Mode
               </button>
@@ -615,7 +615,7 @@ export default function AttendancePage() {
       ) : null}
 
       {backendError && !isDemoMode ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-200">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           {backendError}
         </Card>
       ) : null}
@@ -641,8 +641,8 @@ export default function AttendancePage() {
               }}
               className={`rounded-md border px-3 py-1.5 font-medium transition-colors ${
                 datePreset === key
-                  ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                  : "border-[#E9DED2] bg-white text-[#776B63] hover:text-[#352C28]"
               }`}
             >
               {label}
@@ -659,9 +659,9 @@ export default function AttendancePage() {
                 setCustomStart(e.target.value);
                 setPage(1);
               }}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28]"
             />
-            <span className="text-zinc-500">to</span>
+            <span className="text-[#352C28]0">to</span>
             <input
               type="date"
               value={customEnd}
@@ -669,11 +669,11 @@ export default function AttendancePage() {
                 setCustomEnd(e.target.value);
                 setPage(1);
               }}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28]"
             />
           </div>
         ) : (
-          <span className="font-mono text-[11px] text-zinc-400">
+          <span className="font-mono text-[11px] text-[#776B63]">
             Range: {activeStart} → {activeEnd}
           </span>
         )}
@@ -682,22 +682,22 @@ export default function AttendancePage() {
       {/* 7 Phase 11 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Total Employees</span>
-            <Users className="h-4 w-4 text-zinc-400" />
+            <Users className="h-4 w-4 text-[#776B63]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeSummary?.total_employees ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">Active workforce</div>
+          <div className="mt-1 text-[11px] text-[#352C28]0">Active workforce</div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Present Today</span>
-            <UserCheck className="h-4 w-4 text-emerald-400" />
+            <UserCheck className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-emerald-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#54856D]">
             {activeSummary?.present_today ?? 0}
           </div>
           <div className="mt-1 text-[11px] text-emerald-500/80">
@@ -706,66 +706,66 @@ export default function AttendancePage() {
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Absent Today</span>
-            <UserX className="h-4 w-4 text-rose-400" />
+            <UserX className="h-4 w-4 text-[#BB6666]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-rose-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#BB6666]">
             {activeSummary?.absent_today ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             Post-shift unexcused
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Late Arrivals</span>
-            <Clock className="h-4 w-4 text-amber-400" />
+            <Clock className="h-4 w-4 text-[#A87A35]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-amber-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#A87A35]">
             {activeSummary?.late_arrivals ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             Beyond grace period
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>On Leave</span>
-            <CalendarOff className="h-4 w-4 text-violet-400" />
+            <CalendarOff className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-violet-300">
+          <div className="mt-2.5 text-2xl font-semibold text-[#8A614A]">
             {activeSummary?.on_leave ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             Approved leaves only
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Half Day</span>
-            <Clock className="h-4 w-4 text-amber-300" />
+            <Clock className="h-4 w-4 text-[#8C6429]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-amber-300">
+          <div className="mt-2.5 text-2xl font-semibold text-[#8C6429]">
             {activeSummary?.half_day ?? 0}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             Half-day threshold met
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Attendance %</span>
-            <CalendarCheck className="h-4 w-4 text-emerald-400" />
+            <CalendarCheck className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeSummary?.attendance_percentage ?? presentPct}%
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-[#352C28]0">
             Avg {activeSummary?.average_working_hours ?? 0}h / day
           </div>
         </Card>

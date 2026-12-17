@@ -106,34 +106,34 @@ export default function NotificationPreferencesPage() {
     <div className="mx-auto max-w-[1100px] space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
             Notification Preferences
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Configure in-app and email delivery channels, digest cadence, quiet hours,
             and event subscriptions. Mandatory security & policy notices remain locked.
           </p>
         </div>
         <Link
           href="/notifications"
-          className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
         >
           Back to Notifications
         </Link>
       </div>
 
       {!canUseLiveApi ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5 text-xs">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-zinc-200">
-              <WifiOff className="h-4 w-4 text-amber-400" />
+            <div className="flex items-center gap-2 text-[#352C28]">
+              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in to manage your notification preferences.</span>
             </div>
             {backendOnline && dbReady ? (
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-violet-600 px-3 py-1.5 font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>Sign In</span>
@@ -149,34 +149,34 @@ export default function NotificationPreferencesPage() {
               subtitle="Control how and when optional notifications reach you."
             />
             <div className="grid gap-4 p-5 text-xs sm:grid-cols-2">
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/60 p-3">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
                 <div>
-                  <div className="font-medium text-zinc-100">In-App & WebSocket</div>
-                  <div className="text-zinc-500">Bell notifications and real-time feed</div>
+                  <div className="font-medium text-[#352C28]">In-App & WebSocket</div>
+                  <div className="text-[#352C28]0">Bell notifications and real-time feed</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={inApp}
                   onChange={(e) => setInApp(e.target.checked)}
-                  className="h-4 w-4 accent-violet-500"
+                  className="h-4 w-4 accent-[#C99591]"
                 />
               </label>
 
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/60 p-3">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
                 <div>
-                  <div className="font-medium text-zinc-100">Email Notifications</div>
-                  <div className="text-zinc-500">Delivered via configured backend SMTP</div>
+                  <div className="font-medium text-[#352C28]">Email Notifications</div>
+                  <div className="text-[#352C28]0">Delivered via configured backend SMTP</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={emailEnabled}
                   onChange={(e) => setEmailEnabled(e.target.checked)}
-                  className="h-4 w-4 accent-violet-500"
+                  className="h-4 w-4 accent-[#C99591]"
                 />
               </label>
 
               <div>
-                <label className="mb-1 block text-zinc-300">Notification Frequency</label>
+                <label className="mb-1 block text-[#352C28]">Notification Frequency</label>
                 <select
                   value={frequency}
                   onChange={(e) =>
@@ -184,7 +184,7 @@ export default function NotificationPreferencesPage() {
                       e.target.value as "instant" | "hourly_digest" | "daily_digest"
                     )
                   }
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="instant">Instant Real-Time</option>
                   <option value="hourly_digest">Hourly Digest</option>
@@ -192,10 +192,10 @@ export default function NotificationPreferencesPage() {
                 </select>
               </div>
 
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/60 p-3">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
                 <div>
-                  <div className="font-medium text-zinc-100">Critical Alert Override</div>
-                  <div className="text-zinc-500">Deliver critical alerts even during quiet hours</div>
+                  <div className="font-medium text-[#352C28]">Critical Alert Override</div>
+                  <div className="text-[#352C28]0">Deliver critical alerts even during quiet hours</div>
                 </div>
                 <input
                   type="checkbox"
@@ -205,34 +205,34 @@ export default function NotificationPreferencesPage() {
                 />
               </label>
 
-              <div className="sm:col-span-2 rounded border border-zinc-800 bg-zinc-950/60 p-3">
+              <div className="sm:col-span-2 rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-zinc-100">Quiet Hours (UTC)</span>
+                  <span className="font-medium text-[#352C28]">Quiet Hours (UTC)</span>
                   <input
                     type="checkbox"
                     checked={quietEnabled}
                     onChange={(e) => setQuietEnabled(e.target.checked)}
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                 </div>
                 {quietEnabled ? (
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <div>
-                      <label className="mb-1 block text-zinc-400">Start (HH:MM)</label>
+                      <label className="mb-1 block text-[#776B63]">Start (HH:MM)</label>
                       <input
                         type="time"
                         value={quietStart}
                         onChange={(e) => setQuietStart(e.target.value)}
-                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-100"
+                        className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-zinc-400">End (HH:MM)</label>
+                      <label className="mb-1 block text-[#776B63]">End (HH:MM)</label>
                       <input
                         type="time"
                         value={quietEnd}
                         onChange={(e) => setQuietEnd(e.target.value)}
-                        className="w-full rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-zinc-100"
+                        className="w-full rounded border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#352C28]"
                       />
                     </div>
                   </div>
@@ -251,11 +251,11 @@ export default function NotificationPreferencesPage() {
                 (mCat) => (
                   <div
                     key={mCat}
-                    className="flex items-center justify-between rounded border border-violet-500/30 bg-violet-500/5 p-3"
+                    className="flex items-center justify-between rounded border border-[#D5B9A9] bg-[#C99591]/8 p-3"
                   >
                     <div className="flex items-center gap-2">
-                      <Lock className="h-3.5 w-3.5 text-violet-400" />
-                      <span className="capitalize text-zinc-100">
+                      <Lock className="h-3.5 w-3.5 text-[#B88B72]" />
+                      <span className="capitalize text-[#352C28]">
                         {mCat.replace(/_/g, " ")}
                       </span>
                     </div>
@@ -269,9 +269,9 @@ export default function NotificationPreferencesPage() {
                 return (
                   <label
                     key={code}
-                    className="flex cursor-pointer items-center justify-between rounded border border-zinc-800 bg-zinc-950/60 p-3"
+                    className="flex cursor-pointer items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3"
                   >
-                    <span className="text-zinc-200">{lbl}</span>
+                    <span className="text-[#352C28]">{lbl}</span>
                     <input
                       type="checkbox"
                       checked={enabledCat}
@@ -298,9 +298,9 @@ export default function NotificationPreferencesPage() {
                 {Object.entries(taskConfig).map(([k, val]) => (
                   <label
                     key={k}
-                    className="flex cursor-pointer items-center justify-between rounded border border-zinc-800 bg-zinc-950/60 p-2.5"
+                    className="flex cursor-pointer items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-2.5"
                   >
-                    <span className="capitalize text-zinc-200">
+                    <span className="capitalize text-[#352C28]">
                       {k.replace(/_/g, " ")}
                     </span>
                     <input
@@ -309,7 +309,7 @@ export default function NotificationPreferencesPage() {
                       onChange={() =>
                         setTaskConfig((prev) => ({ ...prev, [k]: !val }))
                       }
-                      className="h-4 w-4 accent-violet-500"
+                      className="h-4 w-4 accent-[#C99591]"
                     />
                   </label>
                 ))}
@@ -321,7 +321,7 @@ export default function NotificationPreferencesPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-4 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saving ? "Saving..." : "Save Preferences"}</span>

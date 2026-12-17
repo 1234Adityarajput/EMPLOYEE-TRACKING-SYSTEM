@@ -9,6 +9,7 @@ interface WorkforceActivityChartProps {
   timeframe: ActivityTimeframe;
   onTimeframeChange: (tf: ActivityTimeframe) => void;
   seriesByTimeframe: Record<ActivityTimeframe, WorkforceActivityPoint[]>;
+  badgeLabel?: string;
 }
 
 const TIMEFRAME_OPTIONS: { key: ActivityTimeframe; label: string }[] = [
@@ -21,6 +22,7 @@ export function WorkforceActivityChart({
   timeframe,
   onTimeframeChange,
   seriesByTimeframe,
+  badgeLabel = "DEMO DATA",
 }: WorkforceActivityChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [visibleSeries, setVisibleSeries] = useState({
@@ -80,8 +82,10 @@ export function WorkforceActivityChart({
         subtitle="Active, idle, and break headcount distribution across selected period."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="amber">DEMO DATA</Badge>
-            <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+            <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"}>
+              {badgeLabel}
+            </Badge>
+            <div className="inline-flex rounded-[9px] border border-[#E9DED2] bg-[#F5EFE6] p-0.5 text-xs">
               {TIMEFRAME_OPTIONS.map((opt) => (
                 <button
                   key={opt.key}
@@ -90,10 +94,10 @@ export function WorkforceActivityChart({
                     onTimeframeChange(opt.key);
                     setHoveredIdx(null);
                   }}
-                  className={`rounded px-2.5 py-1 font-medium transition-colors ${
+                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                     timeframe === opt.key
-                      ? "bg-violet-500/20 text-violet-200"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#C99591]/22 text-[#493A34]"
+                      : "text-[#776B63] hover:text-[#352C28]"
                   }`}
                 >
                   {opt.label}
@@ -113,13 +117,13 @@ export function WorkforceActivityChart({
               onClick={() =>
                 setVisibleSeries((s) => ({ ...s, active: !s.active }))
               }
-              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 transition-opacity ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-opacity ${
                 visibleSeries.active
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-500 opacity-60"
+                  ? "border-[#54856D]/35 bg-[#54856D]/12 text-[#3E6B55]"
+                  : "border-[#E9DED2] bg-white text-[#A59A91] opacity-65"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 rounded-full bg-[#54856D]" />
               <span>Active</span>
             </button>
 
@@ -128,42 +132,42 @@ export function WorkforceActivityChart({
               onClick={() =>
                 setVisibleSeries((s) => ({ ...s, onBreak: !s.onBreak }))
               }
-              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 transition-opacity ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-opacity ${
                 visibleSeries.onBreak
-                  ? "border-violet-500/30 bg-violet-500/10 text-violet-300"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-500 opacity-60"
+                  ? "border-[#C99591]/40 bg-[#C99591]/15 text-[#7A4B49]"
+                  : "border-[#E9DED2] bg-white text-[#A59A91] opacity-65"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-violet-400" />
+              <span className="h-2 w-2 rounded-full bg-[#C99591]" />
               <span>On Break</span>
             </button>
 
             <button
               type="button"
               onClick={() => setVisibleSeries((s) => ({ ...s, idle: !s.idle }))}
-              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 transition-opacity ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-opacity ${
                 visibleSeries.idle
-                  ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                  : "border-zinc-800 bg-zinc-950 text-zinc-500 opacity-60"
+                  ? "border-[#C59653]/35 bg-[#C59653]/12 text-[#8C6429]"
+                  : "border-[#E9DED2] bg-white text-[#A59A91] opacity-65"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span className="h-2 w-2 rounded-full bg-[#C59653]" />
               <span>Idle</span>
             </button>
           </div>
 
           {activePoint ? (
-            <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-300">
-              <span className="text-zinc-500">{activePoint.label}:</span>
-              <span className="text-emerald-400">{activePoint.active} active</span>
-              <span className="text-violet-400">{activePoint.onBreak} break</span>
-              <span className="text-amber-400">{activePoint.idle} idle</span>
+            <div className="flex items-center gap-3 font-mono text-[11px] text-[#352C28]">
+              <span className="text-[#776B63]">{activePoint.label}:</span>
+              <span className="text-[#54856D]">{activePoint.active} active</span>
+              <span className="text-[#B98283]">{activePoint.onBreak} break</span>
+              <span className="text-[#C59653]">{activePoint.idle} idle</span>
             </div>
           ) : null}
         </div>
 
         {/* SVG Chart */}
-        <div className="rounded-md border border-zinc-800/80 bg-[#09090b] p-2">
+        <div className="rounded-xl border border-[#E9DED2] bg-white p-2.5">
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="h-56 w-full select-none"
@@ -172,8 +176,8 @@ export function WorkforceActivityChart({
           >
             <defs>
               <linearGradient id="activeGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#54856D" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#54856D" stopOpacity="0.0" />
               </linearGradient>
             </defs>
 
@@ -187,7 +191,7 @@ export function WorkforceActivityChart({
                     x2={width - padR}
                     y1={y}
                     y2={y}
-                    stroke="#27272a"
+                    stroke="#E9DED2"
                     strokeDasharray="3 3"
                     strokeWidth="1"
                   />
@@ -195,7 +199,7 @@ export function WorkforceActivityChart({
                     x={padL - 8}
                     y={y + 3}
                     textAnchor="end"
-                    fill="#71717a"
+                    fill="#776B63"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -220,8 +224,8 @@ export function WorkforceActivityChart({
                 <path
                   d={buildPath((d) => d.active)}
                   fill="none"
-                  stroke="#10b981"
-                  strokeWidth="2.2"
+                  stroke="#54856D"
+                  strokeWidth="2.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -232,8 +236,8 @@ export function WorkforceActivityChart({
               <path
                 d={buildPath((d) => d.onBreak)}
                 fill="none"
-                stroke="#8b5cf6"
-                strokeWidth="2"
+                stroke="#C99591"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -243,8 +247,8 @@ export function WorkforceActivityChart({
               <path
                 d={buildPath((d) => d.idle)}
                 fill="none"
-                stroke="#f59e0b"
-                strokeWidth="1.8"
+                stroke="#C59653"
+                strokeWidth="1.9"
                 strokeDasharray="4 3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -267,7 +271,7 @@ export function WorkforceActivityChart({
                       x2={x}
                       y1={padT}
                       y2={padT + plotH}
-                      stroke="#52525b"
+                      stroke="#D5B9A9"
                       strokeWidth="1"
                     />
                   ) : null}
@@ -277,8 +281,8 @@ export function WorkforceActivityChart({
                       cx={activePt.x}
                       cy={activePt.y}
                       r={isHover ? 4.5 : 3}
-                      fill="#10b981"
-                      stroke="#09090b"
+                      fill="#54856D"
+                      stroke="#FAF7F2"
                       strokeWidth="1.5"
                     />
                   ) : null}
@@ -287,8 +291,8 @@ export function WorkforceActivityChart({
                       cx={breakPt.x}
                       cy={breakPt.y}
                       r={isHover ? 4.5 : 3}
-                      fill="#8b5cf6"
-                      stroke="#09090b"
+                      fill="#C99591"
+                      stroke="#FAF7F2"
                       strokeWidth="1.5"
                     />
                   ) : null}
@@ -297,8 +301,8 @@ export function WorkforceActivityChart({
                       cx={idlePt.x}
                       cy={idlePt.y}
                       r={isHover ? 4 : 2.8}
-                      fill="#f59e0b"
-                      stroke="#09090b"
+                      fill="#C59653"
+                      stroke="#FAF7F2"
                       strokeWidth="1.5"
                     />
                   ) : null}
@@ -307,7 +311,7 @@ export function WorkforceActivityChart({
                     x={x}
                     y={height - 8}
                     textAnchor="middle"
-                    fill={isHover ? "#e4e4e7" : "#71717a"}
+                    fill={isHover ? "#352C28" : "#776B63"}
                     fontSize="10"
                     fontFamily="monospace"
                   >

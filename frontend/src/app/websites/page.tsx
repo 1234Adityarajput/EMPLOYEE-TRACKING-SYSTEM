@@ -173,14 +173,14 @@ export default function WebsiteUsagePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-lg font-semibold text-zinc-100">
+            <h1 className="text-lg font-semibold text-[#352C28]">
               Website Domain Usage Monitoring
             </h1>
             <Badge variant={isDemoMode ? "amber" : "emerald"}>
               {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#776B63]">
             Domain-only analytics captured transparently during authorized work sessions.
           </p>
         </div>
@@ -188,23 +188,23 @@ export default function WebsiteUsagePage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/app-usage"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
-            <AppWindow className="h-3.5 w-3.5 text-violet-400" />
+            <AppWindow className="h-3.5 w-3.5 text-[#B88B72]" />
             Application Usage
           </Link>
           <button
             type="button"
             onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
             {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
           </button>
           <button
             type="button"
             onClick={() => void handleExportCsv()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -213,9 +213,9 @@ export default function WebsiteUsagePage() {
       </div>
 
       {/* Privacy Notice Banner */}
-      <Card className="border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
-        <div className="flex items-center gap-2.5 text-xs text-emerald-200">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+      <Card className="border-[#54856D]/25 bg-[#54856D]/8 px-4 py-3">
+        <div className="flex items-center gap-2.5 text-xs text-[#365D49]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[#54856D]" />
           <span>
             Privacy-Safe Domain Policy: Workforce360 records only domain hostnames and active browser time. Full URLs, query parameters, form contents, passwords, cookies, and private tabs are never collected.
           </span>
@@ -223,15 +223,15 @@ export default function WebsiteUsagePage() {
       </Card>
 
       {!isDemoMode && !authToken ? (
-        <Card className="border-violet-500/30 bg-violet-500/5 p-5">
+        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-zinc-300">
+            <p className="text-xs text-[#352C28]">
               Sign in as Admin/Manager to load live website domain telemetry or preview Demo Mode.
             </p>
             <button
               type="button"
               onClick={openAuthModal}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <KeyRound className="h-3.5 w-3.5" />
               Sign In
@@ -243,7 +243,7 @@ export default function WebsiteUsagePage() {
       {/* Filters */}
       <Card className="p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5">
+          <div className="flex rounded-md border border-[#E9DED2] bg-white p-0.5">
             {DATE_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -254,8 +254,8 @@ export default function WebsiteUsagePage() {
                 }}
                 className={`rounded px-2.5 py-1 text-[11px] font-medium ${
                   dateRange === opt.key
-                    ? "bg-violet-600 text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591] text-white"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 {opt.label}
@@ -270,20 +270,20 @@ export default function WebsiteUsagePage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200"
+                  className="rounded border border-[#E9DED2] bg-white px-2 py-1 text-xs text-[#352C28]"
                 />
               </div>
             ) : null}
             <select
               value={departmentId}
               onChange={(e) => setDepartmentId(e.target.value)}
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Departments</option>
               {effectiveDepartments.map((d) => (
@@ -297,7 +297,7 @@ export default function WebsiteUsagePage() {
               onChange={(e) =>
                 setClassificationFilter(e.target.value as UsageClassification | "")
               }
-              className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+              className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
             >
               <option value="">All Classifications</option>
               <option value="productive">Productive</option>
@@ -306,12 +306,12 @@ export default function WebsiteUsagePage() {
               <option value="unclassified">Unclassified</option>
             </select>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#352C28]0" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter domain..."
-                className="rounded-md border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-200"
+                className="rounded-md border border-[#E9DED2] bg-white py-1.5 pl-8 pr-3 text-xs text-[#352C28]"
               />
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function WebsiteUsagePage() {
       </Card>
 
       {error ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#9E4949]">
           {error}
         </Card>
       ) : null}
@@ -328,56 +328,56 @@ export default function WebsiteUsagePage() {
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Total Website Usage</span>
-                <Clock className="h-3.5 w-3.5 text-zinc-400" />
+                <Clock className="h-3.5 w-3.5 text-[#776B63]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-zinc-100">
+              <div className="mt-2 text-2xl font-semibold text-[#352C28]">
                 {fmtUsageDuration(activeSummary.total_website_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {activeSummary.total_domains_detected} domains tracked
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Productive Sites</span>
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-emerald-400">
+              <div className="mt-2 text-2xl font-semibold text-[#54856D]">
                 {fmtUsageDuration(activeSummary.productive_seconds)}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {activeSummary.productivity_percentage.toFixed(1)}% score
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Neutral Sites</span>
-                <MinusCircle className="h-3.5 w-3.5 text-violet-400" />
+                <MinusCircle className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-violet-300">
+              <div className="mt-2 text-2xl font-semibold text-[#8A614A]">
                 {fmtUsageDuration(activeSummary.neutral_seconds)}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Unproductive Sites</span>
-                <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                <XCircle className="h-3.5 w-3.5 text-[#BB6666]" />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-rose-400">
+              <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
                 {fmtUsageDuration(activeSummary.unproductive_seconds)}
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between text-[11px] text-[#776B63]">
                 <span>Most Visited Domain</span>
-                <Globe className="h-3.5 w-3.5 text-violet-400" />
+                <Globe className="h-3.5 w-3.5 text-[#B88B72]" />
               </div>
-              <div className="mt-2 truncate font-mono text-sm font-semibold text-zinc-100">
+              <div className="mt-2 truncate font-mono text-sm font-semibold text-[#352C28]">
                 {activeSummary.most_visited_domain ?? "None"}
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">
+              <div className="mt-1 text-[11px] text-[#352C28]0">
                 {fmtUsageDuration(activeSummary.most_visited_duration_seconds)}
               </div>
             </Card>
@@ -399,7 +399,7 @@ export default function WebsiteUsagePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-[#E9DED2] text-[11px] uppercase tracking-wider text-[#352C28]0">
                     <th className="py-2.5 pr-3">Domain</th>
                     <th className="py-2.5 pr-3">Browser</th>
                     <th className="py-2.5 pr-3">Classification</th>
@@ -409,45 +409,45 @@ export default function WebsiteUsagePage() {
                     <th className="py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/70">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-zinc-500">
+                      <td colSpan={7} className="py-8 text-center text-[#352C28]0">
                         Loading website domains...
                       </td>
                     </tr>
                   ) : activeItems.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-zinc-500">
+                      <td colSpan={7} className="py-8 text-center text-[#352C28]0">
                         No domain usage logged for the selected filters.
                       </td>
                     </tr>
                   ) : (
                     activeItems.map((site) => (
-                      <tr key={site.domain} className="hover:bg-zinc-900/50">
-                        <td className="py-2.5 pr-3 font-mono font-medium text-zinc-100">
+                      <tr key={site.domain} className="hover:bg-[#E8D9C7]/55/50">
+                        <td className="py-2.5 pr-3 font-mono font-medium text-[#352C28]">
                           {site.domain}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {site.browser_names.join(", ")}
                         </td>
                         <td className="py-2.5 pr-3">
                           <ClassificationBadge classification={site.classification} />
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-zinc-200">
+                        <td className="py-2.5 pr-3 font-mono text-[#352C28]">
                           {fmtUsageDuration(site.total_duration_seconds)}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-300">
+                        <td className="py-2.5 pr-3 text-[#352C28]">
                           {site.employee_count}
                         </td>
-                        <td className="py-2.5 pr-3 text-zinc-400">
+                        <td className="py-2.5 pr-3 text-[#776B63]">
                           {new Date(site.last_used_at).toLocaleString()}
                         </td>
                         <td className="py-2.5 text-right">
                           <button
                             type="button"
                             onClick={() => setClassifyDomain(site)}
-                            className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-violet-500/40 hover:text-violet-300"
+                            className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[11px] text-[#352C28] hover:border-[#D5B9A9] hover:text-[#493A34]"
                           >
                             Classify Domain
                           </button>
@@ -460,12 +460,12 @@ export default function WebsiteUsagePage() {
             </div>
 
             {!isDemoMode && totalPages > 1 ? (
-              <div className="mt-4 flex items-center justify-end gap-2 border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
                 <button
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
-                  className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -476,7 +476,7 @@ export default function WebsiteUsagePage() {
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
-                  className="rounded border border-zinc-800 px-2.5 py-1 disabled:opacity-40"
+                  className="rounded border border-[#E9DED2] px-2.5 py-1 disabled:opacity-40"
                 >
                   Next
                 </button>

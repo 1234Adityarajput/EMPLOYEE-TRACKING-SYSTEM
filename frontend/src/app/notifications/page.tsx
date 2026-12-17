@@ -266,7 +266,7 @@ export default function NotificationsDashboardPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Notifications & Real-Time Communication
             </h1>
             <Badge
@@ -290,7 +290,7 @@ export default function NotificationsDashboardPage() {
                   : "Sign-In Required"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Centralized notification KPIs, real-time analytics, email templates,
             and SMTP delivery history.
           </p>
@@ -299,19 +299,19 @@ export default function NotificationsDashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/alerts"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Alert Management
           </Link>
           <Link
             href="/notifications/history"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Notification History
           </Link>
           <Link
             href="/notifications/preferences"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Preferences
           </Link>
@@ -319,7 +319,7 @@ export default function NotificationsDashboardPage() {
             <button
               type="button"
               onClick={() => void handleMarkAllRead()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               <span>Mark All Read</span>
@@ -329,15 +329,15 @@ export default function NotificationsDashboardPage() {
       </div>
 
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   Connect to FastAPI + PostgreSQL for Live Notifications
                 </div>
-                <p className="mt-1 text-zinc-400">
+                <p className="mt-1 text-[#776B63]">
                   Real notifications, WebSocket streaming, and SMTP email delivery logs
                   require an authenticated session.
                 </p>
@@ -348,7 +348,7 @@ export default function NotificationsDashboardPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In</span>
@@ -357,7 +357,7 @@ export default function NotificationsDashboardPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 font-medium text-amber-200"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 font-medium text-[#7A5722]"
               >
                 Use Explicit Demo Mode
               </button>
@@ -369,67 +369,67 @@ export default function NotificationsDashboardPage() {
       {/* 6 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Total Notifications</span>
-            <Bell className="h-4 w-4 text-zinc-400" />
+            <Bell className="h-4 w-4 text-[#776B63]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2 text-2xl font-semibold text-[#352C28]">
             {isDemoMode ? appNotifs.length : (analytics?.total_notifications ?? 0)}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Unread</span>
-            <Bell className="h-4 w-4 text-violet-400" />
+            <Bell className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-violet-300">
+          <div className="mt-2 text-2xl font-semibold text-[#8A614A]">
             {isDemoMode
               ? appNotifs.filter((n) => !n.read).length
               : (analytics?.unread_notifications ?? 0)}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Critical Alerts</span>
-            <ShieldAlert className="h-4 w-4 text-rose-400" />
+            <ShieldAlert className="h-4 w-4 text-[#BB6666]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-rose-400">
+          <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
             {isDemoMode
               ? appNotifs.filter((n) => n.severity === "critical").length
               : (analytics?.critical_alerts ?? 0)}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Pending Alerts</span>
-            <AlertTriangle className="h-4 w-4 text-amber-400" />
+            <AlertTriangle className="h-4 w-4 text-[#A87A35]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-amber-400">
+          <div className="mt-2 text-2xl font-semibold text-[#A87A35]">
             {analytics?.pending_alerts ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Resolved Alerts</span>
-            <Check className="h-4 w-4 text-emerald-400" />
+            <Check className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-emerald-400">
+          <div className="mt-2 text-2xl font-semibold text-[#54856D]">
             {analytics?.resolved_alerts ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Delivered Today</span>
-            <Mail className="h-4 w-4 text-emerald-400" />
+            <Mail className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2 text-2xl font-semibold text-[#352C28]">
             {analytics?.notifications_delivered_today ?? 0}
           </div>
         </Card>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-3 text-xs">
+      <div className="flex flex-wrap gap-2 border-b border-[#E9DED2] pb-3 text-xs">
         {(
           [
             ["overview", "Dashboard & Inbox"],
@@ -443,8 +443,8 @@ export default function NotificationsDashboardPage() {
             onClick={() => setTab(k)}
             className={`rounded-md border px-3.5 py-2 font-medium ${
               tab === k
-                ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200"
+                ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                : "border-[#E9DED2] bg-white text-[#776B63] hover:text-[#352C28]"
             }`}
           >
             {lbl}
@@ -458,21 +458,21 @@ export default function NotificationsDashboardPage() {
           {analytics && !isDemoMode ? (
             <div className="grid gap-4 lg:grid-cols-3">
               <Card className="p-4 text-xs">
-                <div className="mb-3 font-semibold text-zinc-200">
+                <div className="mb-3 font-semibold text-[#352C28]">
                   Daily Notification & Alert Volume
                 </div>
                 <div className="space-y-1.5">
                   {analytics.daily_trends.slice(-7).map((pt) => (
                     <div key={pt.date} className="space-y-1">
-                      <div className="flex justify-between font-mono text-[11px] text-zinc-400">
+                      <div className="flex justify-between font-mono text-[11px] text-[#776B63]">
                         <span>{pt.label}</span>
                         <span>
                           {pt.notifications} notif · {pt.alerts} alerts
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-zinc-900">
+                      <div className="h-1.5 rounded-full bg-[#E8D9C7]/55">
                         <div
-                          className="h-full rounded-full bg-violet-500"
+                          className="h-full rounded-full bg-[#C99591]"
                           style={{
                             width: `${Math.min(100, (pt.notifications + pt.alerts) * 12)}%`,
                           }}
@@ -484,19 +484,19 @@ export default function NotificationsDashboardPage() {
               </Card>
 
               <Card className="p-4 text-xs">
-                <div className="mb-3 font-semibold text-zinc-200">
+                <div className="mb-3 font-semibold text-[#352C28]">
                   Severity & Department Breakdown
                 </div>
                 <div className="mb-3 grid grid-cols-3 gap-2 text-center">
                   {analytics.priority_distribution.map((p) => (
                     <div
                       key={p.priority}
-                      className="rounded border border-zinc-800 bg-zinc-950/60 p-2"
+                      className="rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-2"
                     >
-                      <div className="text-[10px] uppercase text-zinc-500">
+                      <div className="text-[10px] uppercase text-[#352C28]0">
                         {p.priority}
                       </div>
-                      <div className="mt-1 font-mono text-base font-semibold text-zinc-100">
+                      <div className="mt-1 font-mono text-base font-semibold text-[#352C28]">
                         {p.count}
                       </div>
                     </div>
@@ -506,17 +506,17 @@ export default function NotificationsDashboardPage() {
                   {analytics.department_distribution.slice(0, 4).map((d) => (
                     <div
                       key={d.department}
-                      className="flex justify-between rounded border border-zinc-800/70 bg-zinc-950/60 px-2.5 py-1"
+                      className="flex justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-2.5 py-1"
                     >
-                      <span className="text-zinc-300">{d.department}</span>
-                      <span className="font-mono text-amber-300">{d.count}</span>
+                      <span className="text-[#352C28]">{d.department}</span>
+                      <span className="font-mono text-[#8C6429]">{d.count}</span>
                     </div>
                   ))}
                 </div>
               </Card>
 
               <Card className="p-4 text-xs">
-                <div className="mb-3 font-semibold text-zinc-200">
+                <div className="mb-3 font-semibold text-[#352C28]">
                   Frequent Alert & Notification Types
                 </div>
                 <div className="space-y-1.5">
@@ -528,12 +528,12 @@ export default function NotificationsDashboardPage() {
                     .map((c) => (
                       <div
                         key={c.category}
-                        className="flex justify-between rounded border border-zinc-800/70 bg-zinc-950/60 px-2.5 py-1"
+                        className="flex justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-2.5 py-1"
                       >
-                        <span className="truncate text-zinc-300">
+                        <span className="truncate text-[#352C28]">
                           {c.category.replace(/_/g, " ")}
                         </span>
-                        <span className="font-mono text-emerald-400">{c.count}</span>
+                        <span className="font-mono text-[#54856D]">{c.count}</span>
                       </div>
                     ))}
                 </div>
@@ -547,14 +547,14 @@ export default function NotificationsDashboardPage() {
               title="Centralized Notification Feed"
               subtitle="Filter by timeframe, priority, category, department, employee, or read state."
             />
-            <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 text-xs">
               <select
                 value={dateRange}
                 onChange={(e) => {
                   setDateRange(e.target.value);
                   setPage(1);
                 }}
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="today">Today</option>
                 <option value="7d">Last 7 Days</option>
@@ -567,13 +567,13 @@ export default function NotificationsDashboardPage() {
                     type="date"
                     value={customStart}
                     onChange={(e) => setCustomStart(e.target.value)}
-                    className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2 text-zinc-200"
+                    className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2 text-[#352C28]"
                   />
                   <input
                     type="date"
                     value={customEnd}
                     onChange={(e) => setCustomEnd(e.target.value)}
-                    className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2 text-zinc-200"
+                    className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2 text-[#352C28]"
                   />
                 </>
               ) : null}
@@ -583,7 +583,7 @@ export default function NotificationsDashboardPage() {
                   setPriorityFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">All Priorities</option>
                 <option value="critical">Critical</option>
@@ -596,7 +596,7 @@ export default function NotificationsDashboardPage() {
                   setDeptFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">All Departments</option>
                 {depts.map((d) => (
@@ -611,7 +611,7 @@ export default function NotificationsDashboardPage() {
                   setEmpFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-8.5 max-w-[180px] rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 max-w-[180px] rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">All Employees</option>
                 {emps.map((emp) => (
@@ -626,7 +626,7 @@ export default function NotificationsDashboardPage() {
                   setReadFilter(e.target.value as "" | "true" | "false");
                   setPage(1);
                 }}
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">Read & Unread</option>
                 <option value="false">Unread Only</option>
@@ -637,13 +637,13 @@ export default function NotificationsDashboardPage() {
                 placeholder="Category code..."
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-8.5 w-36 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 w-36 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               />
             </div>
 
-            <div className="divide-y divide-zinc-800/60">
+            <div className="divide-y divide-[#E9DED2]">
               {loading ? (
-                <div className="p-8 text-center text-xs text-zinc-500">
+                <div className="p-8 text-center text-xs text-[#352C28]0">
                   Loading notifications...
                 </div>
               ) : isDemoMode ? (
@@ -651,18 +651,18 @@ export default function NotificationsDashboardPage() {
                   <div key={n.id} className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-zinc-100">{n.title}</span>
+                        <span className="font-semibold text-[#352C28]">{n.title}</span>
                         <Badge variant="amber">DEMO</Badge>
                       </div>
-                      <p className="mt-0.5 text-zinc-400">{n.description}</p>
+                      <p className="mt-0.5 text-[#776B63]">{n.description}</p>
                     </div>
-                    <Link href={n.targetHref} className="text-violet-400 hover:text-violet-300">
+                    <Link href={n.targetHref} className="text-[#B88B72] hover:text-[#493A34]">
                       Open →
                     </Link>
                   </div>
                 ))
               ) : liveNotifs.length === 0 ? (
-                <div className="p-8 text-center text-xs text-zinc-500">
+                <div className="p-8 text-center text-xs text-[#352C28]0">
                   No notifications match the selected filters.
                 </div>
               ) : (
@@ -670,12 +670,12 @@ export default function NotificationsDashboardPage() {
                   <div
                     key={n.id}
                     className={`flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-xs ${
-                      !n.is_read ? "bg-violet-500/5" : ""
+                      !n.is_read ? "bg-[#C99591]/8" : ""
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-zinc-100">{n.title}</span>
+                        <span className="font-semibold text-[#352C28]">{n.title}</span>
                         <Badge
                           variant={
                             n.priority === "critical"
@@ -691,8 +691,8 @@ export default function NotificationsDashboardPage() {
                         {n.is_mandatory ? <Badge variant="purple">MANDATORY</Badge> : null}
                         {!n.is_read ? <Badge variant="emerald">UNREAD</Badge> : null}
                       </div>
-                      <p className="text-zinc-400">{n.message}</p>
-                      <div className="font-mono text-[11px] text-zinc-500">
+                      <p className="text-[#776B63]">{n.message}</p>
+                      <div className="font-mono text-[11px] text-[#352C28]0">
                         {new Date(n.created_at).toLocaleString()} ·{" "}
                         {n.employee_name || n.recipient_email || "System"} ·{" "}
                         {n.department_name || "Organization"}
@@ -708,7 +708,7 @@ export default function NotificationsDashboardPage() {
                               void handleMarkRead(n.id);
                             }
                           }}
-                          className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-violet-300 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white px-2.5 py-1.5 text-[#8A614A] hover:bg-[#E8D9C7]/55"
                         >
                           Open
                         </Link>
@@ -717,7 +717,7 @@ export default function NotificationsDashboardPage() {
                         <button
                           type="button"
                           onClick={() => void handleMarkRead(n.id)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-emerald-400 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#54856D] hover:bg-[#E8D9C7]/55"
                           title="Mark Read"
                         >
                           <Check className="h-3.5 w-3.5" />
@@ -727,7 +727,7 @@ export default function NotificationsDashboardPage() {
                         <button
                           type="button"
                           onClick={() => void handleDelete(n.id)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#E8D9C7]/55"
                           title="Delete"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -740,7 +740,7 @@ export default function NotificationsDashboardPage() {
             </div>
 
             {!isDemoMode && total > 0 ? (
-              <div className="flex items-center justify-between border-t border-zinc-800 px-5 py-3 text-xs text-zinc-400">
+              <div className="flex items-center justify-between border-t border-[#E9DED2] px-5 py-3 text-xs text-[#776B63]">
                 <span>
                   {total} record(s) · Page {page} of {totalPages}
                 </span>
@@ -749,7 +749,7 @@ export default function NotificationsDashboardPage() {
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => p - 1)}
-                    className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+                    className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
                   >
                     Prev
                   </button>
@@ -757,7 +757,7 @@ export default function NotificationsDashboardPage() {
                     type="button"
                     disabled={page >= totalPages}
                     onClick={() => setPage((p) => p + 1)}
-                    className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 disabled:opacity-40"
+                    className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -772,7 +772,7 @@ export default function NotificationsDashboardPage() {
             title="HTML & Text Email Notification Templates"
             subtitle="Customize Workforce360 branded email templates for leave, attendance, task, and critical tracking events."
           />
-          <div className="divide-y divide-zinc-800/60">
+          <div className="divide-y divide-[#E9DED2]">
             {templates.map((t) => (
               <div
                 key={t.id}
@@ -780,14 +780,14 @@ export default function NotificationsDashboardPage() {
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-zinc-100">{t.name}</span>
+                    <span className="font-semibold text-[#352C28]">{t.name}</span>
                     <Badge variant="neutral">{t.code}</Badge>
                     <Badge variant={t.is_active ? "emerald" : "neutral"}>
                       {t.is_active ? "Active" : "Disabled"}
                     </Badge>
                     {t.is_mandatory ? <Badge variant="purple">Mandatory</Badge> : null}
                   </div>
-                  <div className="font-mono text-[11px] text-zinc-400">
+                  <div className="font-mono text-[11px] text-[#776B63]">
                     Subject: {t.subject_template}
                   </div>
                 </div>
@@ -801,7 +801,7 @@ export default function NotificationsDashboardPage() {
                       setTplText(t.text_body_template);
                       setTplActive(t.is_active);
                     }}
-                    className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-200 hover:bg-zinc-900"
+                    className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     <span>Edit Template</span>
@@ -819,19 +819,19 @@ export default function NotificationsDashboardPage() {
                 onSubmit={(e) => void handleSendTestEmail(e)}
                 className="flex flex-wrap items-center gap-3 text-xs"
               >
-                <span className="font-semibold text-zinc-200">Verify SMTP Delivery:</span>
+                <span className="font-semibold text-[#352C28]">Verify SMTP Delivery:</span>
                 <input
                   type="email"
                   required
                   placeholder="recipient@company.com"
                   value={testEmail}
                   onChange={(e) => setTestEmail(e.target.value)}
-                  className="h-9 w-72 rounded-md border border-zinc-800 bg-zinc-950 px-3 text-zinc-100"
+                  className="h-9 w-72 rounded-md border border-[#E9DED2] bg-white px-3 text-[#352C28]"
                 />
                 <button
                   type="submit"
                   disabled={sendingTest}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{sendingTest ? "Sending..." : "Send Test Email"}</span>
@@ -848,7 +848,7 @@ export default function NotificationsDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-5 py-3 font-medium">Channel</th>
                     <th className="px-4 py-3 font-medium">Recipient</th>
                     <th className="px-4 py-3 font-medium">Subject</th>
@@ -858,14 +858,14 @@ export default function NotificationsDashboardPage() {
                     <th className="px-5 py-3 text-right font-medium">Retry</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {deliveries.map((d) => (
-                    <tr key={d.id} className="hover:bg-zinc-900/40">
-                      <td className="px-5 py-3 uppercase text-zinc-300">{d.channel}</td>
-                      <td className="px-4 py-3 font-mono text-zinc-200">
+                    <tr key={d.id} className="hover:bg-[#E8D9C7]/45">
+                      <td className="px-5 py-3 uppercase text-[#352C28]">{d.channel}</td>
+                      <td className="px-4 py-3 font-mono text-[#352C28]">
                         {d.recipient_email || "—"}
                       </td>
-                      <td className="px-4 py-3 text-zinc-300">{d.subject || "—"}</td>
+                      <td className="px-4 py-3 text-[#352C28]">{d.subject || "—"}</td>
                       <td className="px-4 py-3">
                         <Badge
                           variant={
@@ -879,10 +879,10 @@ export default function NotificationsDashboardPage() {
                           {d.status}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-[#776B63]">
                         {d.attempt_count}/{d.max_attempts}
                       </td>
-                      <td className="max-w-xs truncate px-4 py-3 text-zinc-400">
+                      <td className="max-w-xs truncate px-4 py-3 text-[#776B63]">
                         {d.last_error || d.provider_response || "—"}
                       </td>
                       <td className="px-5 py-3 text-right">
@@ -892,7 +892,7 @@ export default function NotificationsDashboardPage() {
                           <button
                             type="button"
                             onClick={() => void handleRetryDelivery(d.id)}
-                            className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-zinc-950 px-2 py-1 text-zinc-200 hover:bg-zinc-900"
+                            className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-2 py-1 text-[#352C28] hover:bg-[#E8D9C7]/55"
                           >
                             <RefreshCw className="h-3 w-3" />
                             <span>Retry</span>
@@ -912,57 +912,57 @@ export default function NotificationsDashboardPage() {
 
       {/* Edit Template Modal */}
       {editingTpl ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-2xl rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-2xl rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] pb-3">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 Edit Template · {editingTpl.name}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingTpl(null)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <form onSubmit={(e) => void handleSaveTemplate(e)} className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-zinc-300">Subject Template</label>
+                <label className="mb-1 block text-[#352C28]">Subject Template</label>
                 <input
                   type="text"
                   required
                   value={tplSubj}
                   onChange={(e) => setTplSubj(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">HTML Body Template</label>
+                <label className="mb-1 block text-[#352C28]">HTML Body Template</label>
                 <textarea
                   rows={6}
                   required
                   value={tplHtml}
                   onChange={(e) => setTplHtml(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Plain Text Fallback</label>
+                <label className="mb-1 block text-[#352C28]">Plain Text Fallback</label>
                 <textarea
                   rows={3}
                   required
                   value={tplText}
                   onChange={(e) => setTplText(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28]"
                 />
               </div>
-              <label className="inline-flex items-center gap-2 text-zinc-300">
+              <label className="inline-flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={tplActive}
                   onChange={(e) => setTplActive(e.target.checked)}
-                  className="h-4 w-4 accent-violet-500"
+                  className="h-4 w-4 accent-[#C99591]"
                 />
                 <span>Template Active</span>
               </label>
@@ -970,14 +970,14 @@ export default function NotificationsDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setEditingTpl(null)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingTpl}
-                  className="rounded-md bg-violet-600 px-4 py-1.5 font-medium text-white"
+                  className="rounded-md bg-[#C99591] px-4 py-1.5 font-medium text-white"
                 >
                   {savingTpl ? "Saving..." : "Save Template"}
                 </button>

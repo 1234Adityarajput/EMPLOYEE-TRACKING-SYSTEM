@@ -195,10 +195,10 @@ export default function AlertRulesPage() {
     <div className="mx-auto max-w-[1440px] space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
             Alert Rules Configuration
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Configure operational alert thresholds, cooldowns, department scopes,
             and recipient routing roles. Idle and break thresholds remain separate.
           </p>
@@ -207,7 +207,7 @@ export default function AlertRulesPage() {
         <div className="flex gap-2">
           <Link
             href="/alerts"
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Back to Alerts
           </Link>
@@ -215,7 +215,7 @@ export default function AlertRulesPage() {
             <button
               type="button"
               onClick={openNew}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Create Alert Rule</span>
@@ -225,17 +225,17 @@ export default function AlertRulesPage() {
       </div>
 
       {!canUseLiveApi ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5 text-xs">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-zinc-200">
-              <WifiOff className="h-4 w-4 text-amber-400" />
+            <div className="flex items-center gap-2 text-[#352C28]">
+              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in with Admin permissions to configure operational alert rules.</span>
             </div>
             {backendOnline && dbReady ? (
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-violet-600 px-3 py-1.5 font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>Sign In</span>
@@ -253,7 +253,7 @@ export default function AlertRulesPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-5 py-3 font-medium">Rule Name</th>
                 <th className="px-4 py-3 font-medium">Category</th>
                 <th className="px-4 py-3 font-medium">Threshold</th>
@@ -265,24 +265,24 @@ export default function AlertRulesPage() {
                 <th className="px-5 py-3 text-right font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {loading ? (
                 <tr>
-                  <td colSpan={9} className="px-5 py-8 text-center text-zinc-500">
+                  <td colSpan={9} className="px-5 py-8 text-center text-[#352C28]0">
                     Loading alert rules...
                   </td>
                 </tr>
               ) : (
                 rules.map((r) => (
-                  <tr key={r.id} className="hover:bg-zinc-900/50">
+                  <tr key={r.id} className="hover:bg-[#E8D9C7]/55/50">
                     <td className="px-5 py-3">
-                      <div className="font-medium text-zinc-100">{r.name}</div>
-                      <div className="text-[11px] text-zinc-500">{r.trigger_condition}</div>
+                      <div className="font-medium text-[#352C28]">{r.name}</div>
+                      <div className="text-[11px] text-[#352C28]0">{r.trigger_condition}</div>
                     </td>
-                    <td className="px-4 py-3 capitalize text-zinc-300">
+                    <td className="px-4 py-3 capitalize text-[#352C28]">
                       {r.event_category.replace(/_/g, " ")}
                     </td>
-                    <td className="px-4 py-3 font-mono text-zinc-200">
+                    <td className="px-4 py-3 font-mono text-[#352C28]">
                       {r.threshold_value} {r.threshold_unit}
                     </td>
                     <td className="px-4 py-3">
@@ -298,13 +298,13 @@ export default function AlertRulesPage() {
                         {r.severity}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">
+                    <td className="px-4 py-3 text-[#352C28]">
                       {r.department_name || "Organization-Wide"}
                     </td>
-                    <td className="px-4 py-3 text-zinc-400">
+                    <td className="px-4 py-3 text-[#776B63]">
                       {r.recipient_roles.join(", ")}
                     </td>
-                    <td className="px-4 py-3 font-mono text-zinc-400">
+                    <td className="px-4 py-3 font-mono text-[#776B63]">
                       {r.cooldown_minutes}m
                     </td>
                     <td className="px-4 py-3">
@@ -318,7 +318,7 @@ export default function AlertRulesPage() {
                           <button
                             type="button"
                             onClick={() => void toggleRule(r)}
-                            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                             title={r.is_enabled ? "Deactivate Rule" : "Activate Rule"}
                           >
                             <Power className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export default function AlertRulesPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(r)}
-                            className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                            className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                             title="Edit Rule"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
@@ -335,7 +335,7 @@ export default function AlertRulesPage() {
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(r)}
-                              className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-zinc-900"
+                              className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#E8D9C7]/55"
                               title="Delete Custom Rule"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -356,39 +356,39 @@ export default function AlertRulesPage() {
 
       {/* Rule Modal */}
       {modalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-lg rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-lg rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] pb-3">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editing ? "Edit Alert Rule" : "Create Custom Alert Rule"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <form onSubmit={(e) => void handleSave(e)} className="mt-4 space-y-3">
               <div>
-                <label className="mb-1 block text-zinc-300">Rule Name *</label>
+                <label className="mb-1 block text-[#352C28]">Rule Name *</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Event Category</label>
+                  <label className="mb-1 block text-[#352C28]">Event Category</label>
                   <select
                     disabled={Boolean(editing)}
                     value={eventCat}
                     onChange={(e) => setEventCat(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 disabled:opacity-50"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] disabled:opacity-50"
                   >
                     {ALERT_EVENT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -398,11 +398,11 @@ export default function AlertRulesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Severity</label>
+                  <label className="mb-1 block text-[#352C28]">Severity</label>
                   <select
                     value={severity}
                     onChange={(e) => setSeverity(e.target.value as AlertSeverity12)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="info">Informational</option>
                     <option value="warning">Warning</option>
@@ -410,22 +410,22 @@ export default function AlertRulesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Threshold Value</label>
+                  <label className="mb-1 block text-[#352C28]">Threshold Value</label>
                   <input
                     type="number"
                     min={0}
                     step="0.5"
                     value={threshold}
                     onChange={(e) => setThreshold(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Unit</label>
+                  <label className="mb-1 block text-[#352C28]">Unit</label>
                   <select
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="minutes">Minutes</option>
                     <option value="seconds">Seconds</option>
@@ -433,11 +433,11 @@ export default function AlertRulesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Applicable Department</label>
+                  <label className="mb-1 block text-[#352C28]">Applicable Department</label>
                   <select
                     value={deptId}
                     onChange={(e) => setDeptId(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   >
                     <option value="">Organization-Wide</option>
                     {departments.map((d) => (
@@ -448,31 +448,31 @@ export default function AlertRulesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Cooldown (Minutes)</label>
+                  <label className="mb-1 block text-[#352C28]">Cooldown (Minutes)</label>
                   <input
                     type="number"
                     min={1}
                     value={cooldown}
                     onChange={(e) => setCooldown(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Trigger Condition Description *</label>
+                <label className="mb-1 block text-[#352C28]">Trigger Condition Description *</label>
                 <input
                   type="text"
                   required
                   value={condition}
                   onChange={(e) => setCondition(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Recipient Roles</label>
+                <label className="mb-1 block text-[#352C28]">Recipient Roles</label>
                 <div className="flex gap-4">
                   {(["admin", "manager", "employee"] as const).map((r) => (
-                    <label key={r} className="inline-flex items-center gap-1.5 text-zinc-300">
+                    <label key={r} className="inline-flex items-center gap-1.5 text-[#352C28]">
                       <input
                         type="checkbox"
                         checked={roles.includes(r)}
@@ -481,14 +481,14 @@ export default function AlertRulesPage() {
                             prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]
                           )
                         }
-                        className="h-4 w-4 accent-violet-500"
+                        className="h-4 w-4 accent-[#C99591]"
                       />
                       <span className="capitalize">{r}</span>
                     </label>
                   ))}
                 </div>
               </div>
-              <label className="inline-flex items-center gap-2 text-zinc-300">
+              <label className="inline-flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={enabled}
@@ -501,14 +501,14 @@ export default function AlertRulesPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-1.5 font-medium text-white"
+                  className="rounded-md bg-[#C99591] px-4 py-1.5 font-medium text-white"
                 >
                   {saving ? "Saving..." : "Save Rule"}
                 </button>

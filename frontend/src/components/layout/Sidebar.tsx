@@ -2,8 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  ChevronDown,
+  ChevronRight,
+  LogIn,
+  PanelLeftClose,
+  PanelLeftOpen,
+  X,
+} from "lucide-react";
 import { SIDEBAR_NAV_ITEMS, type NavItem } from "@/lib/navigation";
+import { useSystemTelemetry } from "@/components/layout/AppShell";
 
 interface SidebarProps {
   open: boolean;
@@ -13,10 +22,10 @@ interface SidebarProps {
 }
 
 const SECTION_LABELS: Record<NavItem["section"], string> = {
-  operations: "Workforce Ops",
-  analytics: "Telemetry & Delivery",
-  system: "Administration",
-  foundation: "Platform Foundation",
+  operations: "Workforce Operations",
+  analytics: "Productivity & Reports",
+  system: "Administration & Policy",
+  foundation: "Platform & Agent Bridge",
 };
 
 const SECTION_ORDER: NavItem["section"][] = [
@@ -33,39 +42,69 @@ export function Sidebar({
   onToggleCollapse,
 }: SidebarProps) {
   const pathname = usePathname();
+  const { currentUser, isDemoMode, openAuthModal } = useSystemTelemetry();
+
+  const groupedSections = useMemo(
+    () =>
+      SECTION_ORDER.map((section) => ({
+        section,
+        label: SECTION_LABELS[section],
+        items: SIDEBAR_NAV_ITEMS.filter((item) => item.section === section),
+      })),
+    []
+  );
+
+  const [collapsedSections, setCollapsedSections] = useState<
+    Record<string, boolean>
+  >({});
+
+  const toggleSection = (section: NavItem["section"]) => {
+    setCollapsedSections((prev) => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
+
+  const userInitials = currentUser?.full_name
+    ? currentUser.full_name
+        .split(" ")
+        .map((part) => part[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase()
+    : "AD";
 
   return (
     <>
       {open ? (
         <div
-          className="fixed inset-0 z-30 bg-black/65 backdrop-blur-[1px] lg:hidden"
           onClick={onClose}
+          className="fixed inset-0 z-30 bg-[#352C28]/45 backdrop-blur-[2px] lg:hidden"
         />
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-zinc-800/90 bg-[#0b0b0e] transition-all duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#5C4941] bg-[#493A34] text-[#FAF7F2] transition-all duration-200 lg:static lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
-        } ${collapsed ? "lg:w-[70px]" : "w-64"}`}
+        } ${collapsed ? "lg:w-[76px]" : "lg:w-[264px]"} w-[264px]`}
       >
         {/* Brand Header */}
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-800/90 px-3.5">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#5C4941] px-4">
           <Link
             href="/"
             onClick={onClose}
-            className="flex min-w-0 items-center gap-2.5"
-            title="Workforce360"
+            className="flex min-w-0 items-center gap-3"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-violet-500/40 bg-violet-500/15 text-xs font-bold tracking-tight text-violet-300">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#B88B72]/50 bg-[#5A4840] text-xs font-bold tracking-tight text-[#F5EFE6] shadow-sm">
               W3
             </div>
             {!collapsed ? (
               <div className="truncate">
-                <div className="text-sm font-semibold tracking-tight text-zinc-100">
+                <div className="font-heading text-sm font-semibold tracking-tight text-[#FAF7F2]">
                   Workforce360
                 </div>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                  Enterprise WFH Ops
+                <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#D5B9A9]">
+                  Champagne Royale
                 </div>
               </div>
             ) : null}
@@ -74,9 +113,8 @@ export function Sidebar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-200 lg:inline-flex"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="hidden rounded-lg p-1.5 text-[#D5B9A9] transition-colors hover:bg-[#5A4840] hover:text-[#FAF7F2] lg:inline-flex"
           >
             {collapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -88,92 +126,167 @@ export function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 lg:hidden"
-            aria-label="Close navigation"
+            aria-label="Close navigation menu"
+            className="rounded-lg p-1.5 text-[#D5B9A9] hover:bg-[#5A4840] hover:text-[#FAF7F2] lg:hidden"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Navigation Sections */}
-        <div className="flex-1 space-y-4 overflow-y-auto px-2.5 py-3.5">
-          {SECTION_ORDER.map((section) => {
-            const items = SIDEBAR_NAV_ITEMS.filter(
-              (item) => item.section === section
-            );
+        <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
+          {groupedSections.map((group) => {
+            const hasActiveChild = group.items.some((item) => {
+              if (item.href === "/") return pathname === "/";
+              const hasMoreSpecificMatch = SIDEBAR_NAV_ITEMS.some(
+                (other) =>
+                  other.href !== item.href &&
+                  other.href.startsWith(`${item.href}/`) &&
+                  (pathname === other.href || pathname.startsWith(`${other.href}/`))
+              );
+              return (
+                pathname === item.href ||
+                (pathname.startsWith(`${item.href}/`) && !hasMoreSpecificMatch)
+              );
+            });
+
+            const isGroupCollapsed =
+              !collapsed && Boolean(collapsedSections[group.section]) && !hasActiveChild;
+
             return (
-              <div key={section}>
+              <div key={group.section}>
                 {!collapsed ? (
-                  <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                    {SECTION_LABELS[section]}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(group.section)}
+                    className="mb-1.5 flex w-full items-center justify-between px-2.5 py-1 text-left text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D5B9A9]/80 transition-colors hover:text-[#FAF7F2]"
+                  >
+                    <span>{group.label}</span>
+                    {isGroupCollapsed ? (
+                      <ChevronRight className="h-3 w-3 opacity-70" />
+                    ) : (
+                      <ChevronDown className="h-3 w-3 opacity-70" />
+                    )}
+                  </button>
                 ) : (
-                  <div className="mx-2 my-1.5 h-px bg-zinc-800/80" />
+                  <div className="mx-2 my-2 h-px bg-[#5C4941]" />
                 )}
 
-                <nav className="space-y-0.5">
-                  {items.map((item) => {
-                    const Icon = item.icon;
-                    const bestHref =
-                      SIDEBAR_NAV_ITEMS.filter((nav) =>
-                        nav.href === "/"
+                {!isGroupCollapsed ? (
+                  <nav className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const hasMoreSpecificMatch = SIDEBAR_NAV_ITEMS.some(
+                        (other) =>
+                          other.href !== item.href &&
+                          other.href.startsWith(`${item.href}/`) &&
+                          (pathname === other.href ||
+                            pathname.startsWith(`${other.href}/`))
+                      );
+                      const isActive =
+                        item.href === "/"
                           ? pathname === "/"
-                          : pathname === nav.href || pathname.startsWith(`${nav.href}/`)
-                      ).sort((a, b) => b.href.length - a.href.length)[0]?.href ?? "/";
-                    const isActive = item.href === bestHref;
+                          : pathname === item.href ||
+                            (pathname.startsWith(`${item.href}/`) &&
+                              !hasMoreSpecificMatch);
 
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={onClose}
-                        title={collapsed ? item.label : undefined}
-                        className={`group relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
-                          collapsed ? "justify-center px-0" : ""
-                        } ${
-                          isActive
-                            ? "border border-violet-500/30 bg-violet-500/10 text-zinc-100"
-                            : "border border-transparent text-zinc-400 hover:bg-zinc-900/90 hover:text-zinc-200"
-                        }`}
-                      >
-                        {isActive && !collapsed ? (
-                          <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-violet-400" />
-                        ) : null}
-                        <Icon
-                          className={`h-4 w-4 shrink-0 transition-colors ${
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={onClose}
+                          title={collapsed ? item.label : undefined}
+                          className={`group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-all ${
                             isActive
-                              ? "text-violet-400"
-                              : "text-zinc-500 group-hover:text-zinc-300"
-                          }`}
-                        />
-                        {!collapsed ? (
-                          <span className="truncate">{item.label}</span>
-                        ) : null}
-                      </Link>
-                    );
-                  })}
-                </nav>
+                              ? "border border-[#B88B72]/45 bg-[#5A4840] text-[#FAF7F2] shadow-xs"
+                              : "border border-transparent text-[#E8D9C7]/85 hover:bg-[#5A4840]/60 hover:text-[#FAF7F2]"
+                          } ${collapsed ? "justify-center px-2" : ""}`}
+                        >
+                          {isActive ? (
+                            <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-[#B88B72]" />
+                          ) : null}
+                          <Icon
+                            className={`h-4 w-4 shrink-0 transition-colors ${
+                              isActive
+                                ? "text-[#B88B72]"
+                                : "text-[#D5B9A9]/80 group-hover:text-[#C99591]"
+                            }`}
+                          />
+                          {!collapsed ? (
+                            <span className="truncate">{item.label}</span>
+                          ) : null}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                ) : null}
               </div>
             );
           })}
         </div>
 
-        {/* Footer Version Badge */}
-        {!collapsed ? (
-          <div className="shrink-0 border-t border-zinc-800/80 p-3">
-            <div className="rounded-md border border-zinc-800/90 bg-zinc-950/90 px-3 py-2.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-medium text-zinc-300">Admin Console</span>
-                <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                  Phase 2
+        {/* User Profile & Platform Footer */}
+        <div className="shrink-0 border-t border-[#5C4941] p-3">
+          {!collapsed ? (
+            <div className="rounded-xl border border-[#5C4941] bg-[#3E302B] p-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B88B72]/50 bg-[#5A4840] text-[11px] font-semibold text-[#FAF7F2]">
+                  {userInitials}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-semibold text-[#FAF7F2]">
+                    {currentUser ? currentUser.full_name : "Executive Console"}
+                  </div>
+                  <div className="truncate text-[10px] text-[#D5B9A9]">
+                    {currentUser
+                      ? `${currentUser.role.replace(/_/g, " ")}`
+                      : isDemoMode
+                        ? "Demo Preview Session"
+                        : "Authentication Required"}
+                  </div>
+                </div>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${
+                    currentUser
+                      ? "bg-[#54856D]/25 text-[#CFE3D7] border border-[#54856D]/45"
+                      : "bg-[#C99591]/20 text-[#F5EFE6] border border-[#C99591]/35"
+                  }`}
+                >
+                  {currentUser ? "Live" : "Guest"}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] leading-snug text-zinc-500">
-                FastAPI foundation connected · Demo workforce telemetry active.
-              </p>
+
+              {!currentUser ? (
+                <button
+                  type="button"
+                  onClick={openAuthModal}
+                  className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#C99591] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#B98283]"
+                >
+                  <LogIn className="h-3.5 w-3.5" />
+                  <span>Sign In to Backend</span>
+                </button>
+              ) : (
+                <div className="mt-2 flex items-center justify-between border-t border-[#5C4941] pt-2 text-[10px] text-[#D5B9A9]">
+                  <span>Enterprise Suite v1.0</span>
+                  <span className="font-mono text-[#B88B72]">TLS + JWT</span>
+                </div>
+              )}
             </div>
-          </div>
-        ) : null}
+          ) : (
+            <button
+              type="button"
+              onClick={currentUser ? undefined : openAuthModal}
+              title={
+                currentUser
+                  ? `${currentUser.full_name} (${currentUser.role})`
+                  : "Sign In to Backend"
+              }
+              className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-[#B88B72]/50 bg-[#5A4840] text-xs font-semibold text-[#FAF7F2]"
+            >
+              {userInitials}
+            </button>
+          )}
+        </div>
       </aside>
     </>
   );

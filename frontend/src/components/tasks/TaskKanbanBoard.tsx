@@ -9,7 +9,7 @@ const KANBAN_COLUMNS: Array<{
   label: string;
   accent: string;
 }> = [
-  { key: "to_do", label: "To Do", accent: "border-zinc-700" },
+  { key: "to_do", label: "To Do", accent: "border-[#D5B9A9]" },
   { key: "in_progress", label: "In Progress", accent: "border-purple-500/60" },
   { key: "blocked", label: "Blocked", accent: "border-rose-500/60" },
   { key: "submitted", label: "Submitted", accent: "border-amber-500/60" },
@@ -18,10 +18,10 @@ const KANBAN_COLUMNS: Array<{
 ];
 
 const PRIORITY_STYLE: Record<string, string> = {
-  critical: "border-rose-500/40 bg-rose-500/15 text-rose-300",
-  high: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-  medium: "border-purple-500/40 bg-purple-500/15 text-purple-300",
-  low: "border-zinc-700 bg-zinc-800 text-zinc-300",
+  critical: "border-[#BB6666]/35 bg-[#BB6666]/14 text-[#9E4949]",
+  high: "border-[#C59653]/35 bg-[#C59653]/14 text-[#8C6429]",
+  medium: "border-[#D5B9A9] bg-[#C99591]/15 text-[#8A614A]",
+  low: "border-[#D5B9A9] bg-[#E6D8CA] text-[#352C28]",
 };
 
 interface TaskKanbanBoardProps {
@@ -61,24 +61,24 @@ export function TaskKanbanBoard({
               }
               setDraggedTaskId(null);
             }}
-            className={`flex min-h-[380px] min-w-[220px] flex-col rounded-xl border bg-[#111114] p-3 transition-colors ${
+            className={`flex min-h-[380px] min-w-[220px] flex-col rounded-xl border bg-[#FAF7F2] p-3 transition-colors ${
               isOver
                 ? "border-purple-500 bg-purple-950/20"
                 : `${col.accent}`
             }`}
           >
-            <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2">
-              <span className="text-xs font-semibold text-zinc-200">
+            <div className="mb-3 flex items-center justify-between border-b border-[#E9DED2] pb-2">
+              <span className="text-xs font-semibold text-[#352C28]">
                 {col.label}
               </span>
-              <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
+              <span className="rounded-full bg-[#E6D8CA] px-2 py-0.5 text-[11px] font-medium text-[#352C28]">
                 {colTasks.length}
               </span>
             </div>
 
             <div className="flex-1 space-y-2.5">
               {colTasks.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-zinc-800 px-3 py-6 text-center text-[11px] text-zinc-600">
+                <div className="rounded-lg border border-dashed border-[#E9DED2] px-3 py-6 text-center text-[11px] text-[#A59A91]">
                   Drop task here
                 </div>
               ) : (
@@ -95,10 +95,10 @@ export function TaskKanbanBoard({
                       setDragOverCol(null);
                     }}
                     onClick={() => onOpenTask(task)}
-                    className="cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950/90 p-3 transition hover:border-purple-500/50"
+                    className="cursor-pointer rounded-lg border border-[#E9DED2] bg-white p-3 transition hover:border-purple-500/50"
                   >
                     <div className="mb-1.5 flex items-center justify-between gap-1">
-                      <span className="font-mono text-[10px] text-zinc-400">
+                      <span className="font-mono text-[10px] text-[#776B63]">
                         {task.task_code}
                       </span>
                       <span
@@ -109,29 +109,29 @@ export function TaskKanbanBoard({
                         {task.priority}
                       </span>
                     </div>
-                    <p className="line-clamp-2 text-xs font-medium text-zinc-100">
+                    <p className="line-clamp-2 text-xs font-medium text-[#352C28]">
                       {task.title}
                     </p>
-                    <p className="mt-1 truncate text-[11px] text-zinc-500">
+                    <p className="mt-1 truncate text-[11px] text-[#352C28]0">
                       {task.project_name}
                     </p>
 
-                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E6D8CA]">
                       <div
-                        className="h-full rounded-full bg-emerald-500"
+                        className="h-full rounded-full bg-[#54856D]"
                         style={{ width: `${task.progress_percent}%` }}
                       />
                     </div>
 
                     <div className="mt-2.5 flex items-center justify-between text-[11px]">
-                      <span className="truncate text-zinc-400">
+                      <span className="truncate text-[#776B63]">
                         {task.assigned_employee_name ?? "Unassigned"}
                       </span>
                       <span
                         className={`flex items-center gap-1 ${
                           task.is_overdue && task.status !== "completed"
-                            ? "text-rose-400"
-                            : "text-zinc-500"
+                            ? "text-[#BB6666]"
+                            : "text-[#352C28]0"
                         }`}
                       >
                         {task.is_overdue && task.status !== "completed" ? (

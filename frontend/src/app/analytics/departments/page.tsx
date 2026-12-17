@@ -95,14 +95,14 @@ export default function DepartmentAnalyticsPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
             <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect permitted department analytics.
           </span>
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In
           </button>
@@ -124,7 +124,7 @@ export default function DepartmentAnalyticsPage() {
       />
 
       {error ? (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div className="rounded-lg border border-[#BB6666]/30 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#8C3B3B]">
           {error}
         </div>
       ) : null}
@@ -139,7 +139,7 @@ export default function DepartmentAnalyticsPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+              <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                 <th className="px-4 py-3 font-medium">Department</th>
                 <th className="px-3 py-3 font-medium">Employees</th>
                 <th className="px-3 py-3 font-medium">Total Working</th>
@@ -152,10 +152,10 @@ export default function DepartmentAnalyticsPage() {
                 <th className="px-4 py-3 font-medium">Attendance</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-[#E9DED2]">
               {data.items.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-5 py-8 text-center text-zinc-500">
+                  <td colSpan={10} className="px-5 py-8 text-center text-[#352C28]0">
                     No departments accessible for your account.
                   </td>
                 </tr>
@@ -167,28 +167,28 @@ export default function DepartmentAnalyticsPage() {
                       key={d.department_id}
                       onClick={() => showLive && setSelectedDeptId(d.department_id)}
                       className={`cursor-pointer transition-colors ${
-                        selected ? "bg-violet-500/10" : "hover:bg-zinc-900/60"
+                        selected ? "bg-[#C99591]/12" : "hover:bg-[#E8D9C7]/55"
                       }`}
                     >
-                      <td className="px-4 py-3 font-medium text-zinc-100">
+                      <td className="px-4 py-3 font-medium text-[#352C28]">
                         <div className="flex items-center gap-1.5">
                           <span>{d.department_name}</span>
-                          {showLive ? <ChevronRight className="h-3.5 w-3.5 text-zinc-500" /> : null}
+                          {showLive ? <ChevronRight className="h-3.5 w-3.5 text-[#352C28]0" /> : null}
                         </div>
                       </td>
-                      <td className="px-3 py-3 font-mono text-zinc-300">{d.employee_count}</td>
-                      <td className="px-3 py-3 font-mono text-zinc-100">{d.total_working_hours}h</td>
-                      <td className="px-3 py-3 font-mono text-zinc-300">{d.avg_working_hours}h</td>
-                      <td className="px-3 py-3 font-mono text-emerald-400">{d.active_hours}h</td>
-                      <td className="px-3 py-3 font-mono text-amber-300">{d.idle_hours}h</td>
-                      <td className="px-3 py-3 font-mono text-violet-300">{d.break_hours}h</td>
-                      <td className="px-3 py-3 font-mono text-emerald-300">
+                      <td className="px-3 py-3 font-mono text-[#352C28]">{d.employee_count}</td>
+                      <td className="px-3 py-3 font-mono text-[#352C28]">{d.total_working_hours}h</td>
+                      <td className="px-3 py-3 font-mono text-[#352C28]">{d.avg_working_hours}h</td>
+                      <td className="px-3 py-3 font-mono text-[#54856D]">{d.active_hours}h</td>
+                      <td className="px-3 py-3 font-mono text-[#8C6429]">{d.idle_hours}h</td>
+                      <td className="px-3 py-3 font-mono text-[#8A614A]">{d.break_hours}h</td>
+                      <td className="px-3 py-3 font-mono text-[#3E6B55]">
                         {d.productivity_percentage !== null ? `${d.productivity_percentage}%` : "No data"}
                       </td>
-                      <td className="px-3 py-3 font-mono text-zinc-200">
+                      <td className="px-3 py-3 font-mono text-[#352C28]">
                         {d.task_completion_rate !== null ? `${d.task_completion_rate}%` : "—"}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-200">
+                      <td className="px-4 py-3 font-mono text-[#352C28]">
                         {d.attendance_percentage !== null ? `${d.attendance_percentage}%` : "—"}
                       </td>
                     </tr>
@@ -212,7 +212,7 @@ export default function DepartmentAnalyticsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-4 py-2.5">Employee</th>
                     <th className="px-3 py-2.5">Working</th>
                     <th className="px-3 py-2.5">Active</th>
@@ -221,26 +221,26 @@ export default function DepartmentAnalyticsPage() {
                     <th className="px-4 py-2.5 text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {deptDetail.employees.map((e) => (
                     <tr key={e.employee_id}>
-                      <td className="px-4 py-2.5 font-medium text-zinc-100">
+                      <td className="px-4 py-2.5 font-medium text-[#352C28]">
                         {e.employee_name} ({e.employee_code})
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-zinc-300">
+                      <td className="px-3 py-2.5 font-mono text-[#352C28]">
                         {e.total_working_hours}h
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-emerald-400">
+                      <td className="px-3 py-2.5 font-mono text-[#54856D]">
                         {e.active_hours}h
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-zinc-300">
+                      <td className="px-3 py-2.5 font-mono text-[#352C28]">
                         {e.productivity_percentage !== null ? `${e.productivity_percentage}%` : "No data"}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-zinc-300">{e.tasks_completed}</td>
+                      <td className="px-3 py-2.5 font-mono text-[#352C28]">{e.tasks_completed}</td>
                       <td className="px-4 py-2.5 text-right">
                         <Link
                           href={`/analytics/employees/${e.employee_id}`}
-                          className="text-violet-300 hover:underline"
+                          className="text-[#8A614A] hover:underline"
                         >
                           View Profile
                         </Link>

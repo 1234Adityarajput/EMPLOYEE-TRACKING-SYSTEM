@@ -667,7 +667,7 @@ function EmployeeManagementContent() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Employee Management
             </h1>
             <Badge variant={isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"} dot>
@@ -678,7 +678,7 @@ function EmployeeManagementContent() {
                   : "Backend Standby"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Manage employees, departments, work assignments and device
             registrations.
           </p>
@@ -689,7 +689,7 @@ function EmployeeManagementContent() {
             <button
               type="button"
               onClick={() => setDemoMode(false)}
-              className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20"
+              className="rounded-md border border-[#54856D]/30 bg-[#54856D]/10 px-3 py-2 text-xs font-medium text-[#3E6B55] hover:bg-[#54856D]/20"
             >
               Switch to Live PostgreSQL
             </button>
@@ -699,7 +699,7 @@ function EmployeeManagementContent() {
             type="button"
             onClick={() => void handleExportEmployees()}
             disabled={!isDemoMode && !canUseLiveApi}
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export Employees</span>
@@ -713,7 +713,7 @@ function EmployeeManagementContent() {
               setEditingEmployee(null);
               setFormOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Add Employee</span>
@@ -723,19 +723,19 @@ function EmployeeManagementContent() {
 
       {/* Explicit Connection / Auth / Demo Mode Banner */}
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div className="text-xs">
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   {!backendOnline
                     ? "FastAPI Backend Is Unavailable"
                     : !dbReady
                       ? "PostgreSQL Database Is Not Connected / Migrated"
                       : "Administrator Sign-In Required"}
                 </div>
-                <p className="mt-1 max-w-2xl text-zinc-400">
+                <p className="mt-1 max-w-2xl text-[#776B63]">
                   {!backendOnline
                     ? "Start the FastAPI backend on port 8000 to manage real PostgreSQL records, or explicitly activate Demo Mode to test the full UI workflow."
                     : !dbReady
@@ -750,7 +750,7 @@ function EmployeeManagementContent() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In / Admin Setup</span>
@@ -760,7 +760,7 @@ function EmployeeManagementContent() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-medium text-amber-200 hover:bg-amber-500/25"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
               >
                 Use Explicit Demo Mode
               </button>
@@ -770,7 +770,7 @@ function EmployeeManagementContent() {
       ) : null}
 
       {backendError && !isDemoMode ? (
-        <Card className="border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-200">
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
               <strong>Backend Error:</strong> {backendError}
@@ -782,7 +782,7 @@ function EmployeeManagementContent() {
               <button
                 type="button"
                 onClick={() => void fetchLiveData()}
-                className="inline-flex items-center gap-1 rounded border border-rose-400/40 px-2.5 py-1 hover:bg-rose-500/20"
+                className="inline-flex items-center gap-1 rounded border border-rose-400/40 px-2.5 py-1 hover:bg-[#BB6666]/20"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Retry</span>
@@ -790,7 +790,7 @@ function EmployeeManagementContent() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-amber-200 hover:bg-amber-500/25"
+                className="rounded border border-amber-400/40 bg-[#C59653]/14 px-2.5 py-1 text-[#7A5722] hover:bg-[#C59653]/25"
               >
                 Switch to Demo Mode
               </button>
@@ -802,65 +802,65 @@ function EmployeeManagementContent() {
       {/* 5 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Total Employees</span>
-            <Users className="h-4 w-4 text-zinc-400" />
+            <Users className="h-4 w-4 text-[#776B63]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeSummary.total_employees}
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Active Employees</span>
-            <UserCheck className="h-4 w-4 text-emerald-400" />
+            <UserCheck className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-emerald-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#54856D]">
             {activeSummary.active_employees}
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Inactive Employees</span>
-            <UserX className="h-4 w-4 text-rose-400" />
+            <UserX className="h-4 w-4 text-[#BB6666]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-rose-400">
+          <div className="mt-2.5 text-2xl font-semibold text-[#BB6666]">
             {activeSummary.inactive_employees}
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Departments</span>
-            <Building2 className="h-4 w-4 text-violet-400" />
+            <Building2 className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2.5 text-2xl font-semibold text-[#352C28]">
             {activeSummary.departments_count}
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Remote Employees</span>
-            <Laptop className="h-4 w-4 text-violet-400" />
+            <Laptop className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2.5 text-2xl font-semibold text-violet-300">
+          <div className="mt-2.5 text-2xl font-semibold text-[#8A614A]">
             {activeSummary.remote_employees}
           </div>
         </Card>
       </div>
 
       {/* Section Tabs: Directory vs Department Management */}
-      <div className="flex items-center gap-2 border-b border-zinc-800/90">
+      <div className="flex items-center gap-2 border-b border-[#E9DED2]">
         <button
           type="button"
           onClick={() => setActiveTab("employees")}
           className={`border-b-2 px-4 py-2.5 text-xs font-medium transition-colors ${
             activeTab === "employees"
-              ? "border-violet-500 text-zinc-100"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "border-[#C99591] text-[#352C28]"
+              : "border-transparent text-[#776B63] hover:text-[#352C28]"
           }`}
         >
           Employees ({activeSummary.total_employees})
@@ -870,8 +870,8 @@ function EmployeeManagementContent() {
           onClick={() => setActiveTab("departments")}
           className={`border-b-2 px-4 py-2.5 text-xs font-medium transition-colors ${
             activeTab === "departments"
-              ? "border-violet-500 text-zinc-100"
-              : "border-transparent text-zinc-400 hover:text-zinc-200"
+              ? "border-[#C99591] text-[#352C28]"
+              : "border-transparent text-[#776B63] hover:text-[#352C28]"
           }`}
         >
           Department Management ({activeDepartments.length})
@@ -969,7 +969,7 @@ export default function EmployeesPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-[1440px] text-xs text-zinc-500">
+        <div className="mx-auto max-w-[1440px] text-xs text-[#352C28]0">
           Loading Employee Management...
         </div>
       }

@@ -511,7 +511,7 @@ export default function LeavesPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Leave Management
             </h1>
             <Badge
@@ -527,7 +527,7 @@ export default function LeavesPage() {
                   : "Backend Standby"}
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Review employee leave requests. Only approved leaves are reflected as
             On Leave in attendance calculations.
           </p>
@@ -538,7 +538,7 @@ export default function LeavesPage() {
             <button
               type="button"
               onClick={openNewLeaveType}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
             >
               <Settings2 className="h-3.5 w-3.5" />
               <span>Create Leave Type</span>
@@ -553,7 +553,7 @@ export default function LeavesPage() {
                 setIsHalfDay(false);
                 setCreateOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-violet-500 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New Leave Request</span>
@@ -565,54 +565,54 @@ export default function LeavesPage() {
       {/* 5 Leave KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Total Requests</span>
-            <CalendarOff className="h-4 w-4 text-zinc-400" />
+            <CalendarOff className="h-4 w-4 text-[#776B63]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-zinc-50">
+          <div className="mt-2 text-2xl font-semibold text-[#352C28]">
             {analytics?.total_requests ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Pending Approvals</span>
-            <Clock className="h-4 w-4 text-amber-400" />
+            <Clock className="h-4 w-4 text-[#A87A35]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-amber-400">
+          <div className="mt-2 text-2xl font-semibold text-[#A87A35]">
             {analytics?.pending_approvals ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Approved Leaves</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-[#54856D]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-emerald-400">
+          <div className="mt-2 text-2xl font-semibold text-[#54856D]">
             {analytics?.approved_leaves ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Rejected Leaves</span>
-            <XCircle className="h-4 w-4 text-rose-400" />
+            <XCircle className="h-4 w-4 text-[#BB6666]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-rose-400">
+          <div className="mt-2 text-2xl font-semibold text-[#BB6666]">
             {analytics?.rejected_leaves ?? 0}
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-[#776B63]">
             <span>Currently On Leave</span>
-            <Users className="h-4 w-4 text-violet-400" />
+            <Users className="h-4 w-4 text-[#B88B72]" />
           </div>
-          <div className="mt-2 text-2xl font-semibold text-violet-300">
+          <div className="mt-2 text-2xl font-semibold text-[#8A614A]">
             {analytics?.employees_currently_on_leave ?? 0}
           </div>
         </Card>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800 pb-3 text-xs">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E9DED2] pb-3 text-xs">
         {(
           [
             ["requests", "Leave Approvals & Requests"],
@@ -626,8 +626,8 @@ export default function LeavesPage() {
             onClick={() => setTab(k)}
             className={`rounded-md border px-3.5 py-2 font-medium transition-colors ${
               tab === k
-                ? "border-violet-500/40 bg-violet-500/15 text-violet-200"
-                : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200"
+                ? "border-[#D5B9A9] bg-[#C99591]/15 text-[#493A34]"
+                : "border-[#E9DED2] bg-white text-[#776B63] hover:text-[#352C28]"
             }`}
           >
             {lbl}
@@ -636,15 +636,15 @@ export default function LeavesPage() {
       </div>
 
       {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-amber-500/30 bg-amber-500/5 p-5">
+        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
-                <div className="font-semibold text-zinc-100">
+                <div className="font-semibold text-[#352C28]">
                   Backend Connection or Sign-In Required
                 </div>
-                <p className="mt-1 text-zinc-400">
+                <p className="mt-1 text-[#776B63]">
                   Sign in with FastAPI + PostgreSQL or enable Demo Mode to
                   approve/reject leave requests.
                 </p>
@@ -655,7 +655,7 @@ export default function LeavesPage() {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
                   <span>Sign In</span>
@@ -664,7 +664,7 @@ export default function LeavesPage() {
               <button
                 type="button"
                 onClick={() => setDemoMode(true)}
-                className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200"
+                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-2 text-xs font-medium text-[#7A5722]"
               >
                 Use Explicit Demo Mode
               </button>
@@ -680,7 +680,7 @@ export default function LeavesPage() {
             <div className="grid gap-4 lg:grid-cols-3">
               <Card className="p-4 text-xs">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="font-semibold text-zinc-200">
+                  <span className="font-semibold text-[#352C28]">
                     Monthly Leave Trends
                   </span>
                   <Badge variant={isDemoMode ? "amber" : "emerald"}>
@@ -688,20 +688,20 @@ export default function LeavesPage() {
                   </Badge>
                 </div>
                 {analytics.monthly_trends.length === 0 ? (
-                  <p className="text-zinc-500">No monthly leave data yet.</p>
+                  <p className="text-[#352C28]0">No monthly leave data yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {analytics.monthly_trends.map((m) => (
                       <div key={m.month} className="space-y-1">
-                        <div className="flex justify-between font-mono text-[11px] text-zinc-300">
+                        <div className="flex justify-between font-mono text-[11px] text-[#352C28]">
                           <span>{m.month}</span>
                           <span>
                             {m.count} req · {m.days}d
                           </span>
                         </div>
-                        <div className="h-1.5 rounded-full bg-zinc-900">
+                        <div className="h-1.5 rounded-full bg-[#E8D9C7]/55">
                           <div
-                            className="h-full rounded-full bg-violet-500"
+                            className="h-full rounded-full bg-[#C99591]"
                             style={{
                               width: `${Math.min(100, m.count * 20)}%`,
                             }}
@@ -714,20 +714,20 @@ export default function LeavesPage() {
               </Card>
 
               <Card className="p-4 text-xs">
-                <div className="mb-3 font-semibold text-zinc-200">
+                <div className="mb-3 font-semibold text-[#352C28]">
                   Department-Wise Distribution
                 </div>
                 {analytics.department_distribution.length === 0 ? (
-                  <p className="text-zinc-500">No department data yet.</p>
+                  <p className="text-[#352C28]0">No department data yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {analytics.department_distribution.map((d) => (
                       <div
                         key={d.department}
-                        className="flex items-center justify-between rounded border border-zinc-800/70 bg-zinc-950/60 px-3 py-1.5"
+                        className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-1.5"
                       >
-                        <span className="text-zinc-200">{d.department}</span>
-                        <span className="font-mono text-emerald-400">
+                        <span className="text-[#352C28]">{d.department}</span>
+                        <span className="font-mono text-[#54856D]">
                           {d.count}
                         </span>
                       </div>
@@ -737,22 +737,22 @@ export default function LeavesPage() {
               </Card>
 
               <Card className="p-4 text-xs">
-                <div className="mb-3 font-semibold text-zinc-200">
+                <div className="mb-3 font-semibold text-[#352C28]">
                   Leave Type Distribution
                 </div>
                 {analytics.type_distribution.length === 0 ? (
-                  <p className="text-zinc-500">No type breakdown yet.</p>
+                  <p className="text-[#352C28]0">No type breakdown yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {analytics.type_distribution.map((t) => (
                       <div
                         key={t.leave_type}
-                        className="flex items-center justify-between rounded border border-zinc-800/70 bg-zinc-950/60 px-3 py-1.5"
+                        className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 px-3 py-1.5"
                       >
-                        <span className="capitalize text-zinc-200">
+                        <span className="capitalize text-[#352C28]">
                           {t.leave_type}
                         </span>
-                        <span className="font-mono text-amber-300">
+                        <span className="font-mono text-[#8C6429]">
                           {t.count}
                         </span>
                       </div>
@@ -769,15 +769,15 @@ export default function LeavesPage() {
               subtitle="Approve, reject with mandatory reason, or request additional information."
             />
 
-            <div className="flex flex-wrap items-center gap-2.5 border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 text-xs">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#352C28]0" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search employee..."
-                  className="h-8.5 w-52 rounded-md border border-zinc-800 bg-zinc-950 pl-8 pr-2.5 text-zinc-100"
+                  className="h-8.5 w-52 rounded-md border border-[#E9DED2] bg-white pl-8 pr-2.5 text-[#352C28]"
                 />
               </div>
 
@@ -787,7 +787,7 @@ export default function LeavesPage() {
                 onChange={(e) =>
                   setStatusFilter(e.target.value as LeaveApprovalStatus | "")
                 }
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">All Approval Statuses</option>
                 <option value="pending">Pending</option>
@@ -801,7 +801,7 @@ export default function LeavesPage() {
                 aria-label="Filter by leave type"
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value as LeaveType | "")}
-                className="h-8.5 rounded-md border border-zinc-800 bg-zinc-950 px-2.5 text-zinc-200"
+                className="h-8.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-[#352C28]"
               >
                 <option value="">All Leave Types</option>
                 <option value="casual">Casual Leave</option>
@@ -817,7 +817,7 @@ export default function LeavesPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-5 py-3 font-medium">Employee</th>
                     <th className="px-4 py-3 font-medium">Leave Type</th>
                     <th className="px-4 py-3 font-medium">Dates</th>
@@ -827,45 +827,45 @@ export default function LeavesPage() {
                     <th className="px-5 py-3 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="px-5 py-8 text-center text-zinc-500">
+                      <td colSpan={7} className="px-5 py-8 text-center text-[#352C28]0">
                         Loading leave requests...
                       </td>
                     </tr>
                   ) : leaves.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-5 py-8 text-center text-zinc-500">
+                      <td colSpan={7} className="px-5 py-8 text-center text-[#352C28]0">
                         No leave requests match your filters.
                       </td>
                     </tr>
                   ) : (
                     leaves.map((lv) => (
-                      <tr key={lv.id} className="hover:bg-zinc-900/50">
+                      <tr key={lv.id} className="hover:bg-[#E8D9C7]/55/50">
                         <td className="px-5 py-3">
-                          <div className="font-medium text-zinc-100">
+                          <div className="font-medium text-[#352C28]">
                             {lv.employee_name}
                           </div>
-                          <div className="font-mono text-[10px] text-zinc-500">
+                          <div className="font-mono text-[10px] text-[#352C28]0">
                             {lv.employee_code} · {lv.department_name}
                           </div>
                         </td>
-                        <td className="px-4 py-3 capitalize text-zinc-300">
+                        <td className="px-4 py-3 capitalize text-[#352C28]">
                           {lv.leave_type_name || `${lv.leave_type} Leave`}
                           {lv.is_half_day ? (
-                            <span className="ml-1.5 rounded bg-violet-500/15 px-1 py-0.5 text-[9px] text-violet-300">
+                            <span className="ml-1.5 rounded bg-[#C99591]/15 px-1 py-0.5 text-[9px] text-[#8A614A]">
                               HALF ({lv.half_day_session || "half"})
                             </span>
                           ) : null}
                         </td>
-                        <td className="px-4 py-3 font-mono text-zinc-300">
+                        <td className="px-4 py-3 font-mono text-[#352C28]">
                           {lv.start_date} → {lv.end_date}
                         </td>
-                        <td className="px-4 py-3 font-mono text-zinc-200">
+                        <td className="px-4 py-3 font-mono text-[#352C28]">
                           {lv.number_of_days}
                         </td>
-                        <td className="px-4 py-3 font-mono text-zinc-400">
+                        <td className="px-4 py-3 font-mono text-[#776B63]">
                           {lv.request_date}
                         </td>
                         <td className="px-4 py-3">
@@ -889,7 +889,7 @@ export default function LeavesPage() {
                             <button
                               type="button"
                               onClick={() => setInspectLeave(lv)}
-                              className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                              className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                               title="View Leave Details & Audit History"
                             >
                               <Eye className="h-3.5 w-3.5" />
@@ -905,7 +905,7 @@ export default function LeavesPage() {
                                     action: "approve",
                                   });
                                 }}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-emerald-400 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#54856D] hover:bg-[#E8D9C7]/55"
                                 title="Approve Leave"
                               >
                                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -922,7 +922,7 @@ export default function LeavesPage() {
                                     action: "reject",
                                   });
                                 }}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-rose-400 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#BB6666] hover:bg-[#E8D9C7]/55"
                                 title="Reject Leave (Reason Required)"
                               >
                                 <XCircle className="h-3.5 w-3.5" />
@@ -938,7 +938,7 @@ export default function LeavesPage() {
                                     action: "request_info",
                                   });
                                 }}
-                                className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-amber-300 hover:bg-zinc-900"
+                                className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#8C6429] hover:bg-[#E8D9C7]/55"
                                 title="Request Additional Info"
                               >
                                 <HelpCircle className="h-3.5 w-3.5" />
@@ -961,7 +961,7 @@ export default function LeavesPage() {
             subtitle="Configure annual allocations, carry-forward limits, paid/unpaid flags, and duration constraints."
           />
           {isDemoMode ? (
-            <div className="p-6 text-xs text-amber-300">
+            <div className="p-6 text-xs text-[#8C6429]">
               Leave type policy editing requires live PostgreSQL connection.
               Default types: Casual, Sick, Earned, Paid, Unpaid, Emergency,
               Other.
@@ -970,7 +970,7 @@ export default function LeavesPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                  <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                     <th className="px-5 py-3 font-medium">Leave Type</th>
                     <th className="px-4 py-3 font-medium">Code</th>
                     <th className="px-4 py-3 font-medium">Annual Days</th>
@@ -981,29 +981,29 @@ export default function LeavesPage() {
                     <th className="px-5 py-3 text-right font-medium">Edit</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-[#E9DED2]">
                   {liveLeaveTypes.map((lt) => (
-                    <tr key={lt.id} className="hover:bg-zinc-900/50">
-                      <td className="px-5 py-3 font-medium text-zinc-100">
+                    <tr key={lt.id} className="hover:bg-[#E8D9C7]/55/50">
+                      <td className="px-5 py-3 font-medium text-[#352C28]">
                         {lt.name}
                         {lt.requires_document ? (
-                          <span className="ml-2 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] text-amber-300">
+                          <span className="ml-2 rounded bg-[#C59653]/14 px-1.5 py-0.5 text-[9px] text-[#8C6429]">
                             DOC REQ
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-[#776B63]">
                         {lt.code}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-200">
+                      <td className="px-4 py-3 font-mono text-[#352C28]">
                         {lt.annual_allocation}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-300">
+                      <td className="px-4 py-3 font-mono text-[#352C28]">
                         {lt.carry_forward_enabled
                           ? `Up to ${lt.max_carry_forward_days}d`
                           : "No"}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-400">
+                      <td className="px-4 py-3 font-mono text-[#776B63]">
                         {lt.min_duration_days} – {lt.max_duration_days}d
                       </td>
                       <td className="px-4 py-3">
@@ -1020,7 +1020,7 @@ export default function LeavesPage() {
                         <button
                           type="button"
                           onClick={() => openEditLeaveType(lt)}
-                          className="rounded border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-300 hover:bg-zinc-900"
+                          className="rounded border border-[#E9DED2] bg-white p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                         </button>
@@ -1041,7 +1041,7 @@ export default function LeavesPage() {
               <select
                 value={balanceYear}
                 onChange={(e) => setBalanceYear(Number(e.target.value))}
-                className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200"
+                className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 text-xs text-[#352C28]"
               >
                 {[balanceYear - 1, balanceYear, balanceYear + 1].map((yr) => (
                   <option key={yr} value={yr}>
@@ -1052,25 +1052,25 @@ export default function LeavesPage() {
             }
           />
           {isDemoMode ? (
-            <div className="p-6 text-xs text-amber-300">
+            <div className="p-6 text-xs text-[#8C6429]">
               Switch to PostgreSQL Live mode to inspect synchronized employee
               leave ledger balances.
             </div>
           ) : (
             <>
-              <div className="border-b border-zinc-800/80 bg-zinc-950/50 px-5 py-3 text-xs">
+              <div className="border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 text-xs">
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter balances by employee or leave type..."
-                  className="h-8.5 w-64 rounded-md border border-zinc-800 bg-zinc-950 px-3 text-zinc-100"
+                  className="h-8.5 w-64 rounded-md border border-[#E9DED2] bg-white px-3 text-[#352C28]"
                 />
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+                    <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
                       <th className="px-5 py-3 font-medium">Employee</th>
                       <th className="px-4 py-3 font-medium">Department</th>
                       <th className="px-4 py-3 font-medium">Leave Type</th>
@@ -1081,34 +1081,34 @@ export default function LeavesPage() {
                       <th className="px-5 py-3 font-medium">Remaining</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-800/60">
+                  <tbody className="divide-y divide-[#E9DED2]">
                     {filteredBalances.map((b) => (
-                      <tr key={b.id} className="hover:bg-zinc-900/50">
-                        <td className="px-5 py-3 font-medium text-zinc-100">
+                      <tr key={b.id} className="hover:bg-[#E8D9C7]/55/50">
+                        <td className="px-5 py-3 font-medium text-[#352C28]">
                           {b.employee_name}{" "}
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-[#352C28]0">
                             ({b.employee_code})
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-zinc-300">
+                        <td className="px-4 py-3 text-[#352C28]">
                           {b.department_name}
                         </td>
-                        <td className="px-4 py-3 text-zinc-200">
+                        <td className="px-4 py-3 text-[#352C28]">
                           {b.leave_type_name}
                         </td>
-                        <td className="px-4 py-3 font-mono text-zinc-300">
+                        <td className="px-4 py-3 font-mono text-[#352C28]">
                           {b.allocated_days}
                         </td>
-                        <td className="px-4 py-3 font-mono text-zinc-400">
+                        <td className="px-4 py-3 font-mono text-[#776B63]">
                           {b.carried_forward_days}
                         </td>
-                        <td className="px-4 py-3 font-mono text-rose-300">
+                        <td className="px-4 py-3 font-mono text-[#9E4949]">
                           {b.used_days}
                         </td>
-                        <td className="px-4 py-3 font-mono text-amber-300">
+                        <td className="px-4 py-3 font-mono text-[#8C6429]">
                           {b.pending_days}
                         </td>
-                        <td className="px-5 py-3 font-mono font-semibold text-emerald-400">
+                        <td className="px-5 py-3 font-mono font-semibold text-[#54856D]">
                           {b.remaining_days}
                         </td>
                       </tr>
@@ -1123,16 +1123,16 @@ export default function LeavesPage() {
 
       {/* New Leave Request Modal */}
       {createOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 Create Leave Request
               </h3>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1142,12 +1142,12 @@ export default function LeavesPage() {
               className="space-y-4 p-5 text-xs"
             >
               <div>
-                <label className="mb-1 block text-zinc-300">Employee *</label>
+                <label className="mb-1 block text-[#352C28]">Employee *</label>
                 <select
                   required
                   value={empId}
                   onChange={(e) => setEmpId(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   {employees.map((e) => (
                     <option key={e.id} value={e.id}>
@@ -1157,7 +1157,7 @@ export default function LeavesPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Leave Type *</label>
+                <label className="mb-1 block text-[#352C28]">Leave Type *</label>
                 <select
                   value={leaveType}
                   onChange={(e) => {
@@ -1168,7 +1168,7 @@ export default function LeavesPage() {
                     );
                     setLeaveTypeConfigId(matched?.id ?? "");
                   }}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="casual">Casual Leave</option>
                   <option value="sick">Sick Leave</option>
@@ -1180,12 +1180,12 @@ export default function LeavesPage() {
                 </select>
               </div>
               <div className="flex items-center gap-4">
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={isHalfDay}
                     onChange={(e) => setIsHalfDay(e.target.checked)}
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                   <span>Half Day</span>
                 </label>
@@ -1197,7 +1197,7 @@ export default function LeavesPage() {
                         e.target.value as "first_half" | "second_half"
                       )
                     }
-                    className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-100"
+                    className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28]"
                   >
                     <option value="first_half">First Half</option>
                     <option value="second_half">Second Half</option>
@@ -1206,7 +1206,7 @@ export default function LeavesPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Start Date *
                   </label>
                   <input
@@ -1214,43 +1214,43 @@ export default function LeavesPage() {
                     required
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">End Date *</label>
+                  <label className="mb-1 block text-[#352C28]">End Date *</label>
                   <input
                     type="date"
                     required
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-300">Reason *</label>
+                <label className="mb-1 block text-[#352C28]">Reason *</label>
                 <textarea
                   rows={3}
                   required
                   minLength={3}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white"
                 >
                   {saving ? "Submitting..." : "Submit Request"}
                 </button>
@@ -1262,16 +1262,16 @@ export default function LeavesPage() {
 
       {/* View Leave Details Modal */}
       {inspectLeave ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] pb-3">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 Leave Details · {inspectLeave.employee_name}
               </h3>
               <button
                 type="button"
                 onClick={() => setInspectLeave(null)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1294,35 +1294,35 @@ export default function LeavesPage() {
               ].map(([k, v]) => (
                 <div
                   key={k}
-                  className="flex items-start justify-between gap-4 border-b border-zinc-800/60 pb-2"
+                  className="flex items-start justify-between gap-4 border-b border-[#E9DED2] pb-2"
                 >
-                  <span className="text-zinc-400">{k}</span>
-                  <span className="text-right capitalize text-zinc-100">
+                  <span className="text-[#776B63]">{k}</span>
+                  <span className="text-right capitalize text-[#352C28]">
                     {v}
                   </span>
                 </div>
               ))}
               {inspectLeave.approvals && inspectLeave.approvals.length > 0 ? (
                 <div className="pt-2">
-                  <div className="mb-1.5 font-semibold text-zinc-300">
+                  <div className="mb-1.5 font-semibold text-[#352C28]">
                     Approval Audit History
                   </div>
                   <div className="max-h-36 space-y-1.5 overflow-y-auto">
                     {inspectLeave.approvals.map((ap) => (
                       <div
                         key={ap.id}
-                        className="rounded border border-zinc-800/70 bg-zinc-950/70 px-2.5 py-1.5"
+                        className="rounded border border-[#E9DED2] bg-[#FAF7F2] px-2.5 py-1.5"
                       >
                         <div className="flex justify-between">
-                          <span className="font-medium capitalize text-zinc-200">
+                          <span className="font-medium capitalize text-[#352C28]">
                             {ap.action.replace("_", " ")} · {ap.actor_name}
                           </span>
-                          <span className="font-mono text-[10px] text-zinc-500">
+                          <span className="font-mono text-[10px] text-[#352C28]0">
                             {new Date(ap.occurred_at).toLocaleString()}
                           </span>
                         </div>
                         {ap.comments ? (
-                          <div className="mt-0.5 text-zinc-400">
+                          <div className="mt-0.5 text-[#776B63]">
                             {ap.comments}
                           </div>
                         ) : null}
@@ -1338,16 +1338,16 @@ export default function LeavesPage() {
 
       {/* Leave Type Create/Edit Modal */}
       {typeModalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-lg rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-lg rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] pb-3">
+              <h3 className="text-sm font-semibold text-[#352C28]">
                 {editingType ? "Edit Leave Type" : "Create Leave Type"}
               </h3>
               <button
                 type="button"
                 onClick={() => setTypeModalOpen(false)}
-                className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+                className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1358,28 +1358,28 @@ export default function LeavesPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-zinc-300">Name *</label>
+                  <label className="mb-1 block text-[#352C28]">Name *</label>
                   <input
                     type="text"
                     required
                     value={ltName}
                     onChange={(e) => setLtName(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">Code *</label>
+                  <label className="mb-1 block text-[#352C28]">Code *</label>
                   <input
                     type="text"
                     required
                     disabled={Boolean(editingType)}
                     value={ltCode}
                     onChange={(e) => setLtCode(e.target.value)}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 disabled:opacity-50"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28] disabled:opacity-50"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Annual Allocation (Days)
                   </label>
                   <input
@@ -1388,11 +1388,11 @@ export default function LeavesPage() {
                     min={0}
                     value={ltAnnual}
                     onChange={(e) => setLtAnnual(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Max Carry Forward Days
                   </label>
                   <input
@@ -1401,11 +1401,11 @@ export default function LeavesPage() {
                     min={0}
                     value={ltMaxCarry}
                     onChange={(e) => setLtMaxCarry(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Min Duration Days
                   </label>
                   <input
@@ -1414,11 +1414,11 @@ export default function LeavesPage() {
                     min={0.5}
                     value={ltMinDays}
                     onChange={(e) => setLtMinDays(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-zinc-300">
+                  <label className="mb-1 block text-[#352C28]">
                     Max Duration Days
                   </label>
                   <input
@@ -1427,21 +1427,21 @@ export default function LeavesPage() {
                     min={0.5}
                     value={ltMaxDays}
                     onChange={(e) => setLtMaxDays(Number(e.target.value))}
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-1">
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={ltCarry}
                     onChange={(e) => setLtCarry(e.target.checked)}
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                   <span>Allow Carry Forward</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={ltPaid}
@@ -1450,7 +1450,7 @@ export default function LeavesPage() {
                   />
                   <span>Paid Leave</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={ltReqDoc}
@@ -1459,12 +1459,12 @@ export default function LeavesPage() {
                   />
                   <span>Requires Document</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-zinc-300">
+                <label className="inline-flex items-center gap-2 text-[#352C28]">
                   <input
                     type="checkbox"
                     checked={ltEnabled}
                     onChange={(e) => setLtEnabled(e.target.checked)}
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                   <span>Enabled</span>
                 </label>
@@ -1473,14 +1473,14 @@ export default function LeavesPage() {
                 <button
                   type="button"
                   onClick={() => setTypeModalOpen(false)}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                  className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-violet-600 px-4 py-1.5 font-medium text-white"
+                  className="rounded-md bg-[#C99591] px-4 py-1.5 font-medium text-white"
                 >
                   {saving ? "Saving..." : "Save Leave Type"}
                 </button>
@@ -1492,23 +1492,23 @@ export default function LeavesPage() {
 
       {/* Approve / Reject / Request Info Decision Modal */}
       {decisionTarget ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] p-5 text-xs shadow-2xl">
-            <h3 className="text-sm font-semibold text-zinc-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+            <h3 className="text-sm font-semibold text-[#352C28]">
               {decisionTarget.action === "approve"
                 ? "Approve Leave Request"
                 : decisionTarget.action === "reject"
                   ? "Reject Leave Request"
                   : "Request Additional Information"}
             </h3>
-            <p className="mt-1 text-zinc-400">
+            <p className="mt-1 text-[#776B63]">
               {decisionTarget.leave.employee_name} ·{" "}
               {decisionTarget.leave.start_date} to{" "}
               {decisionTarget.leave.end_date} (
               {decisionTarget.leave.number_of_days} day(s))
             </p>
             <div className="mt-4">
-              <label className="mb-1 block text-zinc-300">
+              <label className="mb-1 block text-[#352C28]">
                 {decisionTarget.action === "reject"
                   ? "Rejection Reason *"
                   : decisionTarget.action === "request_info"
@@ -1526,14 +1526,14 @@ export default function LeavesPage() {
                       ? "Specify what clarification or document is needed..."
                       : "Optional note for employee & audit log..."
                 }
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               />
             </div>
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDecisionTarget(null)}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-300"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-[#352C28]"
               >
                 Cancel
               </button>
@@ -1543,10 +1543,10 @@ export default function LeavesPage() {
                 onClick={() => void submitDecision()}
                 className={`rounded-md px-3.5 py-1.5 font-medium text-white ${
                   decisionTarget.action === "approve"
-                    ? "bg-emerald-600 hover:bg-emerald-500"
+                    ? "bg-[#54856D] hover:bg-[#46705B]"
                     : decisionTarget.action === "reject"
-                      ? "bg-rose-600 hover:bg-rose-500"
-                      : "bg-amber-600 hover:bg-amber-500"
+                      ? "bg-[#BB6666] hover:bg-[#A65353]"
+                      : "bg-amber-600 hover:bg-[#C59653]"
                 }`}
               >
                 {deciding

@@ -125,21 +125,21 @@ export function ProjectFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-zinc-800 bg-[#111114] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/40 p-4 backdrop-blur-xs">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
+        <div className="flex items-center justify-between border-b border-[#E9DED2] px-6 py-4">
           <div>
-            <h2 className="text-base font-semibold text-zinc-100">
+            <h2 className="text-base font-semibold text-[#352C28]">
               {initialProject ? "Edit Project" : "Create Project"}
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-[#776B63]">
               Configure project scope, ownership, schedule, and team allocation.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+            className="rounded-lg p-1.5 text-[#776B63] hover:bg-[#E8D9C7]/75 hover:text-[#352C28]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -147,59 +147,59 @@ export function ProjectFormModal({
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 p-6">
           {error && (
-            <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+            <div className="rounded-lg border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-xs text-[#9E4949]">
               {error}
             </div>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Project Name <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Project Name <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Workforce360 Mobile Sync"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Project Code <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Project Code <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 disabled={Boolean(initialProject)}
                 placeholder="e.g. PLAT-301"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 disabled:opacity-60 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] disabled:opacity-60 focus:border-purple-500 focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Client Name (Optional)
               </label>
               <input
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Internal or external client"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Assigned Department
               </label>
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               >
                 <option value="">Cross-Functional / Unassigned</option>
                 {departments.map((d) => (
@@ -211,13 +211,13 @@ export function ProjectFormModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Project Manager
               </label>
               <select
                 value={managerId}
                 onChange={(e) => setManagerId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               >
                 <option value="">Select Project Manager</option>
                 {employees.map((emp) => (
@@ -230,13 +230,13 @@ export function ProjectFormModal({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                <label className="mb-1 block text-xs font-medium text-[#352C28]">
                   Priority
                 </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-2.5 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 >
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -245,13 +245,13 @@ export function ProjectFormModal({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                <label className="mb-1 block text-xs font-medium text-[#352C28]">
                   Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-2.5 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 >
                   <option value="planning">Planning</option>
                   <option value="active">Active</option>
@@ -263,33 +263,33 @@ export function ProjectFormModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
-                Start Date <span className="text-rose-400">*</span>
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
+                Start Date <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 End Date
               </label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-zinc-300">
+            <label className="mb-1 block text-xs font-medium text-[#352C28]">
               Description
             </label>
             <textarea
@@ -297,16 +297,16 @@ export function ProjectFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Project goals, milestones, and deliverables..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-purple-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
             />
           </div>
 
           {employees.length > 0 && (
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+              <label className="mb-1.5 block text-xs font-medium text-[#352C28]">
                 Assign Team Members ({memberIds.length} selected)
               </label>
-              <div className="grid max-h-36 grid-cols-2 gap-1.5 overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 p-2 sm:grid-cols-3">
+              <div className="grid max-h-36 grid-cols-2 gap-1.5 overflow-y-auto rounded-lg border border-[#E9DED2] bg-white p-2 sm:grid-cols-3">
                 {employees.map((emp) => {
                   const checked = memberIds.includes(emp.id);
                   return (
@@ -314,8 +314,8 @@ export function ProjectFormModal({
                       key={emp.id}
                       className={`flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-xs ${
                         checked
-                          ? "bg-purple-500/20 text-purple-200"
-                          : "text-zinc-300 hover:bg-zinc-900"
+                          ? "bg-[#C99591]/18 text-[#493A34]"
+                          : "text-[#352C28] hover:bg-[#E8D9C7]/55"
                       }`}
                     >
                       <input
@@ -332,18 +332,18 @@ export function ProjectFormModal({
             </div>
           )}
 
-          <div className="flex justify-end gap-2 border-t border-zinc-800 pt-4">
+          <div className="flex justify-end gap-2 border-t border-[#E9DED2] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+              className="rounded-lg border border-[#D5B9A9] px-4 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-medium text-white hover:bg-purple-500 disabled:opacity-50"
+              className="rounded-lg bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
             >
               {busy
                 ? "Saving..."

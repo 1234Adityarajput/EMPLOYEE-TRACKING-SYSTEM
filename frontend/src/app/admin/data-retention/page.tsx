@@ -101,10 +101,10 @@ export default function DataRetentionPage() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
             Data Retention & Safe Cleanup
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Configure category retention periods, enforce legal hold locks, and execute policy-bound cleanup with audit logging.
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function DataRetentionPage() {
             type="button"
             onClick={() => void load()}
             disabled={!authToken || loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -122,7 +122,7 @@ export default function DataRetentionPage() {
             type="button"
             onClick={() => setConfirmCleanup(true)}
             disabled={!authToken}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-1.5 text-xs font-semibold text-[#7A5722] hover:bg-[#C59653]/25 disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             Run Eligible Cleanup
@@ -131,7 +131,7 @@ export default function DataRetentionPage() {
             type="button"
             onClick={() => void handleSave()}
             disabled={!authToken || saving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99591] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" />
             Save Policies
@@ -143,9 +143,9 @@ export default function DataRetentionPage() {
       <AdminAuthNotice authToken={authToken} onSignIn={openAuthModal} />
       <ErrorBanner message={error} />
 
-      <div className="overflow-x-auto rounded-xl border border-zinc-800/90 bg-[#111114]">
+      <div className="overflow-x-auto rounded-xl border border-[#E9DED2] bg-[#FAF7F2]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+          <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
             <tr>
               <th className="px-4 py-3">Data Category</th>
               <th className="px-4 py-3">Current Records</th>
@@ -155,17 +155,17 @@ export default function DataRetentionPage() {
               <th className="px-4 py-3">Last Cleanup</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/80">
+          <tbody className="divide-y divide-[#E9DED2]">
             {policies.map((p) => (
-              <tr key={p.id} className="hover:bg-zinc-900/40">
+              <tr key={p.id} className="hover:bg-[#E8D9C7]/45">
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-2 font-semibold text-zinc-100">
-                    <Database className="h-3.5 w-3.5 text-violet-400" />
+                  <div className="flex items-center gap-2 font-semibold text-[#352C28]">
+                    <Database className="h-3.5 w-3.5 text-[#B88B72]" />
                     {p.label}
                   </div>
-                  <div className="font-mono text-[11px] text-zinc-500">{p.category}</div>
+                  <div className="font-mono text-[11px] text-[#352C28]0">{p.category}</div>
                 </td>
-                <td className="px-4 py-3 font-mono text-zinc-200">{p.current_record_count}</td>
+                <td className="px-4 py-3 font-mono text-[#352C28]">{p.current_record_count}</td>
                 <td className="px-4 py-3">
                   <input
                     type="number"
@@ -175,7 +175,7 @@ export default function DataRetentionPage() {
                     onChange={(e) =>
                       updateField(p.category, { retention_days: Number(e.target.value) })
                     }
-                    className="w-24 rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-100"
+                    className="w-24 rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28]"
                   />
                 </td>
                 <td className="px-4 py-3">
@@ -185,21 +185,21 @@ export default function DataRetentionPage() {
                     onChange={(e) =>
                       updateField(p.category, { auto_cleanup_enabled: e.target.checked })
                     }
-                    className="h-4 w-4 accent-violet-500"
+                    className="h-4 w-4 accent-[#C99591]"
                   />
                 </td>
                 <td className="px-4 py-3">
-                  <label className="inline-flex items-center gap-1.5 text-zinc-300">
+                  <label className="inline-flex items-center gap-1.5 text-[#352C28]">
                     <input
                       type="checkbox"
                       checked={p.legal_hold}
                       onChange={(e) => updateField(p.category, { legal_hold: e.target.checked })}
                       className="h-4 w-4 accent-amber-500"
                     />
-                    {p.legal_hold && <Shield className="h-3.5 w-3.5 text-amber-400" />}
+                    {p.legal_hold && <Shield className="h-3.5 w-3.5 text-[#A87A35]" />}
                   </label>
                 </td>
-                <td className="px-4 py-3 text-zinc-400">
+                <td className="px-4 py-3 text-[#776B63]">
                   {p.last_cleanup_at
                     ? `${formatDateTime(p.last_cleanup_at)} (${p.last_deleted_count} purged)`
                     : "Never run"}

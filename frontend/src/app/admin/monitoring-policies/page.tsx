@@ -90,16 +90,16 @@ export default function MonitoringPoliciesPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+            <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
               Versioned Monitoring Policies
             </h1>
             {policy && (
-              <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-violet-200">
+              <span className="rounded-full border border-[#D5B9A9] bg-[#C99591]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#493A34]">
                 Active Policy v{policy.current_version}
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Configure session handling, active/idle thresholds, break caps, and screenshot windows with immutable version audit history.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function MonitoringPoliciesPage() {
           type="button"
           onClick={() => void load()}
           disabled={!authToken || loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Reload
@@ -119,8 +119,8 @@ export default function MonitoringPoliciesPage() {
       <ErrorBanner message={error} />
 
       {/* Locked Transparency & Ethical Guardrails */}
-      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs">
-        <div className="flex items-center gap-2 font-semibold text-emerald-300">
+      <div className="rounded-xl border border-[#54856D]/30 bg-[#54856D]/10 p-4 text-xs">
+        <div className="flex items-center gap-2 font-semibold text-[#3E6B55]">
           <ShieldCheck className="h-4 w-4" />
           Mandatory Transparency & Ethical Privacy Guardrails (Immutable)
         </div>
@@ -133,9 +133,9 @@ export default function MonitoringPoliciesPage() {
           ].map((g) => (
             <div
               key={g.label}
-              className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-zinc-950/70 px-3 py-2 text-emerald-200"
+              className="flex items-center gap-2 rounded-lg border border-[#54856D]/25 bg-[#FAF7F2] px-3 py-2 text-[#365D49]"
             >
-              <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#54856D]" />
               <span>{g.label}</span>
             </div>
           ))}
@@ -144,26 +144,26 @@ export default function MonitoringPoliciesPage() {
 
       {policy && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="space-y-4 rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs lg:col-span-2">
-            <h2 className="border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
+          <div className="space-y-4 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs lg:col-span-2">
+            <h2 className="border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
               Policy Configuration (Creates New Audit Version)
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-zinc-400">Effective Date</label>
+                <label className="mb-1 block text-[#776B63]">Effective Date</label>
                 <input
                   type="date"
                   value={draft.effective_date ?? ""}
                   onChange={(e) => setDraft({ ...draft, effective_date: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Session Handling Mode</label>
+                <label className="mb-1 block text-[#776B63]">Session Handling Mode</label>
                 <select
                   value={draft.session_handling_mode ?? "manual_or_approved_auto"}
                   onChange={(e) => setDraft({ ...draft, session_handling_mode: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="manual_or_approved_auto">Manual or Approved Auto Start</option>
                   <option value="manual_only">Explicit Employee Check-In Only</option>
@@ -171,7 +171,7 @@ export default function MonitoringPoliciesPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Session Timeout (minutes)</label>
+                <label className="mb-1 block text-[#776B63]">Session Timeout (minutes)</label>
                 <input
                   type="number"
                   min={30}
@@ -180,22 +180,22 @@ export default function MonitoringPoliciesPage() {
                   onChange={(e) =>
                     setDraft({ ...draft, session_timeout_minutes: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Missed Logout Policy</label>
+                <label className="mb-1 block text-[#776B63]">Missed Logout Policy</label>
                 <select
                   value={draft.missed_logout_handling ?? "flag_and_cap_shift"}
                   onChange={(e) => setDraft({ ...draft, missed_logout_handling: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 >
                   <option value="flag_and_cap_shift">Flag & Cap at Scheduled Shift End</option>
                   <option value="require_regularization">Require Attendance Regularization</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Idle Threshold (seconds)</label>
+                <label className="mb-1 block text-[#776B63]">Idle Threshold (seconds)</label>
                 <input
                   type="number"
                   min={60}
@@ -204,11 +204,11 @@ export default function MonitoringPoliciesPage() {
                   onChange={(e) =>
                     setDraft({ ...draft, idle_threshold_seconds: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Permitted Daily Break (minutes)</label>
+                <label className="mb-1 block text-[#776B63]">Permitted Daily Break (minutes)</label>
                 <input
                   type="number"
                   min={0}
@@ -217,11 +217,11 @@ export default function MonitoringPoliciesPage() {
                   onChange={(e) =>
                     setDraft({ ...draft, permitted_break_minutes: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Screenshot Interval (seconds)</label>
+                <label className="mb-1 block text-[#776B63]">Screenshot Interval (seconds)</label>
                 <input
                   type="number"
                   min={60}
@@ -230,11 +230,11 @@ export default function MonitoringPoliciesPage() {
                   onChange={(e) =>
                     setDraft({ ...draft, screenshot_interval_seconds: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-zinc-400">Screenshot Retention (days)</label>
+                <label className="mb-1 block text-[#776B63]">Screenshot Retention (days)</label>
                 <input
                   type="number"
                   min={1}
@@ -243,13 +243,13 @@ export default function MonitoringPoliciesPage() {
                   onChange={(e) =>
                     setDraft({ ...draft, screenshot_retention_days: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                  className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={draft.app_tracking_enabled ?? true}
@@ -257,7 +257,7 @@ export default function MonitoringPoliciesPage() {
                 />
                 Application Tracking Enabled
               </label>
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={draft.domain_tracking_enabled ?? true}
@@ -265,7 +265,7 @@ export default function MonitoringPoliciesPage() {
                 />
                 Website Domain Tracking Enabled
               </label>
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={draft.screenshot_enabled ?? true}
@@ -273,7 +273,7 @@ export default function MonitoringPoliciesPage() {
                 />
                 Screenshot Capture Enabled
               </label>
-              <label className="flex items-center gap-2 text-zinc-200">
+              <label className="flex items-center gap-2 text-[#352C28]">
                 <input
                   type="checkbox"
                   checked={draft.allow_private_session_exclusion ?? true}
@@ -286,12 +286,12 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-zinc-400">Policy Change Notes</label>
+              <label className="mb-1 block text-[#776B63]">Policy Change Notes</label>
               <input
                 value={draft.change_notes ?? ""}
                 onChange={(e) => setDraft({ ...draft, change_notes: e.target.value })}
                 placeholder="Reason for updating monitoring policy..."
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100"
+                className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function MonitoringPoliciesPage() {
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave(false)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 font-semibold text-zinc-200 hover:bg-zinc-800 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5B9A9] bg-[#E8D9C7]/55 px-4 py-2 font-semibold text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-50"
               >
                 <Save className="h-3.5 w-3.5" />
                 Save Draft Version
@@ -309,7 +309,7 @@ export default function MonitoringPoliciesPage() {
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99591] px-4 py-2 font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Publish New Policy Version
@@ -317,37 +317,37 @@ export default function MonitoringPoliciesPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-5 text-xs">
-            <h2 className="mb-3 border-b border-zinc-800 pb-2 text-sm font-semibold text-zinc-100">
+          <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-5 text-xs">
+            <h2 className="mb-3 border-b border-[#E9DED2] pb-2 text-sm font-semibold text-[#352C28]">
               Policy Version History
             </h2>
             <div className="space-y-3">
               {policy.history.map((v) => (
                 <div
                   key={v.id}
-                  className="rounded-lg border border-zinc-800/80 bg-zinc-950 p-3"
+                  className="rounded-lg border border-[#E9DED2] bg-white p-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-zinc-100">v{v.version_number}</span>
+                    <span className="font-mono font-bold text-[#352C28]">v{v.version_number}</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                         v.status === "active"
-                          ? "bg-emerald-500/15 text-emerald-300"
+                          ? "bg-[#54856D]/14 text-[#3E6B55]"
                           : v.status === "draft"
-                          ? "bg-amber-500/15 text-amber-300"
-                          : "bg-zinc-800 text-zinc-400"
+                          ? "bg-[#C59653]/14 text-[#8C6429]"
+                          : "bg-[#E6D8CA] text-[#776B63]"
                       }`}
                     >
                       {v.status}
                     </span>
                   </div>
-                  <div className="mt-1 text-[11px] text-zinc-400">
+                  <div className="mt-1 text-[11px] text-[#776B63]">
                     Effective: {v.effective_date} · Idle: {v.idle_threshold_seconds}s · Break: {v.permitted_break_minutes}m
                   </div>
                   {v.change_notes && (
-                    <div className="mt-1 text-[11px] text-zinc-300">{v.change_notes}</div>
+                    <div className="mt-1 text-[11px] text-[#352C28]">{v.change_notes}</div>
                   )}
-                  <div className="mt-1 text-[10px] text-zinc-500">
+                  <div className="mt-1 text-[10px] text-[#352C28]0">
                     Created {formatDateTime(v.created_at)}
                   </div>
                 </div>

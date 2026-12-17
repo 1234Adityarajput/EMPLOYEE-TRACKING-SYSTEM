@@ -69,43 +69,43 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#09090b] px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5EFE6] px-4 py-10">
       <div className="w-full max-w-md space-y-5">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/40 bg-violet-500/15 text-base font-bold tracking-tight text-violet-200 shadow-lg shadow-violet-950/30">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D5B9A9] bg-[#493A34] text-base font-bold tracking-tight text-[#FAF7F2] shadow-[0_12px_28px_-10px_rgba(73,58,52,0.35)]">
             W3
           </div>
-          <h1 className="mt-3 text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="mt-3 text-xl font-bold tracking-tight font-heading text-[#352C28]">
             Workforce360 Portal
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Sign in to access System Administration, Live Telemetry, Attendance & Reports
           </p>
         </div>
 
         {/* Connectivity Pill */}
-        <div className="flex items-center justify-between rounded-lg border border-zinc-800/90 bg-[#111114] px-3.5 py-2 text-[11px]">
-          <span className="text-zinc-400">Backend & Neon PostgreSQL</span>
+        <div className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_12px_32px_-14px_rgba(73,58,52,0.12)] px-3.5 py-2 text-[11px]">
+          <span className="text-[#776B63]">Backend & Neon PostgreSQL</span>
           {!healthProbe ? (
-            <span className="text-zinc-400">Checking connectivity...</span>
+            <span className="text-[#776B63]">Checking connectivity...</span>
           ) : apiOnline && dbStatus === "connected" ? (
-            <span className="font-medium text-emerald-400">
+            <span className="font-medium text-[#54856D]">
               Connected ({healthProbe.latencyMs}ms)
             </span>
           ) : (
-            <span className="font-medium text-rose-400">Backend Unreachable</span>
+            <span className="font-medium text-[#BB6666]">Backend Unreachable</span>
           )}
         </div>
 
         {/* Already Authenticated View */}
         {currentUser ? (
-          <div className="space-y-4 rounded-xl border border-zinc-800 bg-[#111114] p-6 text-xs">
+          <div className="space-y-4 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_12px_32px_-14px_rgba(73,58,52,0.12)] p-6 text-xs">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="h-5 w-5 text-emerald-400" />
+              <ShieldCheck className="h-5 w-5 text-[#54856D]" />
               <div>
-                <div className="font-semibold text-zinc-100">{currentUser.full_name}</div>
-                <div className="text-zinc-400">
+                <div className="font-semibold font-heading text-[#352C28]">{currentUser.full_name}</div>
+                <div className="text-[#776B63]">
                   {currentUser.email} · <span className="uppercase">{currentUser.role}</span>
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function LoginPage() {
             <div className="flex gap-2">
               <Link
                 href={currentUser.role === "employee" ? "/my-attendance" : "/admin"}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 font-semibold text-white hover:bg-violet-500"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#C99591] px-4 py-2 font-semibold text-white hover:bg-[#B98283]"
               >
                 <span>Open Dashboard</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -121,7 +121,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={signOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2 font-medium text-zinc-300 hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E6D8CA] hover:bg-[#DECBB8] px-3.5 py-2 font-medium text-[#352C28] "
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -129,9 +129,9 @@ export default function LoginPage() {
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-zinc-800/90 bg-[#111114] p-6 shadow-2xl">
+          <div className="rounded-xl border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_12px_32px_-14px_rgba(73,58,52,0.12)] p-6 shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]">
             {/* Mode Switcher */}
-            <div className="mb-5 grid grid-cols-3 rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-[11px] font-medium">
+            <div className="mb-5 grid grid-cols-3 rounded-lg border border-[#E9DED2] bg-[#F5EFE6] p-1 text-[11px] font-medium">
               <button
                 type="button"
                 onClick={() => {
@@ -140,8 +140,8 @@ export default function LoginPage() {
                 }}
                 className={`rounded-md py-1.5 transition ${
                   mode === "login"
-                    ? "bg-zinc-800 text-zinc-100"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-white text-[#352C28] shadow-xs"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 Sign In
@@ -154,8 +154,8 @@ export default function LoginPage() {
                 }}
                 className={`rounded-md py-1.5 transition ${
                   mode === "register"
-                    ? "bg-zinc-800 text-zinc-100"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-white text-[#352C28] shadow-xs"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 Register
@@ -168,8 +168,8 @@ export default function LoginPage() {
                 }}
                 className={`rounded-md py-1.5 transition ${
                   mode === "bootstrap"
-                    ? "bg-violet-500/20 text-violet-200"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-[#C99591]/20 text-[#493A34]"
+                    : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
                 First Admin
@@ -179,8 +179,8 @@ export default function LoginPage() {
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4 text-xs">
               {mode !== "login" && (
                 <div>
-                  <label className="mb-1.5 block font-medium text-zinc-300">
-                    Full Name <span className="text-rose-400">*</span>
+                  <label className="mb-1.5 block font-medium text-[#352C28]">
+                    Full Name <span className="text-[#BB6666]">*</span>
                   </label>
                   <input
                     type="text"
@@ -189,14 +189,14 @@ export default function LoginPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                    className="w-full rounded-[9px] border border-[#E9DED2] bg-white px-3 py-2 font-heading text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                   />
                 </div>
               )}
 
               {mode === "register" && (
                 <div>
-                  <label className="mb-1.5 block font-medium text-zinc-300">
+                  <label className="mb-1.5 block font-medium text-[#352C28]">
                     Department
                   </label>
                   <input
@@ -204,14 +204,14 @@ export default function LoginPage() {
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
                     placeholder="Engineering"
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                    className="w-full rounded-[9px] border border-[#E9DED2] bg-white px-3 py-2 font-heading text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label className="mb-1.5 block font-medium text-zinc-300">
-                  Email Address <span className="text-rose-400">*</span>
+                <label className="mb-1.5 block font-medium text-[#352C28]">
+                  Email Address <span className="text-[#BB6666]">*</span>
                 </label>
                 <input
                   type="email"
@@ -219,13 +219,13 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@workforce360.com"
-                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-[9px] border border-[#E9DED2] bg-white px-3 py-2 font-heading text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block font-medium text-zinc-300">
-                  Password <span className="text-rose-400">*</span>
+                <label className="mb-1.5 block font-medium text-[#352C28]">
+                  Password <span className="text-[#BB6666]">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -235,12 +235,12 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pl-3 pr-9 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                    className="w-full rounded-[9px] border border-[#E9DED2] bg-white py-2 pl-3 pr-9 font-heading text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute right-2.5 top-2 text-zinc-500 hover:text-zinc-300"
+                    className="absolute right-2.5 top-2 text-[#A59A91] hover:text-[#352C28]"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
@@ -253,7 +253,7 @@ export default function LoginPage() {
               </div>
 
               {error && (
-                <div className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-[11px] text-rose-300">
+                <div className="rounded-lg border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-[11px] text-[#8C3B3B]">
                   {error}
                 </div>
               )}
@@ -261,7 +261,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C99591] py-2.5 text-xs font-semibold text-white transition hover:bg-[#B98283] disabled:opacity-60"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>
@@ -276,11 +276,11 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3 text-[11px] text-zinc-500">
+            <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-[11px] text-[#A59A91]">
               <span className="inline-flex items-center gap-1">
                 <Lock className="h-3 w-3" /> JWT + Argon2id Secured
               </span>
-              <Link href="/" className="text-violet-400 hover:text-violet-300">
+              <Link href="/" className="font-medium text-[#B88B72] hover:text-[#493A34]">
                 Back to Dashboard
               </Link>
             </div>

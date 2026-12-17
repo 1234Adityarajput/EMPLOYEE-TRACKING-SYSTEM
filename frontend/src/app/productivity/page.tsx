@@ -62,24 +62,24 @@ function OverviewKpiCard({ item }: { item: KpiDeltaCard }) {
         : Minus;
   const badgeCls =
     item.trend_direction === "flat"
-      ? "border-zinc-700 bg-zinc-900 text-zinc-400"
+      ? "border-[#D5B9A9] bg-[#E8D9C7]/55 text-[#776B63]"
       : item.trend_is_positive
-        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-        : "border-rose-500/30 bg-rose-500/10 text-rose-300";
+        ? "border-[#54856D]/30 bg-[#54856D]/10 text-[#3E6B55]"
+        : "border-[#BB6666]/30 bg-[#BB6666]/10 text-[#9E4949]";
 
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-zinc-400">{item.label}</span>
-        <div className="flex h-7 w-7 items-center justify-center rounded-md border border-violet-500/25 bg-violet-500/10 text-violet-300">
+        <span className="text-xs font-medium text-[#776B63]">{item.label}</span>
+        <div className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D5B9A9] bg-[#C99591]/12 text-[#8A614A]">
           <Icon className="h-3.5 w-3.5" />
         </div>
       </div>
-      <div className="mt-2.5 text-2xl font-semibold tracking-tight text-zinc-50">
+      <div className="mt-2.5 text-2xl font-semibold tracking-tight text-[#352C28]">
         {item.formatted_value}
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
-        <span className="truncate text-zinc-500">
+        <span className="truncate text-[#352C28]0">
           {item.formatted_previous !== null
             ? `Prev: ${item.formatted_previous}`
             : item.comparison_label}
@@ -227,7 +227,7 @@ export default function ProductivityOverviewPage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
       {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <div className="flex items-center gap-2">
             <Badge variant="amber">DEMO DATA</Badge>
             <span>
@@ -237,7 +237,7 @@ export default function ProductivityOverviewPage() {
           <button
             type="button"
             onClick={openAuthModal}
-            className="rounded-md bg-violet-600 px-3 py-1.5 font-medium text-white hover:bg-violet-500"
+            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
           >
             Sign In for Live Analytics
           </button>
@@ -266,30 +266,30 @@ export default function ProductivityOverviewPage() {
       />
 
       {error ? (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div className="rounded-lg border border-[#BB6666]/30 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#8C3B3B]">
           {error}
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-800/90 bg-[#111114] px-4 py-2.5 text-xs text-zinc-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E9DED2] bg-[#FAF7F2] px-4 py-2.5 text-xs text-[#776B63]">
         <span>{data.data_availability_note}</span>
         <div className="flex items-center gap-2">
           <Link
             href="/analytics/employees"
-            className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-300 hover:border-zinc-700 hover:text-zinc-100"
+            className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28] hover:border-[#D5B9A9] hover:text-[#352C28]"
           >
             Employee Analytics
           </Link>
           <Link
             href="/analytics/departments"
-            className="rounded border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-zinc-300 hover:border-zinc-700 hover:text-zinc-100"
+            className="rounded border border-[#E9DED2] bg-white px-2.5 py-1 text-[#352C28] hover:border-[#D5B9A9] hover:text-[#352C28]"
           >
             Department Analytics
           </Link>
           <button
             type="button"
             onClick={() => setShowRulesModal((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded border border-violet-500/40 bg-violet-500/10 px-2.5 py-1 text-violet-200 hover:bg-violet-500/20"
+            className="inline-flex items-center gap-1.5 rounded border border-[#D5B9A9] bg-[#C99591]/12 px-2.5 py-1 text-[#493A34] hover:bg-[#C99591]/25"
           >
             <Settings2 className="h-3.5 w-3.5" />
             <span>Calculation Rules & Formulas</span>
@@ -298,7 +298,7 @@ export default function ProductivityOverviewPage() {
       </div>
 
       {showRulesModal ? (
-        <Card className="border-violet-500/30">
+        <Card className="border-[#D5B9A9]">
           <CardHeader
             title="Centralized Productivity Calculation Engine"
             subtitle="Documented formulas and configurable business rules (idle & breaks are never counted as active work)."
@@ -308,21 +308,21 @@ export default function ProductivityOverviewPage() {
               {Object.entries(data.rules.formulas).map(([k, formula]) => (
                 <div
                   key={k}
-                  className="rounded border border-zinc-800 bg-zinc-950/70 px-3 py-2"
+                  className="rounded border border-[#E9DED2] bg-[#FAF7F2] px-3 py-2"
                 >
-                  <div className="font-semibold text-violet-300">
+                  <div className="font-semibold text-[#8A614A]">
                     {k.replace(/_/g, " ").toUpperCase()}
                   </div>
-                  <div className="mt-0.5 text-zinc-400">{formula}</div>
+                  <div className="mt-0.5 text-[#776B63]">{formula}</div>
                 </div>
               ))}
             </div>
             <div className="space-y-3 text-xs">
-              <div className="font-semibold text-zinc-200">
+              <div className="font-semibold text-[#352C28]">
                 Configurable Business Rules
               </div>
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/70 p-3">
-                <span className="text-zinc-300">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] p-3">
+                <span className="text-[#352C28]">
                   Exclude breaks from tracked working time
                 </span>
                 <input
@@ -332,8 +332,8 @@ export default function ProductivityOverviewPage() {
                   onChange={(e) => setRuleExcludeBreaks(e.target.checked)}
                 />
               </label>
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/70 p-3">
-                <span className="text-zinc-300">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] p-3">
+                <span className="text-[#352C28]">
                   Exclude idle time from tracked working time
                 </span>
                 <input
@@ -343,8 +343,8 @@ export default function ProductivityOverviewPage() {
                   onChange={(e) => setRuleExcludeIdle(e.target.checked)}
                 />
               </label>
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/70 p-3">
-                <span className="text-zinc-300">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] p-3">
+                <span className="text-[#352C28]">
                   Include unclassified apps in productivity denominator
                 </span>
                 <input
@@ -354,8 +354,8 @@ export default function ProductivityOverviewPage() {
                   onChange={(e) => setRuleIncludeUnclassified(e.target.checked)}
                 />
               </label>
-              <label className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950/70 p-3">
-                <span className="text-zinc-300">
+              <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#FAF7F2] p-3">
+                <span className="text-[#352C28]">
                   Minimum valid session duration (seconds)
                 </span>
                 <input
@@ -367,7 +367,7 @@ export default function ProductivityOverviewPage() {
                   onChange={(e) =>
                     setRuleMinSessionSec(Number(e.target.value) || 0)
                   }
-                  className="w-24 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-right text-zinc-100"
+                  className="w-24 rounded border border-[#D5B9A9] bg-[#E8D9C7]/55 px-2 py-1 text-right text-[#352C28]"
                 />
               </label>
               {isAdmin && showLive ? (
@@ -375,12 +375,12 @@ export default function ProductivityOverviewPage() {
                   type="button"
                   disabled={savingRules}
                   onClick={() => void handleSaveRules()}
-                  className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+                  className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
                 >
                   {savingRules ? "Saving Rules..." : "Save & Recalculate"}
                 </button>
               ) : (
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-[#352C28]0">
                   Sign in as an Administrator to modify organization calculation rules.
                 </p>
               )}
@@ -406,17 +406,17 @@ export default function ProductivityOverviewPage() {
             title="Active vs Idle vs Break"
             subtitle="Non-overlapping session time split"
             slices={data.time_distribution}
-            colorMap={{ active: "#10b981", idle: "#f59e0b", break: "#8b5cf6" }}
+            colorMap={{ active: "#54856D", idle: "#C59653", break: "#C99591" }}
           />
           <DistributionCard
             title="Application Usage Classification"
             subtitle="Productive vs neutral vs unproductive"
             slices={data.app_usage_distribution}
             colorMap={{
-              productive: "#10b981",
-              neutral: "#8b5cf6",
-              unproductive: "#f43f5e",
-              unclassified: "#52525b",
+              productive: "#54856D",
+              neutral: "#C99591",
+              unproductive: "#BB6666",
+              unclassified: "#A89789",
             }}
           />
         </div>

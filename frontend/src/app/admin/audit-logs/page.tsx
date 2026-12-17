@@ -71,10 +71,10 @@ export default function AuditLogsPage() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
             Append-Only System Audit Logs
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Immutable security, authentication, device credential, monitoring policy, user/RBAC, backup, and retention audit trail.
           </p>
         </div>
@@ -83,7 +83,7 @@ export default function AuditLogsPage() {
             type="button"
             onClick={() => void load()}
             disabled={!authToken || loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -92,7 +92,7 @@ export default function AuditLogsPage() {
             type="button"
             onClick={() => void handleExport()}
             disabled={!authToken}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#C99591] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -104,9 +104,9 @@ export default function AuditLogsPage() {
       <AdminAuthNotice authToken={authToken} onSignIn={openAuthModal} />
       <ErrorBanner message={error} />
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-800/90 bg-[#111114] p-4 text-xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-4 text-xs">
         <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-500" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#352C28]0" />
           <input
             value={search}
             onChange={(e) => {
@@ -114,7 +114,7 @@ export default function AuditLogsPage() {
               setSearch(e.target.value);
             }}
             placeholder="Search actor, action, module, entity..."
-            className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-zinc-200"
+            className="w-full rounded-lg border border-[#E9DED2] bg-white py-1.5 pl-8 pr-3 text-[#352C28]"
           />
         </div>
         <select
@@ -123,7 +123,7 @@ export default function AuditLogsPage() {
             setPage(1);
             setModuleFilter(e.target.value);
           }}
-          className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-200"
+          className="rounded-lg border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28]"
         >
           <option value="">All Modules</option>
           <option value="authentication">Authentication</option>
@@ -140,7 +140,7 @@ export default function AuditLogsPage() {
             setPage(1);
             setResultFilter(e.target.value);
           }}
-          className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-zinc-200"
+          className="rounded-lg border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28]"
         >
           <option value="">All Results</option>
           <option value="success">Success</option>
@@ -149,9 +149,9 @@ export default function AuditLogsPage() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-zinc-800/90 bg-[#111114]">
+      <div className="overflow-x-auto rounded-xl border border-[#E9DED2] bg-[#FAF7F2]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+          <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
             <tr>
               <th className="px-4 py-3">Timestamp</th>
               <th className="px-4 py-3">User / Role</th>
@@ -162,46 +162,46 @@ export default function AuditLogsPage() {
               <th className="px-4 py-3 text-right">Inspect</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/80">
+          <tbody className="divide-y divide-[#E9DED2]">
             {(data?.items ?? []).length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-zinc-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-[#352C28]0">
                   No audit records match current filters.
                 </td>
               </tr>
             ) : (
               data!.items.map((row) => (
-                <tr key={row.id} className="hover:bg-zinc-900/40">
-                  <td className="px-4 py-3 text-zinc-400">{formatDateTime(row.occurred_at)}</td>
+                <tr key={row.id} className="hover:bg-[#E8D9C7]/45">
+                  <td className="px-4 py-3 text-[#776B63]">{formatDateTime(row.occurred_at)}</td>
                   <td className="px-4 py-3">
-                    <div className="font-medium text-zinc-200">{row.actor_email ?? "system"}</div>
-                    <div className="text-[11px] uppercase text-zinc-500">
+                    <div className="font-medium text-[#352C28]">{row.actor_email ?? "system"}</div>
+                    <div className="text-[11px] uppercase text-[#352C28]0">
                       {row.actor_role ?? "system"}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-zinc-300">{row.module}</td>
-                  <td className="px-4 py-3 font-mono text-zinc-200">{row.action}</td>
+                  <td className="px-4 py-3 text-[#352C28]">{row.module}</td>
+                  <td className="px-4 py-3 font-mono text-[#352C28]">{row.action}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] capitalize ${
                         row.result === "success"
-                          ? "bg-emerald-500/15 text-emerald-300"
+                          ? "bg-[#54856D]/14 text-[#3E6B55]"
                           : row.result === "denied"
-                          ? "bg-amber-500/15 text-amber-300"
-                          : "bg-rose-500/15 text-rose-300"
+                          ? "bg-[#C59653]/14 text-[#8C6429]"
+                          : "bg-[#BB6666]/14 text-[#9E4949]"
                       }`}
                     >
                       {row.result}
                     </span>
                   </td>
-                  <td className="max-w-xs truncate px-4 py-3 text-zinc-400">
+                  <td className="max-w-xs truncate px-4 py-3 text-[#776B63]">
                     {row.details ?? "—"}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => setDetail(row)}
-                      className="rounded border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 hover:bg-zinc-800"
+                      className="rounded border border-[#E9DED2] bg-[#E8D9C7]/55 p-1.5 text-[#352C28] hover:bg-[#E8D9C7]/75"
                     >
                       <Eye className="h-3.5 w-3.5" />
                     </button>
@@ -214,7 +214,7 @@ export default function AuditLogsPage() {
       </div>
 
       {data && data.total_pages > 1 && (
-        <div className="flex items-center justify-between text-xs text-zinc-400">
+        <div className="flex items-center justify-between text-xs text-[#776B63]">
           <span>
             Page {data.page} of {data.total_pages} ({data.total} records)
           </span>
@@ -223,7 +223,7 @@ export default function AuditLogsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded border border-zinc-800 px-3 py-1 disabled:opacity-40"
+              className="rounded border border-[#E9DED2] px-3 py-1 disabled:opacity-40"
             >
               Previous
             </button>
@@ -231,7 +231,7 @@ export default function AuditLogsPage() {
               type="button"
               disabled={page >= data.total_pages}
               onClick={() => setPage((p) => p + 1)}
-              className="rounded border border-zinc-800 px-3 py-1 disabled:opacity-40"
+              className="rounded border border-[#E9DED2] px-3 py-1 disabled:opacity-40"
             >
               Next
             </button>
@@ -240,32 +240,32 @@ export default function AuditLogsPage() {
       )}
 
       {detail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-lg space-y-3 rounded-xl border border-zinc-800 bg-[#111114] p-6 text-xs">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-100">
-                <ScrollText className="h-4 w-4 text-violet-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4">
+          <div className="w-full max-w-lg space-y-3 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-6 text-xs">
+            <div className="flex items-center justify-between border-b border-[#E9DED2] pb-2">
+              <h3 className="flex items-center gap-2 text-sm font-bold text-[#352C28]">
+                <ScrollText className="h-4 w-4 text-[#B88B72]" />
                 Audit Log Detail
               </h3>
               <button
                 type="button"
                 onClick={() => setDetail(null)}
-                className="rounded border border-zinc-800 px-2.5 py-1 text-zinc-300"
+                className="rounded border border-[#E9DED2] px-2.5 py-1 text-[#352C28]"
               >
                 Close
               </button>
             </div>
-            <div className="space-y-1.5 text-zinc-300">
-              <div><span className="text-zinc-500">Log ID:</span> {detail.id}</div>
-              <div><span className="text-zinc-500">Actor:</span> {detail.actor_email ?? "system"} ({detail.actor_role ?? "—"})</div>
-              <div><span className="text-zinc-500">Action:</span> {detail.action} · Module: {detail.module}</div>
-              <div><span className="text-zinc-500">Entity:</span> {detail.entity_type ?? "—"} / {detail.entity_reference ?? "—"}</div>
-              <div><span className="text-zinc-500">IP Address:</span> {detail.ip_address ?? "—"}</div>
-              <div><span className="text-zinc-500">Timestamp:</span> {formatDateTime(detail.occurred_at)}</div>
-              <div><span className="text-zinc-500">Details:</span> {detail.details ?? "—"}</div>
+            <div className="space-y-1.5 text-[#352C28]">
+              <div><span className="text-[#352C28]0">Log ID:</span> {detail.id}</div>
+              <div><span className="text-[#352C28]0">Actor:</span> {detail.actor_email ?? "system"} ({detail.actor_role ?? "—"})</div>
+              <div><span className="text-[#352C28]0">Action:</span> {detail.action} · Module: {detail.module}</div>
+              <div><span className="text-[#352C28]0">Entity:</span> {detail.entity_type ?? "—"} / {detail.entity_reference ?? "—"}</div>
+              <div><span className="text-[#352C28]0">IP Address:</span> {detail.ip_address ?? "—"}</div>
+              <div><span className="text-[#352C28]0">Timestamp:</span> {formatDateTime(detail.occurred_at)}</div>
+              <div><span className="text-[#352C28]0">Details:</span> {detail.details ?? "—"}</div>
             </div>
             {detail.metadata_json && (
-              <pre className="max-h-48 overflow-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300">
+              <pre className="max-h-48 overflow-auto rounded-lg border border-[#E9DED2] bg-white p-3 font-mono text-[11px] text-[#352C28]">
                 {JSON.stringify(detail.metadata_json, null, 2)}
               </pre>
             )}

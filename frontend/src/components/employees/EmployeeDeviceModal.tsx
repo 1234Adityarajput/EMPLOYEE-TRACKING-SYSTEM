@@ -58,23 +58,23 @@ export function AssignDeviceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4 backdrop-blur-[1px]">
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl"
+        className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
       >
-        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
           <div className="flex items-center gap-2">
-            <Laptop className="h-4 w-4 text-violet-400" />
-            <h3 className="text-sm font-semibold text-zinc-100">
+            <Laptop className="h-4 w-4 text-[#B88B72]" />
+            <h3 className="text-sm font-semibold text-[#352C28]">
               Assign Workstation Device
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+            className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
           >
             <X className="h-4 w-4" />
           </button>
@@ -85,14 +85,14 @@ export function AssignDeviceModal({
           className="space-y-4 p-5 text-xs"
         >
           {error ? (
-            <div className="rounded border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-rose-300">
+            <div className="rounded border border-[#BB6666]/35 bg-[#BB6666]/10 px-3 py-2 text-[#9E4949]">
               {error}
             </div>
           ) : null}
 
           <div>
-            <label className="mb-1 block font-medium text-zinc-300">
-              Device Name <span className="text-rose-400">*</span>
+            <label className="mb-1 block font-medium text-[#352C28]">
+              Device Name <span className="text-[#BB6666]">*</span>
             </label>
             <input
               type="text"
@@ -100,13 +100,13 @@ export function AssignDeviceModal({
               value={deviceName}
               onChange={(e) => setDeviceName(e.target.value)}
               placeholder="WIN11-ENG-204"
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-zinc-300">
-              Device ID / Fingerprint <span className="text-rose-400">*</span>
+            <label className="mb-1 block font-medium text-[#352C28]">
+              Device ID / Fingerprint <span className="text-[#BB6666]">*</span>
             </label>
             <input
               type="text"
@@ -114,38 +114,38 @@ export function AssignDeviceModal({
               value={deviceIdentifier}
               onChange={(e) => setDeviceIdentifier(e.target.value)}
               placeholder="DEV-WIN11-204"
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block font-medium text-zinc-300">
-                Operating System <span className="text-rose-400">*</span>
+              <label className="mb-1 block font-medium text-[#352C28]">
+                Operating System <span className="text-[#BB6666]">*</span>
               </label>
               <input
                 type="text"
                 required
                 value={osName}
                 onChange={(e) => setOsName(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-zinc-300">
+              <label className="mb-1 block font-medium text-[#352C28]">
                 OS Version
               </label>
               <input
                 type="text"
                 value={osVersion}
                 onChange={(e) => setOsVersion(e.target.value)}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block font-medium text-zinc-300">
+            <label className="mb-1 block font-medium text-[#352C28]">
               Agent Version
             </label>
             <input
@@ -153,7 +153,7 @@ export function AssignDeviceModal({
               required
               value={agentVersion}
               onChange={(e) => setAgentVersion(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 font-mono text-zinc-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 font-mono text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             />
           </div>
 
@@ -161,14 +161,14 @@ export function AssignDeviceModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 font-medium text-zinc-300 hover:bg-zinc-800"
+              className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-50"
+              className="rounded-md bg-[#C99591] px-4 py-2 font-medium text-white hover:bg-[#B98283] disabled:opacity-50"
             >
               {submitting ? "Assigning..." : "Assign Device"}
             </button>
@@ -189,16 +189,16 @@ export function DeviceDetailModal({
   if (!device) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352C28]/45 p-4 backdrop-blur-[1px]">
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md rounded-lg border border-zinc-800 bg-[#111114] shadow-2xl"
+        className="w-full max-w-md rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_18px_44px_-14px_rgba(73,58,52,0.2)]"
       >
-        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E9DED2] px-5 py-4">
           <div className="flex items-center gap-2">
-            <Laptop className="h-4 w-4 text-violet-400" />
-            <h3 className="text-sm font-semibold text-zinc-100">
+            <Laptop className="h-4 w-4 text-[#B88B72]" />
+            <h3 className="text-sm font-semibold text-[#352C28]">
               {device.device_name}
             </h3>
             {device.is_demo ? <Badge variant="amber">DEMO</Badge> : null}
@@ -206,7 +206,7 @@ export function DeviceDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-zinc-400 hover:bg-zinc-800"
+            className="rounded p-1 text-[#776B63] hover:bg-[#E8D9C7]/75"
           >
             <X className="h-4 w-4" />
           </button>
@@ -229,19 +229,19 @@ export function DeviceDetailModal({
           ].map(([k, v]) => (
             <div
               key={k}
-              className="flex items-center justify-between border-b border-zinc-800/60 pb-2"
+              className="flex items-center justify-between border-b border-[#E9DED2] pb-2"
             >
-              <span className="text-zinc-400">{k}</span>
-              <span className="font-mono text-zinc-100">{v}</span>
+              <span className="text-[#776B63]">{k}</span>
+              <span className="font-mono text-[#352C28]">{v}</span>
             </div>
           ))}
         </div>
 
-        <div className="flex justify-end border-t border-zinc-800 px-5 py-3">
+        <div className="flex justify-end border-t border-[#E9DED2] px-5 py-3">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             Close
           </button>

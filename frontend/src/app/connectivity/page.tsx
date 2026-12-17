@@ -95,10 +95,10 @@ export default function ConnectivityPage() {
           <Badge variant="emerald" dot>
             Live Integration Suite
           </Badge>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-50">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#352C28]">
             API & Authentication Diagnostics
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#776B63]">
             Execute live HTTP probes from the Next.js frontend against FastAPI
             endpoints, PostgreSQL readiness, and JWT/RBAC verification.
           </p>
@@ -108,7 +108,7 @@ export default function ConnectivityPage() {
           type="button"
           onClick={() => void runDiagnostics()}
           disabled={runningSuite}
-          className="inline-flex items-center gap-2 rounded-md bg-violet-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#B98283] disabled:opacity-50"
         >
           <Play className="h-3.5 w-3.5" />
           <span>{runningSuite ? "Running Probes..." : "Run All Endpoint Probes"}</span>
@@ -121,7 +121,7 @@ export default function ConnectivityPage() {
           title="Frontend-to-Backend Endpoint Matrix"
           subtitle="Measures CORS, HTTP status, X-Request-ID propagation, and response latency."
         />
-        <div className="divide-y divide-zinc-800/70">
+        <div className="divide-y divide-[#E9DED2]">
           {diagnostics.map((row) => {
             const res = row.result;
             return (
@@ -129,17 +129,17 @@ export default function ConnectivityPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {!res ? (
-                      <span className="h-2 w-2 rounded-full bg-zinc-600" />
+                      <span className="h-2 w-2 rounded-full bg-[#A89789]" />
                     ) : res.ok ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      <CheckCircle2 className="h-4 w-4 text-[#54856D]" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-rose-400" />
+                      <XCircle className="h-4 w-4 text-[#BB6666]" />
                     )}
                     <div>
-                      <div className="text-xs font-semibold text-zinc-100">
+                      <div className="text-xs font-semibold text-[#352C28]">
                         {row.label}
                       </div>
-                      <code className="font-mono text-[11px] text-zinc-400">
+                      <code className="font-mono text-[11px] text-[#776B63]">
                         GET {row.endpoint}
                       </code>
                     </div>
@@ -153,7 +153,7 @@ export default function ConnectivityPage() {
                         </Badge>
                         <Badge variant="neutral">{res.latencyMs} ms</Badge>
                         {res.requestId ? (
-                          <span className="hidden font-mono text-[11px] text-zinc-500 md:inline">
+                          <span className="hidden font-mono text-[11px] text-[#352C28]0 md:inline">
                             req: {res.requestId.slice(0, 8)}
                           </span>
                         ) : null}
@@ -165,7 +165,7 @@ export default function ConnectivityPage() {
                 </div>
 
                 {res ? (
-                  <pre className="max-h-44 overflow-auto rounded-md border border-zinc-800/80 bg-[#09090b] p-3 font-mono text-[11px] text-zinc-300">
+                  <pre className="max-h-44 overflow-auto rounded-md border border-[#E9DED2] bg-[#F5EFE6] p-3 font-mono text-[11px] text-[#352C28]">
                     {JSON.stringify(
                       res.ok
                         ? res.data
@@ -192,14 +192,14 @@ export default function ConnectivityPage() {
             title="Authentication & RBAC Live Tester"
             subtitle="Test Argon2id registration, JWT login, /auth/me, and role guards."
             action={
-              <div className="inline-flex rounded-md border border-zinc-800 bg-zinc-950 p-0.5 text-xs">
+              <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setAuthMode("register")}
                   className={`rounded px-2.5 py-1 font-medium ${
                     authMode === "register"
-                      ? "bg-zinc-800 text-zinc-100"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#E6D8CA] text-[#352C28]"
+                      : "text-[#776B63] hover:text-[#352C28]"
                   }`}
                 >
                   Register
@@ -209,8 +209,8 @@ export default function ConnectivityPage() {
                   onClick={() => setAuthMode("login")}
                   className={`rounded px-2.5 py-1 font-medium ${
                     authMode === "login"
-                      ? "bg-zinc-800 text-zinc-100"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#E6D8CA] text-[#352C28]"
+                      : "text-[#776B63] hover:text-[#352C28]"
                   }`}
                 >
                   Login
@@ -220,7 +220,7 @@ export default function ConnectivityPage() {
           />
           <form onSubmit={(e) => void handleAuthSubmit(e)} className="space-y-3.5 p-5">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Work Email
               </label>
               <input
@@ -229,14 +229,14 @@ export default function ConnectivityPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.morgan@company.com"
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-violet-500/60 focus:outline-none"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
 
             {authMode === "register" ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1 block text-xs font-medium text-[#352C28]">
                     Full Name
                   </label>
                   <input
@@ -246,11 +246,11 @@ export default function ConnectivityPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-violet-500/60 focus:outline-none"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-zinc-300">
+                  <label className="mb-1 block text-xs font-medium text-[#352C28]">
                     Department (Optional)
                   </label>
                   <input
@@ -258,14 +258,14 @@ export default function ConnectivityPage() {
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
                     placeholder="Engineering"
-                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-violet-500/60 focus:outline-none"
+                    className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
                   />
                 </div>
               </div>
             ) : null}
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-300">
+              <label className="mb-1 block text-xs font-medium text-[#352C28]">
                 Password
               </label>
               <input
@@ -275,7 +275,7 @@ export default function ConnectivityPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-violet-500/60 focus:outline-none"
+                className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:border-[#D5B9A9] focus:outline-none"
               />
             </div>
 
@@ -283,7 +283,7 @@ export default function ConnectivityPage() {
               <button
                 type="submit"
                 disabled={authBusy}
-                className="inline-flex items-center gap-1.5 rounded-md bg-violet-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#B98283] disabled:opacity-50"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>
@@ -299,7 +299,7 @@ export default function ConnectivityPage() {
                 type="button"
                 disabled={!token || authBusy}
                 onClick={() => void handleCheckMe()}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800 disabled:opacity-40"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] transition-colors hover:bg-[#E8D9C7]/75 disabled:opacity-40"
               >
                 Verify /auth/me
               </button>
@@ -308,7 +308,7 @@ export default function ConnectivityPage() {
                 type="button"
                 disabled={!token || authBusy}
                 onClick={() => void handleCheckAdminRbac()}
-                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800 disabled:opacity-40"
+                className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] transition-colors hover:bg-[#E8D9C7]/75 disabled:opacity-40"
               >
                 Test Admin RBAC Guard
               </button>
@@ -341,7 +341,7 @@ export default function ConnectivityPage() {
                   </Badge>
                   <Badge variant="neutral">{authOutput.latencyMs} ms</Badge>
                 </div>
-                <pre className="max-h-72 overflow-auto rounded-md border border-zinc-800 bg-[#09090b] p-3.5 font-mono text-[11px] text-zinc-300">
+                <pre className="max-h-72 overflow-auto rounded-md border border-[#E9DED2] bg-[#F5EFE6] p-3.5 font-mono text-[11px] text-[#352C28]">
                   {JSON.stringify(
                     authOutput.ok
                       ? authOutput.data
@@ -356,12 +356,12 @@ export default function ConnectivityPage() {
                 </pre>
               </div>
             ) : (
-              <div className="flex h-full min-h-48 flex-col items-center justify-center rounded-md border border-dashed border-zinc-800 bg-zinc-950/50 p-6 text-center">
-                <ShieldAlert className="h-6 w-6 text-zinc-600" />
-                <p className="mt-2 text-xs font-medium text-zinc-300">
+              <div className="flex h-full min-h-48 flex-col items-center justify-center rounded-md border border-dashed border-[#E9DED2] bg-[#F5EFE6]/65 p-6 text-center">
+                <ShieldAlert className="h-6 w-6 text-[#A59A91]" />
+                <p className="mt-2 text-xs font-medium text-[#352C28]">
                   No authentication probe executed yet
                 </p>
-                <p className="mt-1 max-w-xs text-[11px] text-zinc-500">
+                <p className="mt-1 max-w-xs text-[11px] text-[#352C28]0">
                   Ensure PostgreSQL is configured and Alembic migrations have
                   been applied, then submit the form to test JWT & RBAC.
                 </p>

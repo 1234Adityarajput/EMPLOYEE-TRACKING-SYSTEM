@@ -90,10 +90,10 @@ export default function BackupManagementPage() {
     <div className="space-y-6 p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-xl font-bold tracking-tight text-[#352C28]">
             Backup & Recovery Management
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#776B63]">
             Create real database backup snapshots verified via SHA-256 checksums before marking successful, and execute confirmed restoration.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function BackupManagementPage() {
           type="button"
           onClick={() => void load()}
           disabled={!authToken || loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -114,27 +114,27 @@ export default function BackupManagementPage() {
 
       <form
         onSubmit={handleCreateBackup}
-        className="flex flex-col gap-3 rounded-xl border border-zinc-800/90 bg-[#111114] p-4 text-xs sm:flex-row sm:items-center"
+        className="flex flex-col gap-3 rounded-xl border border-[#E9DED2] bg-[#FAF7F2] p-4 text-xs sm:flex-row sm:items-center"
       >
         <input
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Optional backup label or release note (e.g., Pre-migration checkpoint)..."
-          className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-zinc-200"
+          className="flex-1 rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28]"
         />
         <button
           type="submit"
           disabled={!authToken || creating}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 font-semibold text-white hover:bg-violet-500 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#C99591] px-4 py-2 font-semibold text-white hover:bg-[#B98283] disabled:opacity-50"
         >
           <Plus className="h-3.5 w-3.5" />
           {creating ? "Creating & Verifying..." : "Create Verified Backup"}
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-zinc-800/90 bg-[#111114]">
+      <div className="overflow-x-auto rounded-xl border border-[#E9DED2] bg-[#FAF7F2]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400">
+          <thead className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
             <tr>
               <th className="px-4 py-3">Backup Code</th>
               <th className="px-4 py-3">Type</th>
@@ -145,41 +145,41 @@ export default function BackupManagementPage() {
               <th className="px-4 py-3 text-right">Recovery</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/80">
+          <tbody className="divide-y divide-[#E9DED2]">
             {backups.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-zinc-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-[#352C28]0">
                   No verified database backups created yet.
                 </td>
               </tr>
             ) : (
               backups.map((b) => (
-                <tr key={b.id} className="hover:bg-zinc-900/40">
+                <tr key={b.id} className="hover:bg-[#E8D9C7]/45">
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-2 font-mono font-semibold text-zinc-100">
-                      <Archive className="h-3.5 w-3.5 text-violet-400" />
+                    <div className="flex items-center gap-2 font-mono font-semibold text-[#352C28]">
+                      <Archive className="h-3.5 w-3.5 text-[#B88B72]" />
                       {b.backup_code}
                     </div>
-                    {b.notes && <div className="text-[11px] text-zinc-500">{b.notes}</div>}
+                    {b.notes && <div className="text-[11px] text-[#352C28]0">{b.notes}</div>}
                   </td>
-                  <td className="px-4 py-3 text-zinc-300">{b.backup_type}</td>
-                  <td className="px-4 py-3 font-mono text-zinc-200">{formatBytes(b.size_bytes)}</td>
+                  <td className="px-4 py-3 text-[#352C28]">{b.backup_type}</td>
+                  <td className="px-4 py-3 font-mono text-[#352C28]">{formatBytes(b.size_bytes)}</td>
                   <td className="px-4 py-3">
-                    <div className="inline-flex items-center gap-1 text-emerald-300">
+                    <div className="inline-flex items-center gap-1 text-[#3E6B55]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {b.verification_status}
                     </div>
                     {b.sha256_checksum && (
-                      <div className="font-mono text-[10px] text-zinc-500">
+                      <div className="font-mono text-[10px] text-[#352C28]0">
                         {b.sha256_checksum.slice(0, 20)}...
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-zinc-400">{formatDateTime(b.created_at)}</td>
-                  <td className="px-4 py-3 capitalize text-zinc-200">
+                  <td className="px-4 py-3 text-[#776B63]">{formatDateTime(b.created_at)}</td>
+                  <td className="px-4 py-3 capitalize text-[#352C28]">
                     {b.status}
                     {b.restored_at && (
-                      <div className="text-[10px] text-sky-400">
+                      <div className="text-[10px] text-[#7189A8]">
                         Restored {formatDateTime(b.restored_at)}
                       </div>
                     )}
@@ -188,7 +188,7 @@ export default function BackupManagementPage() {
                     <button
                       type="button"
                       onClick={() => setRestoreTarget(b)}
-                      className="inline-flex items-center gap-1 rounded border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-200 hover:bg-amber-500/20"
+                      className="inline-flex items-center gap-1 rounded border border-[#C59653]/35 bg-[#C59653]/10 px-2.5 py-1 text-[11px] text-[#7A5722] hover:bg-[#C59653]/22"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Verify & Restore
