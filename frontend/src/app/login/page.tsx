@@ -8,7 +8,6 @@ import {
   Eye,
   EyeOff,
   KeyRound,
-  Lock,
   LogOut,
   ShieldCheck,
 } from "lucide-react";
@@ -17,7 +16,7 @@ import { apiClient } from "@/lib/api-client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { healthProbe, currentUser, authenticate, signOut } = useSystemTelemetry();
+  const { currentUser, authenticate, signOut } = useSystemTelemetry();
 
   const [mode, setMode] = useState<"login" | "register" | "bootstrap">("login");
   const [email, setEmail] = useState("");
@@ -27,9 +26,6 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const apiOnline = Boolean(healthProbe?.ok);
-  const dbStatus = healthProbe?.data?.database.status;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,20 +78,6 @@ export default function LoginPage() {
           <p className="mt-1 text-xs text-[#776B63]">
             Sign in to access System Administration, Live Telemetry, Attendance & Reports
           </p>
-        </div>
-
-        {/* Connectivity Pill */}
-        <div className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_12px_32px_-14px_rgba(73,58,52,0.12)] px-3.5 py-2 text-[11px]">
-          <span className="text-[#776B63]">System Status</span>
-          {!healthProbe ? (
-            <span className="text-[#776B63]">Checking connectivity...</span>
-          ) : apiOnline && dbStatus === "connected" ? (
-            <span className="font-medium text-[#54856D]">
-              Connected ({healthProbe.latencyMs}ms)
-            </span>
-          ) : (
-            <span className="font-medium text-[#BB6666]">Service Unreachable</span>
-          )}
         </div>
 
         {/* Already Authenticated View */}
@@ -275,13 +257,6 @@ export default function LoginPage() {
                 </span>
               </button>
             </form>
-
-            <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-[11px] text-[#A59A91]">
-              <span className="inline-flex items-center gap-1">
-                <Lock className="h-3 w-3" /> Encrypted Session
-              </span>
-              <span>Authentication Required</span>
-            </div>
           </div>
         )}
       </div>
