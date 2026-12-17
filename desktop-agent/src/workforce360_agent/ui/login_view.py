@@ -94,27 +94,6 @@ class LoginView(QWidget):
         self._login_btn.clicked.connect(self._on_submit)
         layout.addWidget(self._login_btn)
 
-        # Connection Footer
-        sep = QFrame()
-        sep.setFrameShape(QFrame.Shape.HLine)
-        sep.setStyleSheet("color: #23232a;")
-        layout.addWidget(sep)
-
-        status_row = QHBoxLayout()
-        self._conn_pill = QLabel("Checking connection...")
-        self._conn_pill.setObjectName("StatusPillWarn")
-        probe_btn = QPushButton("Check")
-        probe_btn.setObjectName("SecondaryButton")
-        probe_btn.clicked.connect(self.health_check_requested.emit)
-        status_row.addWidget(QLabel("Server:"))
-        status_row.addWidget(self._conn_pill, 1)
-        status_row.addWidget(probe_btn)
-        layout.addLayout(status_row)
-
-        api_hint = QLabel(self._api_base)
-        api_hint.setObjectName("MutedText")
-        layout.addWidget(api_hint)
-
         outer.addWidget(card)
 
     def _on_submit(self) -> None:
@@ -147,11 +126,4 @@ class LoginView(QWidget):
             self._error_label.hide()
 
     def set_backend_status(self, ok: bool, detail: str) -> None:
-        if ok:
-            self._conn_pill.setText("Server Connected")
-            self._conn_pill.setObjectName("StatusPillOk")
-        else:
-            self._conn_pill.setText(f"Disconnected ({detail})")
-            self._conn_pill.setObjectName("StatusPillError")
-        self._conn_pill.style().unpolish(self._conn_pill)
-        self._conn_pill.style().polish(self._conn_pill)
+        return
