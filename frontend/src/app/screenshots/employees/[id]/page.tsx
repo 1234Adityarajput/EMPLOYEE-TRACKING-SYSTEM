@@ -13,7 +13,6 @@ import { ScreenshotViewerModal } from "@/components/screenshots/ScreenshotViewer
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import { buildDemoEmployeeTimeline } from "@/lib/screenshot-demo-data";
 import { screenshotApi } from "@/lib/screenshot-service";
 import type {
   EmployeeScreenshotTimelineResponse,
@@ -31,8 +30,7 @@ const DATE_OPTIONS: { key: DateRangeFilter; label: string }[] = [
 export default function EmployeeScreenshotTimelinePage() {
   const params = useParams<{ id: string }>();
   const employeeId = params?.id ?? "";
-  const { authToken, isDemoMode, setDemoMode, openAuthModal } =
-    useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   const [dateRange, setDateRange] = useState<DateRangeFilter>("7d");
@@ -44,12 +42,7 @@ export default function EmployeeScreenshotTimelinePage() {
   const [error, setError] = useState<string | null>(null);
 
   const loadTimeline = useCallback(async () => {
-    if (!employeeId) return;
-    if (isDemoMode) {
-      setData(buildDemoEmployeeTimeline(employeeId));
-      return;
-    }
-    if (!authToken) return;
+    if (!employeeId || !authToken) return;
     setLoading(true);
     setError(null);
     try {
@@ -66,7 +59,7 @@ export default function EmployeeScreenshotTimelinePage() {
     } finally {
       setLoading(false);
     }
-  }, [employeeId, isDemoMode, authToken, dateRange]);
+  }, [employeeId, authToken, dateRange]);
 
   useEffect(() => {
     void loadTimeline();
@@ -93,9 +86,6 @@ export default function EmployeeScreenshotTimelinePage() {
               <h1 className="text-lg font-semibold text-[#352C28]">
                 {data ? data.employee_name : "Employee Screenshot Timeline"}
               </h1>
-              <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
-              </Badge>
             </div>
             {data ? (
               <p className="text-xs text-[#776B63]">
@@ -123,22 +113,6 @@ export default function EmployeeScreenshotTimelinePage() {
               </button>
             ))}
           </div>
-          {!isDemoMode && !authToken ? (
-            <button
-              type="button"
-              onClick={openAuthModal}
-              className="rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white"
-            >
-              Sign In
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => setDemoMode(!isDemoMode)}
-            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28]"
-          >
-            {isDemoMode ? "Live API" : "Demo"}
-          </button>
         </div>
       </div>
 
@@ -226,7 +200,7 @@ export default function EmployeeScreenshotTimelinePage() {
                           <AuthorizedThumbnail
                             item={shot}
                             authToken={authToken}
-                            isDemoMode={isDemoMode}
+                            isDemoMode={false}
                             className="h-36 w-full"
                           />
                           <div className="mt-2 flex items-center justify-between text-[11px] text-[#352C28]">
@@ -256,11 +230,11 @@ export default function EmployeeScreenshotTimelinePage() {
           items={flatScreenshots}
           currentIndex={viewerIndex}
           authToken={authToken}
-          isDemoMode={isDemoMode}
+          isDemoMode={false}
           onClose={() => setViewerIndex(null)}
           onSelectIndex={(idx) => setViewerIndex(idx)}
           onDownload={async (shot) => {
-            if (isDemoMode || !authToken) return;
+            if (!authToken) return;
             await screenshotApi.downloadScreenshot(
               authToken,
               shot.id,

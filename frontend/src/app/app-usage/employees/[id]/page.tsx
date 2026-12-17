@@ -19,7 +19,6 @@ import {
   ClassificationBadge,
   fmtUsageDuration,
 } from "@/components/usage/UsageFormatters";
-import { buildDemoEmployeeUsage } from "@/lib/usage-demo-data";
 import { usageApi } from "@/lib/usage-service";
 import type {
   DateRangeFilter,
@@ -37,8 +36,7 @@ const DATE_OPTIONS: { key: DateRangeFilter; label: string }[] = [
 export default function EmployeeUsageDetailPage() {
   const params = useParams<{ id: string }>();
   const employeeId = params?.id ?? "";
-  const { authToken, isDemoMode, setDemoMode, openAuthModal } =
-    useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
 
   const [dateRange, setDateRange] = useState<DateRangeFilter>("today");
   const [appData, setAppData] =
@@ -50,14 +48,7 @@ export default function EmployeeUsageDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   const loadEmployeeUsage = useCallback(async () => {
-    if (!employeeId) return;
-    if (isDemoMode) {
-      const demo = buildDemoEmployeeUsage(employeeId);
-      setAppData(demo.apps);
-      setWebData(demo.websites);
-      return;
-    }
-    if (!authToken) return;
+    if (!employeeId || !authToken) return;
     setLoading(true);
     setError(null);
     try {
@@ -78,7 +69,7 @@ export default function EmployeeUsageDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [employeeId, isDemoMode, authToken, dateRange]);
+  }, [employeeId, authToken, dateRange]);
 
   useEffect(() => {
     void loadEmployeeUsage();
@@ -100,9 +91,6 @@ export default function EmployeeUsageDetailPage() {
               <h1 className="text-lg font-semibold text-[#352C28]">
                 {appData ? appData.employee_name : "Employee Usage Timeline"}
               </h1>
-              <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
-              </Badge>
             </div>
             {appData ? (
               <p className="text-xs text-[#776B63]">
@@ -130,22 +118,6 @@ export default function EmployeeUsageDetailPage() {
               </button>
             ))}
           </div>
-          {!isDemoMode && !authToken ? (
-            <button
-              type="button"
-              onClick={openAuthModal}
-              className="rounded-md bg-[#C99591] px-3 py-1.5 text-xs font-medium text-white"
-            >
-              Sign In
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => setDemoMode(!isDemoMode)}
-            className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-1.5 text-xs text-[#352C28]"
-          >
-            {isDemoMode ? "Live API" : "Demo"}
-          </button>
         </div>
       </div>
 

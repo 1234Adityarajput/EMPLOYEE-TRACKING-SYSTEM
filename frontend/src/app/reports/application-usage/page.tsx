@@ -7,13 +7,8 @@ import {
   type FilterOption,
 } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import {
-  DEMO_APP_USAGE_REPORT,
-  DEMO_WEBSITE_USAGE_REPORT,
-} from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import type {
@@ -23,10 +18,38 @@ import type {
   WebsiteUsageReportResponse,
 } from "@/types/analytics-reporting";
 
+const EMPTY_APP_USAGE_REPORT: AppUsageReportResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  summary: {},
+  most_used_applications: [],
+  employee_usage: [],
+  department_usage: [],
+  total: 0,
+  page: 1,
+  page_size: 50,
+  total_pages: 1,
+};
+
+const EMPTY_WEBSITE_USAGE_REPORT: WebsiteUsageReportResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  summary: {},
+  most_used_domains: [],
+  employee_usage: [],
+  department_usage: [],
+  total: 0,
+  page: 1,
+  page_size: 50,
+  total_pages: 1,
+};
+
 export default function ApplicationWebsiteReportsPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
+  const { authToken, openAuthModal } = useSystemTelemetry();
   const { pushToast } = useToast();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -37,14 +60,14 @@ export default function ApplicationWebsiteReportsPage() {
   const [tab, setTab] = useState<"apps" | "websites">("apps");
 
   const [departments, setDepartments] = useState<FilterOption[]>([]);
-  const [appData, setAppData] = useState<AppUsageReportResponse>(DEMO_APP_USAGE_REPORT);
-  const [webData, setWebData] = useState<WebsiteUsageReportResponse>(DEMO_WEBSITE_USAGE_REPORT);
+  const [appData, setAppData] = useState<AppUsageReportResponse>(EMPTY_APP_USAGE_REPORT);
+  const [webData, setWebData] = useState<WebsiteUsageReportResponse>(EMPTY_WEBSITE_USAGE_REPORT);
   const [loading, setLoading] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!showLive || !authToken) {
-      setAppData(DEMO_APP_USAGE_REPORT);
-      setWebData(DEMO_WEBSITE_USAGE_REPORT);
+      setAppData(EMPTY_APP_USAGE_REPORT);
+      setWebData(EMPTY_WEBSITE_USAGE_REPORT);
       return;
     }
     setLoading(true);
@@ -119,21 +142,6 @@ export default function ApplicationWebsiteReportsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">SAMPLE DATA</Badge> Sign in to view live application & website classifications.
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={setDateRange}

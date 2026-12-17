@@ -50,10 +50,9 @@ function getInitials(name: string): string {
 
 export function LiveWorkforceTable({
   employees,
-  title = "Live Workforce Status",
-  subtitle = "Real-time employee session & endpoint preview (demo dataset until agent tracking connects).",
+  title = "Workforce Status",
+  subtitle = "Employee work sessions and desktop activity.",
   initialPageSize = 6,
-  badgeLabel = "DEMO DATA",
 }: LiveWorkforceTableProps) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"All" | EmployeeLiveStatus>(
@@ -102,9 +101,6 @@ export function LiveWorkforceTable({
         subtitle={subtitle}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"} dot>
-              {badgeLabel}
-            </Badge>
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#A59A91]" />
               <input

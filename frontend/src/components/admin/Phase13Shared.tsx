@@ -77,7 +77,6 @@ export function AdminSubNav() {
     { href: "/admin/audit-logs", label: "Audit Logs" },
     { href: "/admin/data-retention", label: "Retention" },
     { href: "/admin/storage", label: "Storage" },
-    { href: "/admin/system-health", label: "Health" },
     { href: "/admin/backups", label: "Backups" },
   ];
   return (

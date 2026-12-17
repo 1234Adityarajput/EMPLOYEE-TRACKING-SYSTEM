@@ -123,9 +123,6 @@ export function LiveMonitoringBoard({
         subtitle="Click any employee card or row to inspect live session, timeline, device, and app telemetry."
         action={
           <div className="flex items-center gap-2">
-            <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-              {isDemoMode ? "DEMO STREAM" : "LIVE STREAM"}
-            </Badge>
             <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5">
               <button
                 type="button"
@@ -277,11 +274,6 @@ export function LiveMonitoringBoard({
                     <div>
                       <div className="flex items-center gap-1.5 text-sm font-semibold text-[#352C28]">
                         <span>{item.full_name}</span>
-                        {item.is_demo ? (
-                          <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
-                            DEMO
-                          </span>
-                        ) : null}
                       </div>
                       <div className="text-[11px] text-[#776B63]">
                         {item.employee_code} · {item.department_name}

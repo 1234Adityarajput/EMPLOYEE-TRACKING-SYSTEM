@@ -20,12 +20,6 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
 import { employeeApi } from "@/lib/employee-service";
-import {
-  buildDemoEmployeeDetail,
-  buildDemoMonitoringBoard,
-  buildDemoOverview,
-  DETERMINISTIC_DEMO_STEPS,
-} from "@/lib/monitoring-demo-data";
 import { buildMonitoringWsUrl, monitoringApi } from "@/lib/monitoring-service";
 import type {
   DepartmentRead,
@@ -43,14 +37,7 @@ import type {
 type WsConnectionState = "connected" | "connecting" | "disconnected";
 
 export default function LiveMonitoringPage() {
-  const {
-    healthProbe,
-    authToken,
-    isDemoMode,
-    setDemoMode,
-    openAuthModal,
-    demoDepartments,
-  } = useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   // Filters & view state
@@ -86,24 +73,15 @@ export default function LiveMonitoringPage() {
     useState<LiveEmployeeDetailResponse | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
 
-  // Explicit Deterministic Demo Mode state
-  const [demoBoard, setDemoBoard] = useState<LiveEmployeeBoardItem[]>(() =>
-    buildDemoMonitoringBoard()
-  );
-  const [demoStepIdx, setDemoStepIdx] = useState(0);
-  const [demoAutoStream, setDemoAutoStream] = useState(false);
-
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wsRefreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reconnectAttemptsRef = useRef(0);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLiveBoard = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     setBoardError(null);
     try {
@@ -141,8 +119,6 @@ export default function LiveMonitoringPage() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     search,
     departmentFilter,
     statusFilter,
@@ -154,14 +130,14 @@ export default function LiveMonitoringPage() {
   ]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLiveBoard();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLiveBoard]);
+  }, [canUseLiveApi, fetchLiveBoard]);
 
   // WebSocket Subscription with Auto-Reconnect
   useEffect(() => {
-    if (!canUseLiveApi || isDemoMode || !authToken) {
+    if (!canUseLiveApi || !authToken) {
       setWsState("disconnected");
       return;
     }
@@ -248,120 +224,12 @@ export default function LiveMonitoringPage() {
         wsRef.current = null;
       }
     };
-  }, [canUseLiveApi, isDemoMode, authToken, fetchLiveBoard, selectedEmployeeId]);
+  }, [canUseLiveApi, authToken, fetchLiveBoard, selectedEmployeeId]);
 
-  // Deterministic Demo Mode Stepper (never random)
-  const applyNextDeterministicDemoStep = useCallback(() => {
-    const step =
-      DETERMINISTIC_DEMO_STEPS[demoStepIdx % DETERMINISTIC_DEMO_STEPS.length];
-    const nowIso = new Date().toISOString();
-
-    setDemoBoard((prev) =>
-      prev.map((item) => {
-        if (item.employee_id !== step.employeeId) return item;
-        return {
-          ...item,
-          status: step.nextStatus,
-          session_status:
-            step.nextStatus === "on_break" ? "on_break" : "active",
-          current_application: step.app,
-          last_activity_at: nowIso,
-          last_heartbeat_at: nowIso,
-          device: item.device
-            ? {
-                ...item.device,
-                connection_status:
-                  step.nextStatus === "idle" ? "idle" : "connected",
-                last_seen_at: nowIso,
-              }
-            : null,
-        };
-      })
-    );
-    setDemoStepIdx((i) => i + 1);
-    setLastSyncedAt(nowIso);
-  }, [demoStepIdx]);
-
-  useEffect(() => {
-    if (!isDemoMode || !demoAutoStream) return;
-    const timer = setInterval(() => {
-      applyNextDeterministicDemoStep();
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isDemoMode, demoAutoStream, applyNextDeterministicDemoStep]);
-
-  // Demo filtering, sorting, pagination
-  const demoComputed = useMemo(() => {
-    const overview = buildDemoOverview(demoBoard);
-    const q = search.trim().toLowerCase();
-    const filtered = demoBoard.filter((item) => {
-      const matchQ =
-        !q ||
-        item.full_name.toLowerCase().includes(q) ||
-        item.employee_code.toLowerCase().includes(q);
-      const matchDept =
-        !departmentFilter || item.department_id === departmentFilter;
-      const matchStatus = !statusFilter || item.status === statusFilter;
-      const matchDev =
-        !deviceStatusFilter ||
-        item.device?.connection_status === deviceStatusFilter;
-      return matchQ && matchDept && matchStatus && matchDev;
-    });
-
-    const sorted = [...filtered].sort((a, b) => {
-      const dir = sortOrder === "asc" ? 1 : -1;
-      if (sortBy === "full_name") {
-        return a.full_name.localeCompare(b.full_name) * dir;
-      }
-      if (sortBy === "session_started_at") {
-        const ta = a.session_started_at
-          ? new Date(a.session_started_at).getTime()
-          : 0;
-        const tb = b.session_started_at
-          ? new Date(b.session_started_at).getTime()
-          : 0;
-        return (ta - tb) * dir;
-      }
-      if (sortBy === "last_activity_at") {
-        const ta = a.last_activity_at
-          ? new Date(a.last_activity_at).getTime()
-          : 0;
-        const tb = b.last_activity_at
-          ? new Date(b.last_activity_at).getTime()
-          : 0;
-        return (ta - tb) * dir;
-      }
-      return (a.active_seconds - b.active_seconds) * dir;
-    });
-
-    const total = sorted.length;
-    const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    const safePage = Math.min(page, totalPages);
-    const items = sorted.slice((safePage - 1) * pageSize, safePage * pageSize);
-    return { overview, items, total, totalPages, safePage };
-  }, [
-    demoBoard,
-    search,
-    departmentFilter,
-    statusFilter,
-    deviceStatusFilter,
-    sortBy,
-    sortOrder,
-    page,
-  ]);
-
-  const activeOverview = isDemoMode
-    ? demoComputed.overview
-    : canUseLiveApi
-      ? liveOverview
-      : null;
+  const activeOverview = canUseLiveApi ? liveOverview : null;
 
   async function handleSelectEmployee(item: LiveEmployeeBoardItem) {
     setSelectedEmployeeId(item.employee_id);
-    if (isDemoMode) {
-      setLiveDetail(buildDemoEmployeeDetail(item));
-      return;
-    }
     if (!authToken) return;
     setDetailLoading(true);
     try {
@@ -373,7 +241,7 @@ export default function LiveMonitoringPage() {
     } catch (err) {
       pushToast({
         type: "error",
-        title: "Failed to load employee live details",
+        title: "Failed to load employee details",
         message: err instanceof Error ? err.message : undefined,
       });
     } finally {
@@ -381,21 +249,7 @@ export default function LiveMonitoringPage() {
     }
   }
 
-  // Keep demo detail panel updated if deterministic step changed the inspected employee
-  const activeDetail = useMemo(() => {
-    if (!selectedEmployeeId) return null;
-    if (isDemoMode) {
-      const current = demoBoard.find(
-        (b) => b.employee_id === selectedEmployeeId
-      );
-      return current ? buildDemoEmployeeDetail(current) : liveDetail;
-    }
-    return liveDetail;
-  }, [selectedEmployeeId, isDemoMode, demoBoard, liveDetail]);
-
-  const syncLabel = lastSyncedAt
-    ? new Date(lastSyncedAt).toLocaleTimeString()
-    : "Not synced";
+  const activeDetail = selectedEmployeeId ? liveDetail : null;
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
@@ -404,78 +258,16 @@ export default function LiveMonitoringPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
-              Live Employee Monitoring
+              Employee Monitoring
             </h1>
-
-            {isDemoMode ? (
-              <Badge variant="amber" dot>
-                DEMO MODE · DETERMINISTIC STREAM
-              </Badge>
-            ) : (
-              <Badge
-                variant={
-                  wsState === "connected"
-                    ? "emerald"
-                    : wsState === "connecting"
-                      ? "amber"
-                      : "rose"
-                }
-                dot
-              >
-                {wsState === "connected"
-                  ? "WebSocket Live"
-                  : wsState === "connecting"
-                    ? "WS Reconnecting..."
-                    : "WS Disconnected"}
-              </Badge>
-            )}
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
-            Monitor workforce activity, work sessions and device connectivity in
-            real time.
+            Monitor workforce activity, work sessions and device status.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-md border border-[#E9DED2] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[#776B63]">
-            Last sync: {syncLabel}
-          </span>
-
-          {isDemoMode ? (
-            <>
-              <button
-                type="button"
-                onClick={applyNextDeterministicDemoStep}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-1.5 font-medium text-[#7A5722] hover:bg-[#C59653]/25"
-              >
-                <Play className="h-3.5 w-3.5" />
-                <span>Step Demo Event</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDemoAutoStream((s) => !s)}
-                className={`rounded-md border px-3 py-1.5 font-medium ${
-                  demoAutoStream
-                    ? "border-[#54856D]/35 bg-[#54856D]/14 text-[#365D49]"
-                    : "border-[#E9DED2] bg-[#E8D9C7]/55 text-[#352C28]"
-                }`}
-              >
-                {demoAutoStream ? "Pause Demo Stream" : "Auto Demo Stream"}
-              </button>
-              {canUseLiveApi ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDemoAutoStream(false);
-                    setDemoMode(false);
-                  }}
-                  className="rounded-md border border-[#54856D]/30 bg-[#54856D]/10 px-3 py-1.5 font-medium text-[#3E6B55]"
-                >
-                  Switch to Live WS
-                </button>
-              ) : null}
-            </>
-          ) : canUseLiveApi ? (
+          {canUseLiveApi ? (
             <button
               type="button"
               disabled={loading}
@@ -485,62 +277,17 @@ export default function LiveMonitoringPage() {
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
               />
-              <span>Sync Now</span>
+              <span>Refresh</span>
             </button>
           ) : null}
         </div>
       </div>
 
-      {/* Connection / Auth / Explicit Demo Mode Banner */}
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
-              <div>
-                <div className="font-semibold text-[#352C28]">
-                  {!backendOnline || !dbReady
-                    ? "Live Monitoring Unavailable"
-                    : "Administrator Sign-In Required"}
-                </div>
-                <p className="mt-1 max-w-2xl text-[#776B63]">
-                  Sign in as an Administrator to view live desktop activity updates,
-                  or enable Preview Mode to view sample activity.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In / Admin Setup</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => {
-                  setLastSyncedAt(new Date().toISOString());
-                  setDemoMode(true);
-                }}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
-      {boardError && !isDemoMode ? (
+      {boardError ? (
         <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
-              <strong>Live Monitoring Error:</strong> {boardError}
+              <strong>Error:</strong> {boardError}
             </span>
             <button
               type="button"
@@ -634,24 +381,16 @@ export default function LiveMonitoringPage() {
         </Card>
       </div>
 
-      {/* Live Status Board */}
+      {/* Status Board */}
       <LiveMonitoringBoard
-        items={
-          isDemoMode ? demoComputed.items : canUseLiveApi ? liveItems : []
-        }
-        departments={
-          isDemoMode
-            ? demoDepartments
-            : canUseLiveApi
-              ? liveDepartments
-              : []
-        }
-        total={isDemoMode ? demoComputed.total : liveTotal}
-        page={isDemoMode ? demoComputed.safePage : page}
+        items={canUseLiveApi ? liveItems : []}
+        departments={canUseLiveApi ? liveDepartments : []}
+        total={liveTotal}
+        page={page}
         pageSize={pageSize}
-        totalPages={isDemoMode ? demoComputed.totalPages : liveTotalPages}
+        totalPages={liveTotalPages}
         loading={loading}
-        isDemoMode={isDemoMode || !canUseLiveApi}
+        isDemoMode={false}
         viewMode={viewMode}
         search={search}
         departmentFilter={departmentFilter}
@@ -688,7 +427,7 @@ export default function LiveMonitoringPage() {
       <EmployeeLiveDetailPanel
         detail={activeDetail}
         loading={detailLoading}
-        isDemoMode={isDemoMode || !canUseLiveApi}
+        isDemoMode={false}
         onClose={() => {
           setSelectedEmployeeId(null);
           setLiveDetail(null);

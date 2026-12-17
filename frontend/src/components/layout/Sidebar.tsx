@@ -32,7 +32,6 @@ const SECTION_ORDER: NavItem["section"][] = [
   "operations",
   "analytics",
   "system",
-  "foundation",
 ];
 
 export function Sidebar({
@@ -42,7 +41,7 @@ export function Sidebar({
   onToggleCollapse,
 }: SidebarProps) {
   const pathname = usePathname();
-  const { currentUser, isDemoMode, openAuthModal } = useSystemTelemetry();
+  const { currentUser, openAuthModal } = useSystemTelemetry();
 
   const groupedSections = useMemo(
     () =>
@@ -240,20 +239,9 @@ export function Sidebar({
                   <div className="truncate text-[10px] text-[#D5B9A9]">
                     {currentUser
                       ? `${currentUser.role.replace(/_/g, " ")}`
-                      : isDemoMode
-                        ? "Preview Session"
-                        : "Authentication Required"}
+                      : "Authentication Required"}
                   </div>
                 </div>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${
-                    currentUser
-                      ? "bg-[#54856D]/25 text-[#CFE3D7] border border-[#54856D]/45"
-                      : "bg-[#C99591]/20 text-[#F5EFE6] border border-[#C99591]/35"
-                  }`}
-                >
-                  {currentUser ? "Live" : "Guest"}
-                </span>
               </div>
 
               {!currentUser ? (

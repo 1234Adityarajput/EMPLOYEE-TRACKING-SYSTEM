@@ -100,9 +100,6 @@ export function EmployeeLiveDetailPanel({
                 <Badge variant={st.variant} dot>
                   {st.label}
                 </Badge>
-                {isDemoMode || emp.is_demo ? (
-                  <Badge variant="amber">DEMO DATA</Badge>
-                ) : null}
               </div>
               <p className="mt-1 text-xs text-[#776B63]">
                 {emp.designation} · {emp.department_name}
@@ -254,9 +251,6 @@ export function EmployeeLiveDetailPanel({
                     <AppWindow className="h-3.5 w-3.5 text-[#B88B72]" />
                     <span>Recent Application Activity</span>
                   </h3>
-                  <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                    {isDemoMode ? "DEMO PREVIEW" : "AGENT REPORTED"}
-                  </Badge>
                 </div>
 
                 {detail.recent_applications.length === 0 ? (

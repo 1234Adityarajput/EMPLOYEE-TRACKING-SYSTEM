@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import type { ActivityTimeframe, WorkforceActivityPoint } from "@/types/dashboard";
 
@@ -82,9 +81,6 @@ export function WorkforceActivityChart({
         subtitle="Active, idle, and break headcount distribution across selected period."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
-              {badgeLabel}
-            </Badge>
             <div className="inline-flex rounded-[9px] border border-[#E9DED2] bg-[#F5EFE6] p-0.5 text-xs">
               {TIMEFRAME_OPTIONS.map((opt) => (
                 <button

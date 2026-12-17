@@ -15,15 +15,11 @@ import {
   Laptop,
   LogOut,
   Menu,
-  RefreshCw,
   Search,
   Settings,
-  ShieldCheck,
   Trash2,
   UserCircle2,
 } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
-import { DEMO_APP_USAGE, DEMO_EMPLOYEES } from "@/lib/demo-data";
 import { getRouteMeta, SIDEBAR_NAV_ITEMS } from "@/lib/navigation";
 import type { HealthResponse, ProbeResult, UserRead } from "@/types/api";
 import type { NotificationItem } from "@/types/dashboard";
@@ -114,34 +110,20 @@ export function Topbar({
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return { pages: [], employees: [], apps: [] };
+    if (!q) return { pages: [] };
 
     return {
       pages: SIDEBAR_NAV_ITEMS.filter(
         (item) =>
           item.label.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q)
-      ).slice(0, 4),
-      employees: DEMO_EMPLOYEES.filter(
-        (emp) =>
-          emp.name.toLowerCase().includes(q) ||
-          emp.employeeCode.toLowerCase().includes(q) ||
-          emp.department.toLowerCase().includes(q)
-      ).slice(0, 4),
-      apps: DEMO_APP_USAGE.filter((app) =>
-        app.appName.toLowerCase().includes(q)
-      ).slice(0, 3),
+      ).slice(0, 6),
     };
   }, [searchQuery]);
 
-  const hasResults =
-    searchResults.pages.length > 0 ||
-    searchResults.employees.length > 0 ||
-    searchResults.apps.length > 0;
+  const hasResults = searchResults.pages.length > 0;
 
   const unreadCount = notifications.filter((n) => !n.read).length;
-  const apiOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
 
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E9DED2] bg-[#FAF7F2]/95 px-4 backdrop-blur-sm lg:px-7">
@@ -179,7 +161,7 @@ export function Topbar({
               setSearchQuery(e.target.value);
               setSearchOpen(true);
             }}
-            placeholder="Search employees, pages, apps..."
+            placeholder="Search pages and modules..."
             aria-label="Global search"
             className="h-9 w-56 rounded-[10px] border border-[#E9DED2] bg-white pl-8.5 pr-3 text-xs text-[#352C28] placeholder:text-[#A59A91] focus:w-72 focus:border-[#D5B9A9] focus:outline-none transition-all"
           />
@@ -216,58 +198,6 @@ export function Topbar({
                       ))}
                     </div>
                   ) : null}
-
-                  {searchResults.employees.length > 0 ? (
-                    <div>
-                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A59A91]">
-                        <span>Employees</span>
-                        <span className="text-[#C59653]">DEMO</span>
-                      </div>
-                      {searchResults.employees.map((emp) => (
-                        <button
-                          key={emp.id}
-                          type="button"
-                          onClick={() => {
-                            router.push(`/employees?q=${encodeURIComponent(emp.name)}`);
-                            setSearchOpen(false);
-                            setSearchQuery("");
-                          }}
-                          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/60"
-                        >
-                          <span>{emp.name}</span>
-                          <span className="font-mono text-[10px] text-[#776B63]">
-                            {emp.employeeCode} · {emp.department}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {searchResults.apps.length > 0 ? (
-                    <div>
-                      <div className="flex items-center justify-between px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A59A91]">
-                        <span>Applications</span>
-                        <span className="text-[#C59653]">DEMO</span>
-                      </div>
-                      {searchResults.apps.map((app) => (
-                        <button
-                          key={app.id}
-                          type="button"
-                          onClick={() => {
-                            router.push("/app-usage");
-                            setSearchOpen(false);
-                            setSearchQuery("");
-                          }}
-                          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/60"
-                        >
-                          <span>{app.appName}</span>
-                          <span className="text-[10px] text-[#776B63]">
-                            {app.classification}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
                 </div>
               )}
             </div>
@@ -279,36 +209,6 @@ export function Topbar({
           <Calendar className="h-3.5 w-3.5 text-[#A89789]" />
           <span>{formattedDate}</span>
         </div>
-
-        {/* Help Center Link */}
-        <Link
-          href="/connectivity"
-          title="System Status & Help"
-          aria-label="System Status & Help"
-          className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#E9DED2] bg-white text-[#776B63] transition-colors hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/45 hover:text-[#352C28] sm:inline-flex"
-        >
-          <span className="text-xs font-semibold">?</span>
-        </Link>
-
-        {/* Live System Status Pill */}
-        <Link
-          href="/connectivity"
-          className="hidden sm:inline-flex"
-          title="View live system connection status"
-        >
-          <Badge
-            variant={!healthProbe ? "neutral" : apiOnline ? "emerald" : "rose"}
-            dot
-          >
-            {!healthProbe
-              ? "Checking..."
-              : apiOnline
-                ? dbReady
-                  ? `Online (${healthProbe.latencyMs}ms)`
-                  : `Degraded`
-                : "Offline"}
-          </Badge>
-        </Link>
 
         {/* Notifications Dropdown */}
         <div ref={notifRef} className="relative">
@@ -336,19 +236,6 @@ export function Topbar({
                   <span className="font-heading text-xs font-semibold text-[#352C28]">
                     Notification Center
                   </span>
-                  {isDemoMode ? (
-                    <Badge variant="amber">DEMO</Badge>
-                  ) : currentUser ? (
-                    <Badge
-                      variant={
-                        wsNotifStatus === "connected" ? "emerald" : "purple"
-                      }
-                    >
-                      {wsNotifStatus === "connected" ? "LIVE" : "SYNCING"}
-                    </Badge>
-                  ) : (
-                    <Badge variant="neutral">SIGN IN</Badge>
-                  )}
                 </div>
                 {notifications.length > 0 ? (
                   <button
@@ -366,8 +253,8 @@ export function Topbar({
                 {notifications.length === 0 ? (
                   <div className="px-4 py-8 text-center text-xs text-[#776B63]">
                     {currentUser
-                      ? "No notifications yet. Real-time events appear here."
-                      : "Sign in or enable Demo Mode to view notifications."}
+                      ? "No notifications yet."
+                      : "Sign in to view notifications."}
                   </div>
                 ) : (
                   notifications.map((item) => {
@@ -558,18 +445,6 @@ export function Topbar({
                     </button>
                   </>
                 )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    onRefresh();
-                    setProfileOpen(false);
-                  }}
-                  disabled={loading}
-                  className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/50"
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-                  <span>Refresh Connection</span>
-                </button>
                 <Link
                   href="/settings"
                   onClick={() => setProfileOpen(false)}
@@ -577,14 +452,6 @@ export function Topbar({
                 >
                   <Settings className="h-3.5 w-3.5 text-[#776B63]" />
                   <span>Workspace Settings</span>
-                </Link>
-                <Link
-                  href="/security"
-                  onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2 rounded px-2.5 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/50"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#54856D]" />
-                  <span>Security Posture</span>
                 </Link>
               </div>
             </div>

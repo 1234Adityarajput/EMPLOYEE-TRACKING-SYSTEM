@@ -105,11 +105,6 @@ export function TaskDetailDrawer({
               <span className="font-mono text-xs text-[#B88B72]">
                 {task?.task_code ?? "TASK"}
               </span>
-              {isDemo && (
-                <span className="rounded border border-[#C59653]/35 bg-[#C59653]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#8C6429]">
-                  DEMO
-                </span>
-              )}
               {task && (
                 <span className="rounded border border-[#D5B9A9] bg-[#E6D8CA] px-2 py-0.5 text-[11px] capitalize text-[#352C28]">
                   {task.status.replace("_", " ")}

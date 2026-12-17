@@ -23,26 +23,14 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
 import { employeeApi } from "@/lib/employee-service";
 import { phase12Service } from "@/lib/phase12-service";
-import { workforceService } from "@/lib/workforce-service";
-import type { AlertItem } from "@/types/dashboard";
 import type { DepartmentRead } from "@/types/employee-management";
 import type { AlertInstanceRead } from "@/types/phase12";
 
 export default function AlertsPage() {
-  const {
-    healthProbe,
-    authToken,
-    isDemoMode,
-    setDemoMode,
-    openAuthModal,
-  } = useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
-  // Demo state (strictly isolated)
-  const [demoAlerts, setDemoAlerts] = useState<AlertItem[]>([]);
-  const [demoFilter, setDemoFilter] = useState<"all" | "open" | "resolved">("all");
-
-  // Live backend state
+  // Workspace alerts state
   const [alerts, setAlerts] = useState<AlertInstanceRead[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -71,18 +59,10 @@ export default function AlertsPage() {
   const [assignUserId, setAssignUserId] = useState("");
   const [assignNote, setAssignNote] = useState("");
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
-
-  useEffect(() => {
-    if (isDemoMode) {
-      void workforceService.getAlerts().then((res) => setDemoAlerts(res.data));
-    }
-  }, [isDemoMode]);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [res, depts, assignees] = await Promise.all([
@@ -115,8 +95,6 @@ export default function AlertsPage() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     dateRange,
     statusFilter,
     severityFilter,
@@ -128,16 +106,10 @@ export default function AlertsPage() {
   ]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLive();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLive]);
-
-  const demoFiltered = useMemo(() => {
-    if (demoFilter === "open") return demoAlerts.filter((a) => !a.resolved);
-    if (demoFilter === "resolved") return demoAlerts.filter((a) => a.resolved);
-    return demoAlerts;
-  }, [demoAlerts, demoFilter]);
+  }, [canUseLiveApi, fetchLive]);
 
   async function handleScanAlerts() {
     if (!authToken) return;
@@ -243,22 +215,10 @@ export default function AlertsPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Alert Management & Resolution Center
             </h1>
-            <Badge
-              variant={
-                isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"
-              }
-              dot
-            >
-              {isDemoMode
-                ? "SAMPLE DATA"
-                : canUseLiveApi
-                  ? "Live"
-                  : "Sign-In Required"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Track, acknowledge, assign, investigate, and resolve operational
-            telemetry and attendance alerts.
+            and attendance alerts.
           </p>
         </div>
 
@@ -270,7 +230,7 @@ export default function AlertsPage() {
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Alert Rules</span>
           </Link>
-          {canUseLiveApi && !isDemoMode ? (
+          {canUseLiveApi ? (
             <button
               type="button"
               disabled={scanning}
@@ -284,128 +244,9 @@ export default function AlertsPage() {
         </div>
       </div>
 
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 text-[#A87A35]" />
-              <div>
-                <div className="font-semibold text-[#352C28]">
-                  Admin or Manager Authentication Required
-                </div>
-                <p className="mt-1 text-[#776B63]">
-                  Connect to the server to inspect live operational alerts
-                  or enable Preview Mode.
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 font-medium text-[#7A5722]"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
-      {isDemoMode ? (
-        <Card>
+      <Card>
           <CardHeader
-            title="Sample Operational Threshold Alerts"
-            subtitle="Sample alerts isolated from live workspace data."
-            action={
-              <div className="flex items-center gap-2">
-                <Badge variant="amber">DEMO DATA</Badge>
-                <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
-                  {(["all", "open", "resolved"] as const).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setDemoFilter(tab)}
-                      className={`rounded px-2.5 py-1 capitalize font-medium ${
-                        demoFilter === tab
-                          ? "bg-[#E6D8CA] text-[#352C28]"
-                          : "text-[#776B63] hover:text-[#352C28]"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            }
-          />
-          <div className="divide-y divide-[#E9DED2]">
-            {demoFiltered.map((alert) => (
-              <div
-                key={alert.id}
-                className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 text-xs"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#352C28]">{alert.title}</span>
-                    <Badge
-                      variant={
-                        alert.severity === "critical"
-                          ? "rose"
-                          : alert.severity === "warning"
-                            ? "amber"
-                            : "purple"
-                      }
-                    >
-                      {alert.category}
-                    </Badge>
-                    {alert.resolved ? <Badge variant="emerald">Resolved</Badge> : null}
-                  </div>
-                  <p className="text-[#776B63]">
-                    {alert.employeeName} · {alert.detail}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDemoAlerts((prev) =>
-                      prev.map((x) =>
-                        x.id === alert.id ? { ...x, resolved: !x.resolved } : x
-                      )
-                    )
-                  }
-                  className="inline-flex items-center gap-1 rounded border border-[#E9DED2] bg-white px-3 py-1.5 text-[#352C28] hover:bg-[#E8D9C7]/55"
-                >
-                  {alert.resolved ? (
-                    <>
-                      <RotateCcw className="h-3.5 w-3.5 text-[#A87A35]" />
-                      <span>Reopen</span>
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#54856D]" />
-                      <span>Resolve</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            ))}
-          </div>
-        </Card>
-      ) : (
-        <Card>
-          <CardHeader
-            title="Live Operational Alerts"
+            title="Operational Alerts"
             subtitle="Complete lifecycle tracking across New, Acknowledged, In Progress, Resolved, and Dismissed alerts."
           />
           <div className="flex flex-wrap items-center gap-2 border-b border-[#E9DED2] bg-[#F5EFE6]/65 px-5 py-3 text-xs">
@@ -656,7 +497,6 @@ export default function AlertsPage() {
             </div>
           ) : null}
         </Card>
-      )}
 
       {/* Alert Detail & Timeline Modal */}
       {selectedAlert ? (

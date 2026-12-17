@@ -80,13 +80,11 @@ export default function NotificationsDashboardPage() {
   const [testEmail, setTestEmail] = useState("");
   const [sendingTest, setSendingTest] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
   const isPrivileged = currentUser?.role === "admin" || currentUser?.role === "manager";
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [anRes, listRes, deptRes, empRes, tplRes, delRes] = await Promise.all([
@@ -134,8 +132,6 @@ export default function NotificationsDashboardPage() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     isPrivileged,
     dateRange,
     customStart,
@@ -150,10 +146,10 @@ export default function NotificationsDashboardPage() {
   ]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLive();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLive]);
+  }, [canUseLiveApi, fetchLive]);
 
   async function handleMarkRead(id: string) {
     if (!authToken) return;
@@ -267,31 +263,11 @@ export default function NotificationsDashboardPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
-              Notifications & Real-Time Communication
+              Notifications & Communication
             </h1>
-            <Badge
-              variant={
-                isDemoMode
-                  ? "amber"
-                  : canUseLiveApi
-                    ? wsNotifStatus === "connected"
-                      ? "emerald"
-                      : "purple"
-                    : "neutral"
-              }
-              dot
-            >
-              {isDemoMode
-                ? "DEMO MODE"
-                : canUseLiveApi
-                  ? wsNotifStatus === "connected"
-                    ? "Real-Time Live"
-                    : "Live"
-                  : "Sign-In Required"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
-            Centralized notification KPIs, real-time analytics, email templates,
+            Centralized notification KPIs, analytics, email templates,
             and email delivery history.
           </p>
         </div>
@@ -315,7 +291,7 @@ export default function NotificationsDashboardPage() {
           >
             Preferences
           </Link>
-          {canUseLiveApi && !isDemoMode ? (
+          {canUseLiveApi ? (
             <button
               type="button"
               onClick={() => void handleMarkAllRead()}
@@ -327,44 +303,6 @@ export default function NotificationsDashboardPage() {
           ) : null}
         </div>
       </div>
-
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 text-[#A87A35]" />
-              <div>
-                <div className="font-semibold text-[#352C28]">
-                  Sign In for Live Notifications
-                </div>
-                <p className="mt-1 text-[#776B63]">
-                  Live notifications, real-time alerts, and email delivery logs
-                  require an authenticated session.
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 font-medium text-white"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 font-medium text-[#7A5722]"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
 
       {/* 6 KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">

@@ -10,7 +10,6 @@ import {
 import { useSystemTelemetry } from "@/components/layout/AppShell";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
-import { DEMO_EMPLOYEE_ANALYTICS } from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import { taskService } from "@/lib/task-service";
@@ -19,9 +18,20 @@ import type {
   EmployeeAnalyticsListResponse,
 } from "@/types/analytics-reporting";
 
+const EMPTY_EMPLOYEE_ANALYTICS: EmployeeAnalyticsListResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  total: 0,
+  page: 1,
+  page_size: 15,
+  total_pages: 1,
+  items: [],
+};
+
 export default function EmployeeAnalyticsListPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const { authToken } = useSystemTelemetry();
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -37,13 +47,13 @@ export default function EmployeeAnalyticsListPage() {
   const [projects, setProjects] = useState<FilterOption[]>([]);
 
   const [data, setData] = useState<EmployeeAnalyticsListResponse>(
-    DEMO_EMPLOYEE_ANALYTICS
+    EMPTY_EMPLOYEE_ANALYTICS
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadFilters = useCallback(async () => {
-    if (!authToken || isDemoMode) return;
+    if (!authToken) return;
     try {
       const [deptRes, empRes, projRes] = await Promise.all([
         employeeApi.listDepartments(authToken, { page_size: 100 }),
@@ -63,11 +73,11 @@ export default function EmployeeAnalyticsListPage() {
     } catch {
       // non-fatal
     }
-  }, [authToken, isDemoMode]);
+  }, [authToken]);
 
   const loadEmployees = useCallback(async () => {
     if (!showLive || !authToken) {
-      setData(DEMO_EMPLOYEE_ANALYTICS);
+      setData(EMPTY_EMPLOYEE_ANALYTICS);
       setError(null);
       return;
     }
@@ -116,21 +126,6 @@ export default function EmployeeAnalyticsListPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real employee productivity records.
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={(v) => {

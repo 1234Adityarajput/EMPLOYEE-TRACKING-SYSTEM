@@ -130,9 +130,6 @@ export function DepartmentManagementPanel({
           subtitle="Organize teams, assign department heads, and enforce safe employee reassignment on deletion."
           action={
             <div className="flex items-center gap-2">
-              <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-                {isDemoMode ? "SAMPLE DATA" : "LIVE DATA"}
-              </Badge>
               <button
                 type="button"
                 onClick={openCreate}
@@ -175,11 +172,6 @@ export function DepartmentManagementPanel({
                       <div className="flex items-center gap-2 font-medium text-[#352C28]">
                         <Building2 className="h-3.5 w-3.5 text-[#B88B72]" />
                         <span>{dept.name}</span>
-                        {dept.is_demo ? (
-                          <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
-                            DEMO
-                          </span>
-                        ) : null}
                       </div>
                     </td>
                     <td className="max-w-sm px-4 py-3.5 text-[#776B63]">

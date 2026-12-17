@@ -101,11 +101,6 @@ export function AuthorizedThumbnail({
         alt={`Screenshot of ${item.employee_name}`}
         className="h-full w-full object-cover"
       />
-      {isDemoMode ? (
-        <span className="absolute top-2 right-2 rounded border border-amber-500/50 bg-[#C59653]/16 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#8C6429]">
-          DEMO
-        </span>
-      ) : null}
     </div>
   );
 }

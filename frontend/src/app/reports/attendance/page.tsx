@@ -7,10 +7,8 @@ import {
   type FilterOption,
 } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import { DEMO_ATTENDANCE_REPORT } from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import type {
@@ -19,10 +17,35 @@ import type {
   ReportFormat,
 } from "@/types/analytics-reporting";
 
+const EMPTY_ATTENDANCE_REPORT: AttendanceReportResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  summary: {
+    present_days: 0,
+    absent_days: 0,
+    half_days: 0,
+    late_logins: 0,
+    early_logouts: 0,
+    scheduled_working_days: 0,
+    approved_leave_days: 0,
+    attendance_percentage: null,
+  },
+  department_comparison: [],
+  late_arrival_trends: [],
+  monthly_calendar: [],
+  items: [],
+  history: [],
+  total: 0,
+  page: 1,
+  page_size: 50,
+  total_pages: 1,
+};
+
 export default function AttendanceAnalyticsReportsPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
+  const { authToken, openAuthModal } = useSystemTelemetry();
   const { pushToast } = useToast();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -31,12 +54,12 @@ export default function AttendanceAnalyticsReportsPage() {
   const [timezone, setTimezone] = useState("UTC");
 
   const [departments, setDepartments] = useState<FilterOption[]>([]);
-  const [data, setData] = useState<AttendanceReportResponse>(DEMO_ATTENDANCE_REPORT);
+  const [data, setData] = useState<AttendanceReportResponse>(EMPTY_ATTENDANCE_REPORT);
   const [loading, setLoading] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!showLive || !authToken) {
-      setData(DEMO_ATTENDANCE_REPORT);
+      setData(EMPTY_ATTENDANCE_REPORT);
       return;
     }
     setLoading(true);
@@ -102,21 +125,6 @@ export default function AttendanceAnalyticsReportsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">SAMPLE DATA</Badge> Sign in to inspect live attendance rules (temporary disconnects are never marked as absences).
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={setDateRange}

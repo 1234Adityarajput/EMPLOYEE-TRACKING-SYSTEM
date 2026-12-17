@@ -9,9 +9,7 @@ import {
 } from "@/components/analytics/AnalyticsCharts";
 import { AnalyticsFilterBar } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
-import { DEMO_DEPARTMENT_ANALYTICS } from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import type {
   AnalyticsDatePreset,
@@ -19,9 +17,17 @@ import type {
   DepartmentDetailAnalyticsResponse,
 } from "@/types/analytics-reporting";
 
+const EMPTY_DEPARTMENT_ANALYTICS: DepartmentAnalyticsListResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  items: [],
+  total: 0,
+};
+
 export default function DepartmentAnalyticsPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const { authToken } = useSystemTelemetry();
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -29,7 +35,7 @@ export default function DepartmentAnalyticsPage() {
   const [timezone, setTimezone] = useState("UTC");
 
   const [data, setData] = useState<DepartmentAnalyticsListResponse>(
-    DEMO_DEPARTMENT_ANALYTICS
+    EMPTY_DEPARTMENT_ANALYTICS
   );
   const [selectedDeptId, setSelectedDeptId] = useState<string | null>(null);
   const [deptDetail, setDeptDetail] =
@@ -39,7 +45,7 @@ export default function DepartmentAnalyticsPage() {
 
   const loadDepartments = useCallback(async () => {
     if (!showLive || !authToken) {
-      setData(DEMO_DEPARTMENT_ANALYTICS);
+      setData(EMPTY_DEPARTMENT_ANALYTICS);
       setDeptDetail(null);
       return;
     }
@@ -94,21 +100,6 @@ export default function DepartmentAnalyticsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect permitted department analytics.
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={setDateRange}

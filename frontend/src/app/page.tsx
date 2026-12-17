@@ -21,12 +21,10 @@ import { RecentActivityTimeline } from "@/components/dashboard/RecentActivityTim
 import { WorkforceActivityChart } from "@/components/charts/WorkforceActivityChart";
 import { LiveWorkforceTable } from "@/components/tables/LiveWorkforceTable";
 import { PremiumMetricCard } from "@/components/premium/ChampagneComponents";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
-import { DataSourceBanner } from "@/components/ui/DataSourceBanner";
 import { analyticsService } from "@/lib/analytics-service";
 import { monitoringApi } from "@/lib/monitoring-service";
-import { workforceService } from "@/lib/workforce-service";
+import { usageApi } from "@/lib/usage-service";
 import type {
   AnalyticsDatePreset,
   AnalyticsOverviewResponse,
@@ -110,8 +108,6 @@ export default function AdminDashboardPage() {
   const {
     authToken,
     currentUser,
-    isDemoMode,
-    loading: healthLoading,
     refresh,
     openAuthModal,
   } = useSystemTelemetry();
@@ -119,92 +115,79 @@ export default function AdminDashboardPage() {
   const [datePreset, setDatePreset] = useState<AnalyticsDatePreset>("today");
   const [timeframe, setTimeframe] = useState<ActivityTimeframe>("today");
 
-  // Demo fallback state
-  const [demoAttendance, setDemoAttendance] =
-    useState<AttendanceSummary | null>(null);
-  const [demoEmployees, setDemoEmployees] = useState<EmployeeStatusRow[]>([]);
-  const [demoApps, setDemoApps] = useState<AppUsageEntry[]>([]);
-  const [demoEvents, setDemoEvents] = useState<RecentActivityEvent[]>([]);
-  const [demoSeries, setDemoSeries] = useState<
-    Record<ActivityTimeframe, WorkforceActivityPoint[]>
-  >({
-    today: [],
-    "7d": [],
-    "30d": [],
-  });
-
-  // Live backend state
+  // Live workspace state
   const [liveOverview, setLiveOverview] =
     useState<MonitoringKpiOverview | null>(null);
   const [liveAnalytics, setLiveAnalytics] =
     useState<AnalyticsOverviewResponse | null>(null);
   const [liveBoard, setLiveBoard] = useState<LiveEmployeeBoardItem[]>([]);
+  const [liveApps, setLiveApps] = useState<AppUsageEntry[]>([]);
   const [loadingLive, setLoadingLive] = useState(false);
 
-  const useLiveBackend = Boolean(authToken && !isDemoMode);
+  const useLiveBackend = Boolean(authToken);
 
-  useEffect(() => {
-    let active = true;
-    async function loadDemo() {
-      const [attEnv, empEnv, appEnv, evtEnv, todayEnv, w7Env, d30Env] =
-        await Promise.all([
-          workforceService.getAttendanceSummary(),
-          workforceService.getLiveEmployees(),
-          workforceService.getAppUsageSummary(),
-          workforceService.getRecentActivity(),
-          workforceService.getWorkforceActivity("today"),
-          workforceService.getWorkforceActivity("7d"),
-          workforceService.getWorkforceActivity("30d"),
-        ]);
-      if (!active) return;
-      setDemoAttendance(attEnv.data);
-      setDemoEmployees(empEnv.data);
-      setDemoApps(appEnv.data);
-      setDemoEvents(evtEnv.data);
-      setDemoSeries({
-        today: todayEnv.data,
-        "7d": w7Env.data,
-        "30d": d30Env.data,
-      });
-    }
-    void loadDemo();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!useLiveBackend || !authToken) {
-      setLiveOverview(null);
-      setLiveAnalytics(null);
-      setLiveBoard([]);
-      return;
-    }
-
-    let cancelled = false;
-    async function loadLive() {
+  const loadLiveDashboard = useMemo(
+    () => async () => {
+      if (!authToken) {
+        setLiveOverview(null);
+        setLiveAnalytics(null);
+        setLiveBoard([]);
+        setLiveApps([]);
+        return;
+      }
       setLoadingLive(true);
       try {
-        const [mon, board, analytics] = await Promise.all([
-          monitoringApi.getOverview(authToken!),
-          monitoringApi.listEmployees(authToken!, { page: 1, page_size: 20 }),
-          analyticsService.getOverview(authToken!, { date_range: datePreset }),
+        const [mon, board, analytics, appList] = await Promise.all([
+          monitoringApi.getOverview(authToken),
+          monitoringApi.listEmployees(authToken, { page: 1, page_size: 20 }),
+          analyticsService.getOverview(authToken, { date_range: datePreset }),
+          usageApi
+            .listApps(authToken, {
+              date_range:
+                datePreset === "this_month" || datePreset === "previous_month"
+                  ? "30d"
+                  : datePreset,
+              page: 1,
+              page_size: 6,
+            })
+            .catch(() => null),
         ]);
-        if (cancelled) return;
         setLiveOverview(mon);
         setLiveBoard(board.items ?? []);
         setLiveAnalytics(analytics);
+        if (appList?.items) {
+          const totalSec = appList.items.reduce((acc, a) => acc + (a.total_duration_seconds || 0), 0) || 1;
+          setLiveApps(
+            appList.items.map((a) => ({
+              id: a.application_id ?? a.application_name,
+              appName: a.application_name,
+              category: a.category_label || "Application",
+              durationMinutes: Math.round((a.total_duration_seconds || 0) / 60),
+              usagePercent: Math.round(((a.total_duration_seconds || 0) / totalSec) * 1000) / 10,
+              activeUsersCount: a.employee_count,
+              classification:
+                a.classification === "productive"
+                  ? "Productive"
+                  : a.classification === "unproductive"
+                    ? "Unproductive"
+                    : "Neutral",
+            }))
+          );
+        } else {
+          setLiveApps([]);
+        }
       } catch {
-        // Keep partial/empty state transparently without fabricating metrics
+        // Keep clean empty state when request fails without showing dummy data
       } finally {
-        if (!cancelled) setLoadingLive(false);
+        setLoadingLive(false);
       }
-    }
-    void loadLive();
-    return () => {
-      cancelled = true;
-    };
-  }, [useLiveBackend, authToken, datePreset]);
+    },
+    [authToken, datePreset]
+  );
+
+  useEffect(() => {
+    void loadLiveDashboard();
+  }, [loadLiveDashboard]);
 
   const greetingName = currentUser?.full_name
     ? currentUser.full_name.split(" ")[0]
@@ -235,7 +218,7 @@ export default function AdminDashboardPage() {
           label: "Currently Working",
           value: String(liveOverview.active_work_sessions),
           subtitle: `${liveOverview.active_pct.toFixed(0)}% active session ratio`,
-          trend: "Live",
+          trend: "Active",
           trendPositive: true,
           icon: Laptop,
           accent: "sage" as const,
@@ -306,92 +289,88 @@ export default function AdminDashboardPage() {
       ];
     }
 
-    const total = demoEmployees.length || 14;
-    const active = demoEmployees.filter((e) => e.status === "Active").length;
-    const idle = demoEmployees.filter((e) => e.status === "Idle").length;
-    const onBreak = demoEmployees.filter((e) => e.status === "On Break").length;
     return [
       {
         label: "Total Employees",
-        value: String(total),
-        subtitle: "Demo directory sample",
-        trend: "DEMO",
+        value: "0",
+        subtitle: "Employee directory count",
+        trend: "Directory",
         trendPositive: true,
         icon: Users,
         accent: "gold" as const,
       },
       {
         label: "Currently Working",
-        value: String(active + onBreak + idle),
-        subtitle: "Active shift sessions (Demo)",
-        trend: "DEMO",
+        value: "0",
+        subtitle: "Active shift sessions",
+        trend: "0%",
         trendPositive: true,
         icon: Laptop,
         accent: "sage" as const,
       },
       {
         label: "Active Employees",
-        value: String(active),
-        subtitle: "Interactive desktop focus (Demo)",
-        trend: "+6.4%",
+        value: "0",
+        subtitle: "Eligible desktop activity",
+        trend: "0%",
         trendPositive: true,
         icon: Activity,
         accent: "sage" as const,
       },
       {
         label: "Idle Employees",
-        value: String(idle),
-        subtitle: "Above idle threshold (Demo)",
-        trend: "Watch",
-        trendPositive: false,
+        value: "0",
+        subtitle: "Above idle threshold",
+        trend: "0%",
+        trendPositive: true,
         icon: PauseCircle,
         accent: "gold" as const,
       },
       {
         label: "Employees On Break",
-        value: String(onBreak),
-        subtitle: "Declared lunch/tea breaks (Demo)",
-        trend: "Policy OK",
+        value: "0",
+        subtitle: "Declared lunch/tea breaks",
+        trend: "0%",
         trendPositive: true,
         icon: Coffee,
         accent: "rose" as const,
       },
       {
         label: "Total Working Hours",
-        value: "94.2h",
-        subtitle: "Demo cumulative tracked hours",
-        trend: "+4.1%",
+        value: "0.0h",
+        subtitle: "Cumulative tracked hours",
+        trend: "Period",
         trendPositive: true,
         icon: Clock,
         accent: "info" as const,
       },
       {
         label: "Total Active Hours",
-        value: "81.6h",
-        subtitle: "Demo net active time",
-        trend: "+3.8%",
+        value: "0.0h",
+        subtitle: "Net active time",
+        trend: "Period",
         trendPositive: true,
         icon: Timer,
         accent: "sage" as const,
       },
       {
-        label: "Pending Tasks",
-        value: "18",
-        subtitle: "Demo sprint task queue",
-        trend: "3 due today",
+        label: "Pending / Overdue Tasks",
+        value: "0",
+        subtitle: "From Tasks & Projects ledger",
+        trend: "Tasks",
         trendPositive: true,
         icon: ListTodo,
         accent: "rose" as const,
       },
     ];
-  }, [useLiveBackend, liveOverview, liveAnalytics, demoEmployees]);
+  }, [useLiveBackend, liveOverview, liveAnalytics]);
 
   const tableEmployees = useMemo(() => {
     if (useLiveBackend) {
       return liveBoard.map(mapLiveEmployeeToRow);
     }
-    return demoEmployees;
-  }, [useLiveBackend, liveBoard, demoEmployees]);
+    return [];
+  }, [useLiveBackend, liveBoard]);
 
   const chartSeries = useMemo(() => {
     if (useLiveBackend && liveAnalytics) {
@@ -409,10 +388,10 @@ export default function AdminDashboardPage() {
         "30d": pts,
       };
     }
-    return demoSeries;
-  }, [useLiveBackend, liveAnalytics, demoSeries]);
+    return { today: [], "7d": [], "30d": [] };
+  }, [useLiveBackend, liveAnalytics]);
 
-  const effectiveAttendance: AttendanceSummary | null = useMemo(() => {
+  const effectiveAttendance: AttendanceSummary = useMemo(() => {
     if (useLiveBackend && liveOverview) {
       const totalScheduled = Math.max(1, liveOverview.total_employees);
       const present =
@@ -429,8 +408,15 @@ export default function AdminDashboardPage() {
         attendanceRatePct: Math.round((present / totalScheduled) * 100),
       };
     }
-    return demoAttendance;
-  }, [useLiveBackend, liveOverview, demoAttendance]);
+    return {
+      totalScheduled: 0,
+      present: 0,
+      absent: 0,
+      lateArrivals: 0,
+      onLeave: 0,
+      attendanceRatePct: 0,
+    };
+  }, [useLiveBackend, liveOverview]);
 
   const effectiveEvents: RecentActivityEvent[] = useMemo(() => {
     if (useLiveBackend && liveBoard.length > 0) {
@@ -450,14 +436,14 @@ export default function AdminDashboardPage() {
               hour: "2-digit",
               minute: "2-digit",
             })
-          : "No sync yet",
+          : "No activity yet",
         detail: `${
           item.current_application || "Desktop agent"
         } · ${formatMinutesLabel(item.total_session_seconds)} tracked`,
       }));
     }
-    return demoEvents;
-  }, [useLiveBackend, liveBoard, demoEvents]);
+    return [];
+  }, [useLiveBackend, liveBoard]);
 
   return (
     <div className="space-y-7">
@@ -468,9 +454,6 @@ export default function AdminDashboardPage() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B88B72]">
               Executive Workforce Command
             </span>
-            <Badge variant={useLiveBackend ? "emerald" : "amber"} dot>
-              {useLiveBackend ? "LIVE WORKSPACE" : "PREVIEW MODE"}
-            </Badge>
           </div>
           <h2 className="font-heading mt-1.5 text-2xl font-bold tracking-tight text-[#352C28] sm:text-3xl">
             Good Morning, {greetingName}
@@ -500,11 +483,14 @@ export default function AdminDashboardPage() {
 
           <button
             type="button"
-            onClick={() => void refresh()}
+            onClick={() => {
+              void refresh();
+              void loadLiveDashboard();
+            }}
             className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E9DED2] bg-[#E6D8CA] px-3 py-2 text-xs font-medium text-[#352C28] transition hover:bg-[#DECBB8]"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 ${loadingLive || healthLoading ? "animate-spin" : ""}`}
+              className={`h-3.5 w-3.5 ${loadingLive ? "animate-spin" : ""}`}
             />
             <span>Refresh</span>
           </button>
@@ -521,9 +507,6 @@ export default function AdminDashboardPage() {
           ) : null}
         </div>
       </div>
-
-      {/* Live API & Data Transparency Notice */}
-      <DataSourceBanner />
 
       {/* 8 KPI Overview Cards */}
       <section aria-label="Key workforce indicators">
@@ -543,24 +526,18 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      {/* Live Workforce Snapshot Strip */}
+      {/* Workforce Snapshot Strip */}
       <Card>
         <CardHeader
-          title="Live Workforce Overview"
-          subtitle="Real-time headcount posture across active sessions, breaks, idle thresholds, and Windows desktop sync."
+          title="Workforce Overview"
+          subtitle="Headcount posture across active sessions, breaks, idle thresholds, and desktop activity."
           action={
             <div className="flex items-center gap-3">
-              {liveOverview?.last_synced_at ? (
-                <span className="font-mono text-[11px] text-[#776B63]">
-                  Last Sync:{" "}
-                  {new Date(liveOverview.last_synced_at).toLocaleTimeString()}
-                </span>
-              ) : null}
               <Link
                 href="/live-monitoring"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#B88B72] hover:text-[#493A34]"
               >
-                <span>Open Live Board</span>
+                <span>Open Monitoring</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -570,25 +547,19 @@ export default function AdminDashboardPage() {
           {[
             {
               label: "Currently Working",
-              count: liveOverview
-                ? liveOverview.currently_active
-                : demoEmployees.filter((e) => e.status === "Active").length,
+              count: liveOverview ? liveOverview.currently_active : 0,
               dot: "bg-[#54856D]",
               tone: "border-[#54856D]/25 bg-[#54856D]/8 text-[#3E6B55]",
             },
             {
               label: "Idle Threshold",
-              count: liveOverview
-                ? liveOverview.currently_idle
-                : demoEmployees.filter((e) => e.status === "Idle").length,
+              count: liveOverview ? liveOverview.currently_idle : 0,
               dot: "bg-[#C59653]",
-              tone: "border-[#C59653]/30 bg-[#C59653]/10 text-[#8C6429]",
+              tone: "border-[#C59653]/30 bg-[#C99591]/10 text-[#8C6429]",
             },
             {
               label: "On Declared Break",
-              count: liveOverview
-                ? liveOverview.on_break
-                : demoEmployees.filter((e) => e.status === "On Break").length,
+              count: liveOverview ? liveOverview.on_break : 0,
               dot: "bg-[#C99591]",
               tone: "border-[#C99591]/35 bg-[#C99591]/12 text-[#7A4B49]",
             },
@@ -597,7 +568,7 @@ export default function AdminDashboardPage() {
               count: liveOverview
                 ? liveOverview.offline_employees +
                   liveOverview.not_started_employees
-                : demoEmployees.filter((e) => e.status === "Offline").length,
+                : 0,
               dot: "bg-[#A89789]",
               tone: "border-[#E9DED2] bg-white text-[#776B63]",
             },
@@ -625,41 +596,22 @@ export default function AdminDashboardPage() {
             timeframe={timeframe}
             onTimeframeChange={setTimeframe}
             seriesByTimeframe={chartSeries}
-            badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
           />
         </div>
-        {effectiveAttendance ? (
-          <AttendanceOverview
-            summary={effectiveAttendance}
-            badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
-          />
-        ) : null}
+        <AttendanceOverview summary={effectiveAttendance} />
       </div>
 
-      {/* Live Workforce Table */}
+      {/* Workforce Table */}
       <LiveWorkforceTable
         employees={tableEmployees}
         initialPageSize={6}
-        badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
-        subtitle={
-          useLiveBackend
-            ? "Live employee work sessions, active applications, and desktop synchronization."
-            : "Sample workforce preview — sign in to inspect live employee activity."
-        }
+        subtitle="Employee work sessions, active applications, and desktop activity."
       />
 
       {/* Application Usage & Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <AppUsageSummary
-          apps={demoApps}
-          badgeLabel={useLiveBackend ? "SUMMARY" : "SAMPLE"}
-        />
-        <RecentActivityTimeline
-          events={effectiveEvents}
-          badgeLabel={
-            useLiveBackend && liveBoard.length > 0 ? "LIVE" : "SAMPLE"
-          }
-        />
+        <AppUsageSummary apps={liveApps} />
+        <RecentActivityTimeline events={effectiveEvents} />
       </div>
     </div>
   );

@@ -26,7 +26,6 @@ import {
   fmtUsageDuration,
 } from "@/components/usage/UsageFormatters";
 import { employeeApi } from "@/lib/employee-service";
-import { DEMO_WEBSITE_ITEMS, DEMO_WEBSITE_SUMMARY } from "@/lib/usage-demo-data";
 import { usageApi } from "@/lib/usage-service";
 import type { DepartmentRead } from "@/types/employee-management";
 import type {
@@ -45,8 +44,7 @@ const DATE_OPTIONS: { key: DateRangeFilter; label: string }[] = [
 ];
 
 export default function WebsiteUsagePage() {
-  const { authToken, isDemoMode, setDemoMode, openAuthModal, demoDepartments } =
-    useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   const [dateRange, setDateRange] = useState<DateRangeFilter>("7d");
@@ -70,22 +68,7 @@ export default function WebsiteUsagePage() {
     null
   );
 
-  const effectiveDepartments = useMemo(() => {
-    if (isDemoMode) {
-      return demoDepartments.map((d) => ({
-        id: d.id,
-        name: d.name,
-        description: null,
-        head_name: null,
-        status: "active" as const,
-        employee_count: d.employee_count,
-        created_at: "",
-        updated_at: "",
-        is_demo: true,
-      }));
-    }
-    return departments;
-  }, [isDemoMode, demoDepartments, departments]);
+  const effectiveDepartments = departments;
 
   const params = useMemo(
     () => ({
@@ -102,7 +85,7 @@ export default function WebsiteUsagePage() {
   );
 
   const loadData = useCallback(async () => {
-    if (isDemoMode || !authToken) return;
+    if (!authToken) return;
     setLoading(true);
     setError(null);
     try {
@@ -122,43 +105,16 @@ export default function WebsiteUsagePage() {
     } finally {
       setLoading(false);
     }
-  }, [isDemoMode, authToken, params]);
+  }, [authToken, params]);
 
   useEffect(() => {
     void loadData();
   }, [loadData]);
 
-  const activeSummary = isDemoMode ? DEMO_WEBSITE_SUMMARY : summary;
-  const activeItems = useMemo(() => {
-    if (!isDemoMode) return items;
-    const q = search.trim().toLowerCase();
-    return DEMO_WEBSITE_ITEMS.filter((w) => {
-      if (classificationFilter && w.classification !== classificationFilter)
-        return false;
-      if (q && !w.domain.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [isDemoMode, items, search, classificationFilter]);
+  const activeSummary = summary;
+  const activeItems = items;
 
   async function handleExportCsv() {
-    if (isDemoMode) {
-      const csv =
-        "Domain,Browsers,Classification,Duration Seconds,Employees,Usage %\n" +
-        activeItems
-          .map(
-            (i) =>
-              `"${i.domain}","${i.browser_names.join("; ")}","${i.classification}",${i.total_duration_seconds},${i.employee_count},${i.usage_percentage}`
-          )
-          .join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "demo_website_usage.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      return;
-    }
     if (!authToken) return;
     await usageApi.exportWebsitesCsv(authToken, params);
     pushToast({
@@ -176,9 +132,6 @@ export default function WebsiteUsagePage() {
             <h1 className="text-lg font-semibold text-[#352C28]">
               Website Domain Usage Monitoring
             </h1>
-            <Badge variant={isDemoMode ? "amber" : "emerald"}>
-              {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
-            </Badge>
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
             Domain-only analytics captured transparently during authorized work sessions.
@@ -193,14 +146,6 @@ export default function WebsiteUsagePage() {
             <AppWindow className="h-3.5 w-3.5 text-[#B88B72]" />
             Application Usage
           </Link>
-          <button
-            type="button"
-            onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
-            {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
-          </button>
           <button
             type="button"
             onClick={() => void handleExportCsv()}
@@ -221,24 +166,6 @@ export default function WebsiteUsagePage() {
           </span>
         </div>
       </Card>
-
-      {!isDemoMode && !authToken ? (
-        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-[#352C28]">
-              Sign in as Admin/Manager to load live website domain telemetry or preview Demo Mode.
-            </p>
-            <button
-              type="button"
-              onClick={openAuthModal}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-            >
-              <KeyRound className="h-3.5 w-3.5" />
-              Sign In
-            </button>
-          </div>
-        </Card>
-      ) : null}
 
       {/* Filters */}
       <Card className="p-3.5">
@@ -459,7 +386,7 @@ export default function WebsiteUsagePage() {
               </table>
             </div>
 
-            {!isDemoMode && totalPages > 1 ? (
+            {totalPages > 1 ? (
               <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
                 <button
                   type="button"
@@ -498,14 +425,6 @@ export default function WebsiteUsagePage() {
           }}
           onClose={() => setClassifyDomain(null)}
           onSave={async (payload) => {
-            if (isDemoMode) {
-              pushToast({
-                type: "info",
-                title: "Demo Mode",
-                message: "Switch to Live Mode to save rules.",
-              });
-              return;
-            }
             if (!authToken) return;
             await usageApi.createWebsiteClassification(authToken, {
               domain: payload.targetKey,

@@ -37,15 +37,6 @@ import {
   fmtUsageDuration,
 } from "@/components/usage/UsageFormatters";
 import { employeeApi } from "@/lib/employee-service";
-import {
-  buildDemoAppDetail,
-  DEMO_APP_CLASSIFICATIONS,
-  DEMO_APP_ITEMS,
-  DEMO_APP_SUMMARY,
-  DEMO_CLASSIFICATION_HISTORY,
-  DEMO_DEPARTMENT_ANALYTICS,
-  DEMO_WEBSITE_CLASSIFICATIONS,
-} from "@/lib/usage-demo-data";
 import { usageApi } from "@/lib/usage-service";
 import type { DepartmentRead, EmployeeListItem } from "@/types/employee-management";
 import type {
@@ -71,8 +62,7 @@ const DATE_OPTIONS: { key: DateRangeFilter; label: string }[] = [
 ];
 
 export default function ApplicationUsagePage() {
-  const { authToken, isDemoMode, setDemoMode, openAuthModal, demoDepartments } =
-    useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   const [tab, setTab] = useState<ActiveTab>("overview");
@@ -124,22 +114,7 @@ export default function ApplicationUsagePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const effectiveDepartments = useMemo(() => {
-    if (isDemoMode) {
-      return demoDepartments.map((d) => ({
-        id: d.id,
-        name: d.name,
-        description: null,
-        head_name: null,
-        status: "active" as const,
-        employee_count: d.employee_count,
-        created_at: "",
-        updated_at: "",
-        is_demo: true,
-      }));
-    }
-    return departments;
-  }, [isDemoMode, demoDepartments, departments]);
+  const effectiveDepartments = departments;
 
   const filterParams = useMemo(
     () => ({
@@ -168,7 +143,6 @@ export default function ApplicationUsagePage() {
   );
 
   const loadData = useCallback(async () => {
-    if (isDemoMode) return;
     if (!authToken) {
       setSummary(null);
       setApps([]);
@@ -213,50 +187,20 @@ export default function ApplicationUsagePage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, isDemoMode, filterParams, classSearch]);
+  }, [authToken, filterParams, classSearch]);
 
   useEffect(() => {
     void loadData();
   }, [loadData]);
 
-  // Resolved View Models (Never mixing demo & real data)
-  const activeSummary: ApplicationSummaryResponse | null = isDemoMode
-    ? DEMO_APP_SUMMARY
-    : summary;
-
-  const activeApps: ApplicationItemSummary[] = useMemo(() => {
-    if (!isDemoMode) return apps;
-    const q = search.trim().toLowerCase();
-    const filtered = DEMO_APP_ITEMS.filter((item) => {
-      if (classificationFilter && item.classification !== classificationFilter)
-        return false;
-      if (
-        q &&
-        !item.application_name.toLowerCase().includes(q) &&
-        !item.executable_name.toLowerCase().includes(q)
-      )
-        return false;
-      return true;
-    });
-    return [...filtered].sort((a, b) =>
-      sortOrder === "asc"
-        ? a.total_duration_seconds - b.total_duration_seconds
-        : b.total_duration_seconds - a.total_duration_seconds
-    );
-  }, [isDemoMode, apps, search, classificationFilter, sortOrder]);
-
-  const activeDeptAnalytics = isDemoMode
-    ? DEMO_DEPARTMENT_ANALYTICS
-    : deptAnalytics;
-  const activeAppRules = isDemoMode ? DEMO_APP_CLASSIFICATIONS : appRules;
-  const activeWebRules = isDemoMode ? DEMO_WEBSITE_CLASSIFICATIONS : webRules;
-  const activeHistory = isDemoMode ? DEMO_CLASSIFICATION_HISTORY : history;
+  const activeSummary: ApplicationSummaryResponse | null = summary;
+  const activeApps: ApplicationItemSummary[] = apps;
+  const activeDeptAnalytics = deptAnalytics;
+  const activeAppRules = appRules;
+  const activeWebRules = webRules;
+  const activeHistory = history;
 
   async function handleViewAppDetail(item: ApplicationItemSummary) {
-    if (isDemoMode) {
-      setDetail(buildDemoAppDetail(item.application_id ?? "demo-app-vscode"));
-      return;
-    }
     if (!authToken || !item.application_id) return;
     setDetailLoading(true);
     try {
@@ -278,24 +222,6 @@ export default function ApplicationUsagePage() {
   }
 
   async function handleExportCsv() {
-    if (isDemoMode) {
-      const header =
-        "Application Name,Executable,Category,Classification,Duration Seconds,Employees,Usage %\n";
-      const rows = activeApps
-        .map(
-          (a) =>
-            `"${a.application_name}","${a.executable_name}","${a.category_label}","${a.classification}",${a.total_duration_seconds},${a.employee_count},${a.usage_percentage}`
-        )
-        .join("\n");
-      const blob = new Blob([header + rows], { type: "text/csv" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "demo_application_usage.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      return;
-    }
     if (!authToken) return;
     try {
       await usageApi.exportAppsCsv(authToken, filterParams);
@@ -323,14 +249,6 @@ export default function ApplicationUsagePage() {
     description: string;
     reason: string;
   }) {
-    if (isDemoMode) {
-      pushToast({
-        type: "info",
-        title: "Demo Mode Active",
-        message: "Switch to Live Mode to save classification rules.",
-      });
-      return;
-    }
     if (!authToken) return;
 
     if (modalMode === "application") {
@@ -389,11 +307,6 @@ export default function ApplicationUsagePage() {
             <h1 className="text-lg font-semibold text-[#352C28]">
               Application Usage &amp; Productivity Analytics
             </h1>
-            {isDemoMode ? (
-              <Badge variant="amber">DEMO MODE</Badge>
-            ) : (
-              <Badge variant="emerald">LIVE DATA</Badge>
-            )}
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
             Track Windows foreground applications, configurable productivity policies, and department benchmarks.
@@ -411,15 +324,6 @@ export default function ApplicationUsagePage() {
 
           <button
             type="button"
-            onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
-            {isDemoMode ? "Switch to Live Mode" : "Preview Sample Data"}
-          </button>
-
-          <button
-            type="button"
             onClick={() => void handleExportCsv()}
             className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
@@ -428,39 +332,6 @@ export default function ApplicationUsagePage() {
           </button>
         </div>
       </div>
-
-      {/* Explicit Auth Prompt when Live Mode without Token */}
-      {!isDemoMode && !authToken ? (
-        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="text-sm font-semibold text-[#352C28]">
-                Admin Authentication Required for Live Telemetry
-              </div>
-              <p className="text-xs text-[#776B63]">
-                Sign in with an Admin or Manager account to view real desktop agent records, or switch to Demo Mode for sample data preview.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                Sign In for Live Data
-              </button>
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3.5 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
-              >
-                Use Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
 
       {/* Tabs + Date / Department / Employee Filter Bar */}
       <Card className="p-3.5">
@@ -548,7 +419,7 @@ export default function ApplicationUsagePage() {
               ))}
             </select>
 
-            {!isDemoMode && employees.length > 0 ? (
+            {employees.length > 0 ? (
               <select
                 value={employeeId}
                 onChange={(e) => {
@@ -566,7 +437,7 @@ export default function ApplicationUsagePage() {
               </select>
             ) : null}
 
-            {employeeId && !isDemoMode ? (
+            {employeeId ? (
               <Link
                 href={`/app-usage/employees/${employeeId}`}
                 className="inline-flex items-center gap-1 rounded-md border border-[#D5B9A9] bg-[#C99591]/12 px-2.5 py-1.5 text-xs text-[#493A34] hover:bg-[#C99591]/25"
@@ -810,7 +681,7 @@ export default function ApplicationUsagePage() {
               </table>
             </div>
 
-            {!isDemoMode && appsTotalPages > 1 ? (
+            {appsTotalPages > 1 ? (
               <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
                 <span>
                   Page {page} of {appsTotalPages} ({appsTotal} applications)

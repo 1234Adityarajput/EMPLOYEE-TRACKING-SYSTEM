@@ -7,10 +7,8 @@ import {
   type FilterOption,
 } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import { DEMO_WORKING_HOURS_REPORT } from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import type {
@@ -18,6 +16,19 @@ import type {
   ReportFormat,
   WorkingHoursReportResponse,
 } from "@/types/analytics-reporting";
+
+const EMPTY_WORKING_HOURS_REPORT: WorkingHoursReportResponse = {
+  start_date: "",
+  end_date: "",
+  grouping: "employee",
+  timezone: "UTC",
+  summary: {},
+  items: [],
+  total: 0,
+  page: 1,
+  page_size: 20,
+  total_pages: 1,
+};
 
 const GROUPINGS = [
   { value: "employee", label: "Employee-Wise" },
@@ -28,9 +39,9 @@ const GROUPINGS = [
 ];
 
 export default function WorkingHoursReportsPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
+  const { authToken, openAuthModal } = useSystemTelemetry();
   const { pushToast } = useToast();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -42,14 +53,14 @@ export default function WorkingHoursReportsPage() {
 
   const [departments, setDepartments] = useState<FilterOption[]>([]);
   const [data, setData] = useState<WorkingHoursReportResponse>(
-    DEMO_WORKING_HOURS_REPORT
+    EMPTY_WORKING_HOURS_REPORT
   );
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!showLive || !authToken) {
-      setData(DEMO_WORKING_HOURS_REPORT);
+      setData(EMPTY_WORKING_HOURS_REPORT);
       return;
     }
     setLoading(true);
@@ -136,21 +147,6 @@ export default function WorkingHoursReportsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real deduplicated working hours and export PDF/XLSX/CSV.
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={(v) => {

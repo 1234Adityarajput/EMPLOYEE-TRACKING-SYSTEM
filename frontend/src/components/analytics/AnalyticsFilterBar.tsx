@@ -102,15 +102,6 @@ export function AnalyticsFilterBar({
         </div>
 
         <div className="flex items-center gap-2">
-          {isDemoMode ? (
-            <Badge variant="amber" dot>
-              DEMO DATA
-            </Badge>
-          ) : (
-            <Badge variant="emerald" dot>
-              {scopeLabel || "LIVE DATA"}
-            </Badge>
-          )}
           {onRefresh ? (
             <button
               type="button"

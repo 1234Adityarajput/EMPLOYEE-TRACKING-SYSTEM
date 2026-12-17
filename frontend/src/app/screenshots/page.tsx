@@ -36,13 +36,6 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { attendanceApi } from "@/lib/attendance-service";
 import { employeeApi } from "@/lib/employee-service";
-import {
-  DEMO_AUDIT_LOGS,
-  DEMO_SCREENSHOT_ITEMS,
-  DEMO_SCREENSHOT_POLICIES,
-  DEMO_SCREENSHOT_SUMMARY,
-  DEMO_STORAGE_ANALYTICS,
-} from "@/lib/screenshot-demo-data";
 import { screenshotApi } from "@/lib/screenshot-service";
 import type { WorkScheduleRead } from "@/types/attendance-management";
 import type { DepartmentRead, EmployeeListItem } from "@/types/employee-management";
@@ -67,8 +60,7 @@ const DATE_OPTIONS: { key: DateRangeFilter; label: string }[] = [
 ];
 
 export default function ScreenshotsPage() {
-  const { authToken, isDemoMode, setDemoMode, openAuthModal, demoDepartments } =
-    useSystemTelemetry();
+  const { authToken } = useSystemTelemetry();
   const { pushToast } = useToast();
 
   const [tab, setTab] = useState<ScreenTab>("gallery");
@@ -103,22 +95,7 @@ export default function ScreenshotsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const effectiveDepartments = useMemo<DepartmentRead[]>(() => {
-    if (isDemoMode) {
-      return demoDepartments.map((d) => ({
-        id: d.id,
-        name: d.name,
-        description: null,
-        head_name: null,
-        status: "active" as const,
-        employee_count: d.employee_count,
-        created_at: "",
-        updated_at: "",
-        is_demo: true,
-      }));
-    }
-    return departments;
-  }, [isDemoMode, demoDepartments, departments]);
+  const effectiveDepartments = departments;
 
   const filterParams = useMemo(
     () => ({
@@ -135,7 +112,7 @@ export default function ScreenshotsPage() {
   );
 
   const loadData = useCallback(async () => {
-    if (isDemoMode || !authToken) return;
+    if (!authToken) return;
     setLoading(true);
     setError(null);
     try {
@@ -166,33 +143,17 @@ export default function ScreenshotsPage() {
     } finally {
       setLoading(false);
     }
-  }, [isDemoMode, authToken, filterParams]);
+  }, [authToken, filterParams]);
 
   useEffect(() => {
     void loadData();
   }, [loadData]);
 
-  const activeSummary = isDemoMode ? DEMO_SCREENSHOT_SUMMARY : summary;
-  const activePolicies = isDemoMode ? DEMO_SCREENSHOT_POLICIES : policies;
-  const activeAudit = isDemoMode ? DEMO_AUDIT_LOGS : auditLogs;
-  const activeStorage = isDemoMode ? DEMO_STORAGE_ANALYTICS : storage;
-
-  const activeItems = useMemo(() => {
-    if (!isDemoMode) return items;
-    const q = search.trim().toLowerCase();
-    return DEMO_SCREENSHOT_ITEMS.filter((item) => {
-      if (departmentId && item.department_id !== departmentId) return false;
-      if (uploadStatus && item.upload_status !== uploadStatus) return false;
-      if (
-        q &&
-        !item.employee_name.toLowerCase().includes(q) &&
-        !item.employee_code.toLowerCase().includes(q) &&
-        !(item.active_application || "").toLowerCase().includes(q)
-      )
-        return false;
-      return true;
-    });
-  }, [isDemoMode, items, departmentId, uploadStatus, search]);
+  const activeSummary = summary;
+  const activePolicies = policies;
+  const activeAudit = auditLogs;
+  const activeStorage = storage;
+  const activeItems = items;
 
   function toggleSelected(id: string) {
     setSelectedIds((prev) => {
@@ -204,14 +165,6 @@ export default function ScreenshotsPage() {
   }
 
   async function handleDownload(item: ScreenshotItemRead) {
-    if (isDemoMode) {
-      pushToast({
-        type: "info",
-        title: "Demo Mode",
-        message: "Switch to Live Mode to download workstation captures.",
-      });
-      return;
-    }
     if (!authToken) return;
     try {
       await screenshotApi.downloadScreenshot(authToken, item.id, item.image_format);
@@ -230,24 +183,6 @@ export default function ScreenshotsPage() {
   }
 
   async function handleExportMetadata() {
-    if (isDemoMode) {
-      const csv =
-        "ID,Employee,Code,Department,Device,Captured At,Format,Size,Status\n" +
-        activeItems
-          .map(
-            (i) =>
-              `"${i.id}","${i.employee_name}","${i.employee_code}","${i.department_name}","${i.device_name}","${i.captured_at}","${i.image_format}",${i.file_size_bytes},"${i.upload_status}"`
-          )
-          .join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "demo_screenshots_metadata.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      return;
-    }
     if (!authToken) return;
     await screenshotApi.exportMetadataCsv(authToken, filterParams);
     pushToast({
@@ -258,7 +193,7 @@ export default function ScreenshotsPage() {
   }
 
   async function handleConfirmDelete() {
-    if (!deleteTarget || !authToken || isDemoMode) return;
+    if (!deleteTarget || !authToken) return;
     setDeleting(true);
     try {
       await screenshotApi.deleteScreenshot(authToken, deleteTarget.id);
@@ -287,7 +222,7 @@ export default function ScreenshotsPage() {
   }
 
   async function handleBulkDelete() {
-    if (!authToken || isDemoMode || selectedIds.size === 0) return;
+    if (!authToken || selectedIds.size === 0) return;
     try {
       for (const sid of selectedIds) {
         await screenshotApi.deleteScreenshot(authToken, sid);
@@ -317,9 +252,6 @@ export default function ScreenshotsPage() {
             <h1 className="text-lg font-semibold text-[#352C28]">
               Screenshot Monitoring
             </h1>
-            <Badge variant={isDemoMode ? "amber" : "emerald"}>
-              {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
-            </Badge>
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
             Review employee work activity through policy-controlled screen captures.
@@ -327,14 +259,6 @@ export default function ScreenshotsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setDemoMode(!isDemoMode)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
-            {isDemoMode ? "Switch to Live Mode" : "Preview Sample Data"}
-          </button>
           <button
             type="button"
             onClick={() => void handleExportMetadata()}
@@ -360,33 +284,6 @@ export default function ScreenshotsPage() {
           </Badge>
         </div>
       </Card>
-
-      {!isDemoMode && !authToken ? (
-        <Card className="border-[#D5B9A9] bg-[#C99591]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-[#352C28]">
-              Admin authentication is required to view stored screenshots and configure retention policies.
-            </p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                Sign In as Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#D5B9A9] bg-[#E8D9C7]/55 px-3.5 py-2 text-xs text-[#352C28]"
-              >
-                Use Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
 
       {/* Tabs & Date Controls */}
       <Card className="p-3.5">
@@ -529,14 +426,10 @@ export default function ScreenshotsPage() {
         <Card className="p-4">
           <CardHeader
             title="Captured Screenshots"
-            subtitle={
-              isDemoMode
-                ? "Sample frames — switch to Live Mode for real workstation captures."
-                : `${totalCount} verified capture(s) matching filters`
-            }
+            subtitle={`${totalCount} capture(s) matching filters`}
             action={
               <div className="flex flex-wrap items-center gap-2">
-                {selectedIds.size > 0 && !isDemoMode ? (
+                {selectedIds.size > 0 ? (
                   <button
                     type="button"
                     onClick={() => void handleBulkDelete()}
@@ -661,7 +554,7 @@ export default function ScreenshotsPage() {
                     <AuthorizedThumbnail
                       item={shot}
                       authToken={authToken}
-                      isDemoMode={isDemoMode}
+                      isDemoMode={false}
                       className="h-44 w-full"
                     />
                   </button>
@@ -792,7 +685,7 @@ export default function ScreenshotsPage() {
             </div>
           )}
 
-          {!isDemoMode && totalPages > 1 ? (
+          {totalPages > 1 ? (
             <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-xs text-[#776B63]">
               <span>
                 Page {page} of {totalPages}
@@ -828,16 +721,9 @@ export default function ScreenshotsPage() {
           departments={effectiveDepartments}
           employees={employees}
           schedules={schedules}
-          isDemoMode={isDemoMode}
+          isDemoMode={false}
           onCreatePolicy={async (payload) => {
-            if (isDemoMode || !authToken) {
-              pushToast({
-                type: "info",
-                title: "Demo Mode",
-                message: "Sign in to persist screenshot policies.",
-              });
-              return;
-            }
+            if (!authToken) return;
             await screenshotApi.createPolicy(authToken, payload);
             pushToast({
               type: "success",
@@ -847,7 +733,7 @@ export default function ScreenshotsPage() {
             await loadData();
           }}
           onUpdatePolicy={async (id, payload) => {
-            if (isDemoMode || !authToken) return;
+            if (!authToken) return;
             await screenshotApi.updatePolicy(authToken, id, payload);
             pushToast({
               type: "success",
@@ -857,7 +743,7 @@ export default function ScreenshotsPage() {
             await loadData();
           }}
           onDeletePolicy={async (id) => {
-            if (!authToken || isDemoMode) return;
+            if (!authToken) return;
             await screenshotApi.deletePolicy(authToken, id);
             pushToast({
               type: "success",
@@ -873,9 +759,9 @@ export default function ScreenshotsPage() {
       {tab === "storage" && activeStorage ? (
         <StorageAnalyticsPanel
           storage={activeStorage}
-          isDemoMode={isDemoMode}
+          isDemoMode={false}
           onPurgeExpired={async () => {
-            if (!authToken || isDemoMode) return;
+            if (!authToken) return;
             const res = await screenshotApi.purgeExpired(authToken);
             pushToast({
               type: "success",
@@ -893,7 +779,7 @@ export default function ScreenshotsPage() {
           items={activeItems}
           currentIndex={viewerIndex}
           authToken={authToken}
-          isDemoMode={isDemoMode}
+          isDemoMode={false}
           onClose={() => setViewerIndex(null)}
           onSelectIndex={(i) => setViewerIndex(i)}
           onDownload={(shot) => void handleDownload(shot)}

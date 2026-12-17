@@ -385,14 +385,6 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     description: "Monitor screenshot, report, Windows installer, backup, and storage usage.",
   },
   {
-    href: "/admin/system-health",
-    label: "System Health",
-    icon: Activity,
-    section: "system",
-    breadcrumb: "Administration / System Health",
-    description: "Real-time service, storage, sync, email, agent heartbeat, and security log status.",
-  },
-  {
     href: "/admin/backups",
     label: "Backup & Recovery",
     icon: Archive,
@@ -407,30 +399,6 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     section: "system",
     breadcrumb: "System / Settings",
     description: "WFH monitoring policies, idle thresholds, and transparency controls.",
-  },
-  {
-    href: "/connectivity",
-    label: "System Status",
-    icon: Activity,
-    section: "foundation",
-    breadcrumb: "System / Diagnostics",
-    description: "Live service health checks and access control verification.",
-  },
-  {
-    href: "/agent",
-    label: "Agent Bridge",
-    icon: Laptop,
-    section: "foundation",
-    breadcrumb: "System / Desktop Agent",
-    description: "Windows desktop agent protocol and offline sync behavior.",
-  },
-  {
-    href: "/security",
-    label: "Security Posture",
-    icon: ShieldCheck,
-    section: "foundation",
-    breadcrumb: "System / Security Posture",
-    description: "Environment security posture, credential protection, and access policy.",
   },
 ];
 

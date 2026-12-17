@@ -17,27 +17,9 @@ import { Topbar } from "@/components/layout/Topbar";
 import { useToast } from "@/components/ui/ToastProvider";
 import { apiClient } from "@/lib/api-client";
 import {
-  buildDemoAttendanceRecords,
-  DEMO_HOLIDAYS,
-  DEMO_LEAVES,
-  DEMO_SCHEDULE_ASSIGNMENTS,
-  DEMO_SHIFT_ASSIGNMENTS,
-  DEMO_SHIFTS,
-  DEMO_WORK_SCHEDULES,
-} from "@/lib/attendance-demo-data";
-import {
-  DEMO_DEPARTMENTS,
-  DEMO_MANAGED_EMPLOYEES,
-} from "@/lib/employee-demo-data";
-import {
   buildNotificationsWsUrl,
   phase12Service,
 } from "@/lib/phase12-service";
-import {
-  DEMO_MILESTONES,
-  DEMO_PROJECTS,
-  DEMO_TASKS,
-} from "@/lib/task-demo-data";
 import { workforceService } from "@/lib/workforce-service";
 import type {
   HealthResponse,
@@ -170,41 +152,28 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<UserRead | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [isDemoMode, setIsDemoMode] = useState(false);
+  const isDemoMode = false;
+  const setDemoMode = useCallback((_enabled: boolean) => {}, []);
 
-  const [demoEmployees, setDemoEmployees] = useState<EmployeeDetailRead[]>(
-    DEMO_MANAGED_EMPLOYEES
-  );
-  const [demoDepartments, setDemoDepartments] =
-    useState<DepartmentRead[]>(DEMO_DEPARTMENTS);
-  const [demoAttendance, setDemoAttendance] = useState<AttendanceRecordItem[]>(
-    () => buildDemoAttendanceRecords()
-  );
-  const [demoSchedules, setDemoSchedules] =
-    useState<WorkScheduleRead[]>(DEMO_WORK_SCHEDULES);
+  const [demoEmployees, setDemoEmployees] = useState<EmployeeDetailRead[]>([]);
+  const [demoDepartments, setDemoDepartments] = useState<DepartmentRead[]>([]);
+  const [demoAttendance, setDemoAttendance] = useState<AttendanceRecordItem[]>([]);
+  const [demoSchedules, setDemoSchedules] = useState<WorkScheduleRead[]>([]);
   const [demoScheduleAssignments, setDemoScheduleAssignments] = useState<
     ScheduleAssignmentRead[]
-  >(DEMO_SCHEDULE_ASSIGNMENTS);
-  const [demoShifts, setDemoShifts] = useState<ShiftRead[]>(DEMO_SHIFTS);
+  >([]);
+  const [demoShifts, setDemoShifts] = useState<ShiftRead[]>([]);
   const [demoShiftAssignments, setDemoShiftAssignments] = useState<
     ShiftAssignmentRead[]
-  >(DEMO_SHIFT_ASSIGNMENTS);
-  const [demoHolidays, setDemoHolidays] =
-    useState<HolidayRead[]>(DEMO_HOLIDAYS);
-  const [demoLeaves, setDemoLeaves] =
-    useState<LeaveRequestRead[]>(DEMO_LEAVES);
-  const [demoProjects, setDemoProjects] =
-    useState<ProjectRead[]>(DEMO_PROJECTS);
-  const [demoTasks, setDemoTasks] = useState<TaskSummaryRead[]>(DEMO_TASKS);
+  >([]);
+  const [demoHolidays, setDemoHolidays] = useState<HolidayRead[]>([]);
+  const [demoLeaves, setDemoLeaves] = useState<LeaveRequestRead[]>([]);
+  const [demoProjects, setDemoProjects] = useState<ProjectRead[]>([]);
+  const [demoTasks, setDemoTasks] = useState<TaskSummaryRead[]>([]);
   const [demoMilestones, setDemoMilestones] =
-    useState<ProjectMilestoneRead[]>(DEMO_MILESTONES);
+    useState<ProjectMilestoneRead[]>([]);
 
   const refreshNotifications = useCallback(async () => {
-    if (isDemoMode) {
-      const demo = await workforceService.getNotifications();
-      setNotifications(demo.data.map((d) => ({ ...d, isDemo: true })));
-      return;
-    }
     if (!authToken) {
       setNotifications([]);
       return;
@@ -394,7 +363,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
     setAuthToken(token);
     setCurrentUser(user);
-    setIsDemoMode(false);
     setAuthChecked(true);
   }, []);
 
@@ -402,7 +370,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.localStorage.removeItem(TOKEN_STORAGE_KEY);
     setAuthToken(null);
     setCurrentUser(null);
-    setIsDemoMode(false);
     router.replace("/login");
   }, [router]);
 
@@ -448,7 +415,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         authToken,
         currentUser,
         isDemoMode,
-        setDemoMode: setIsDemoMode,
+        setDemoMode,
         openAuthModal: () => setAuthModalOpen(true),
         authenticate: handleAuthenticated,
         signOut,

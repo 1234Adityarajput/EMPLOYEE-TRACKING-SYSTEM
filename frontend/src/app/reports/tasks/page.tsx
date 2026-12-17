@@ -7,13 +7,8 @@ import {
   type FilterOption,
 } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import {
-  DEMO_PROJECTS_REPORT,
-  DEMO_TASKS_REPORT,
-} from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import { taskService } from "@/lib/task-service";
@@ -24,10 +19,36 @@ import type {
   TaskPerformanceReportResponse,
 } from "@/types/analytics-reporting";
 
+const EMPTY_TASKS_REPORT: TaskPerformanceReportResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  summary: {},
+  employee_tasks: [],
+  department_tasks: [],
+  deadline_compliance: [],
+  total: 0,
+  page: 1,
+  page_size: 50,
+  total_pages: 1,
+};
+
+const EMPTY_PROJECTS_REPORT: ProjectPerformanceReportResponse = {
+  start_date: "",
+  end_date: "",
+  timezone: "UTC",
+  summary: {},
+  projects: [],
+  total: 0,
+  page: 1,
+  page_size: 50,
+  total_pages: 1,
+};
+
 export default function TaskProjectPerformanceReportsPage() {
-  const { authToken, isDemoMode, openAuthModal } = useSystemTelemetry();
+  const { authToken, openAuthModal } = useSystemTelemetry();
   const { pushToast } = useToast();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
   const [startDate, setStartDate] = useState("");
@@ -39,14 +60,14 @@ export default function TaskProjectPerformanceReportsPage() {
 
   const [departments, setDepartments] = useState<FilterOption[]>([]);
   const [projectsOpt, setProjectsOpt] = useState<FilterOption[]>([]);
-  const [taskData, setTaskData] = useState<TaskPerformanceReportResponse>(DEMO_TASKS_REPORT);
-  const [projData, setProjData] = useState<ProjectPerformanceReportResponse>(DEMO_PROJECTS_REPORT);
+  const [taskData, setTaskData] = useState<TaskPerformanceReportResponse>(EMPTY_TASKS_REPORT);
+  const [projData, setProjData] = useState<ProjectPerformanceReportResponse>(EMPTY_PROJECTS_REPORT);
   const [loading, setLoading] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!showLive || !authToken) {
-      setTaskData(DEMO_TASKS_REPORT);
-      setProjData(DEMO_PROJECTS_REPORT);
+      setTaskData(EMPTY_TASKS_REPORT);
+      setProjData(EMPTY_PROJECTS_REPORT);
       return;
     }
     setLoading(true);
@@ -126,21 +147,6 @@ export default function TaskProjectPerformanceReportsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect real task & project performance reports.
-          </span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={setDateRange}

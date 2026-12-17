@@ -115,9 +115,7 @@ export default function AttendancePage() {
   const [recalculating, setRecalculating] = useState(false);
   const [backendError, setBackendError] = useState<string | null>(null);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const { start: activeStart, end: activeEnd } = useMemo(
     () => resolvePresetDates(datePreset, customStart, customEnd),
@@ -125,7 +123,7 @@ export default function AttendancePage() {
   );
 
   const fetchLiveAttendance = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     setBackendError(null);
     try {
@@ -178,8 +176,6 @@ export default function AttendancePage() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     datePreset,
     activeStart,
     activeEnd,
@@ -195,10 +191,10 @@ export default function AttendancePage() {
   ]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLiveAttendance();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLiveAttendance]);
+  }, [canUseLiveApi, fetchLiveAttendance]);
 
   // Demo Mode calculation
   const demoComputed = useMemo(() => {
@@ -365,32 +361,11 @@ export default function AttendancePage() {
     pageSize,
   ]);
 
-  const usingDemo = isDemoMode || !canUseLiveApi;
-  const activeSummary = isDemoMode
-    ? demoComputed.summary
-    : canUseLiveApi
-      ? liveSummary
-      : null;
-  const activeRecords = isDemoMode
-    ? demoComputed.items
-    : canUseLiveApi
-      ? liveRecords
-      : [];
-  const activeDepartments = isDemoMode
-    ? demoDepartments
-    : canUseLiveApi
-      ? liveDepartments
-      : [];
-  const activeEmployees = isDemoMode
-    ? demoEmployees
-    : canUseLiveApi
-      ? liveEmployees
-      : [];
-  const activeDeptComparison = isDemoMode
-    ? demoComputed.deptComparison
-    : canUseLiveApi
-      ? liveDeptComparison
-      : [];
+  const activeSummary = canUseLiveApi ? liveSummary : null;
+  const activeRecords = canUseLiveApi ? liveRecords : [];
+  const activeDepartments = canUseLiveApi ? liveDepartments : [];
+  const activeEmployees = canUseLiveApi ? liveEmployees : [];
+  const activeDeptComparison = canUseLiveApi ? liveDeptComparison : [];
 
   function handleSort(col: string) {
     if (sortBy === col) {
@@ -496,18 +471,6 @@ export default function AttendancePage() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Attendance & Work Schedules
             </h1>
-            <Badge
-              variant={
-                isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"
-              }
-              dot
-            >
-              {isDemoMode
-                ? "Preview Mode"
-                : canUseLiveApi
-                  ? "Live Data"
-                  : "Standby"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Track daily presence, late arrivals, overnight shift calculations,
@@ -546,7 +509,7 @@ export default function AttendancePage() {
           >
             Leave Requests
           </Link>
-          {canUseLiveApi && !isDemoMode ? (
+          {canUseLiveApi ? (
             <button
               type="button"
               disabled={recalculating}
@@ -561,7 +524,7 @@ export default function AttendancePage() {
           ) : null}
           <button
             type="button"
-            disabled={!isDemoMode && !canUseLiveApi}
+            disabled={!canUseLiveApi}
             onClick={() => void handleExportCsv()}
             className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
           >
@@ -571,49 +534,7 @@ export default function AttendancePage() {
         </div>
       </div>
 
-      {/* Explicit Connection / Auth / Demo Mode Banner */}
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
-              <div className="text-xs">
-                <div className="font-semibold text-[#352C28]">
-                  {!backendOnline || !dbReady
-                    ? "Server Connection Required"
-                    : "Admin Sign-In Required"}
-                </div>
-                <p className="mt-1 max-w-2xl text-[#776B63]">
-                  Connect to the server or enable Preview Mode to inspect
-                  attendance metrics, trends, and calendars.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In / Admin Setup</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
-      {backendError && !isDemoMode ? (
+      {backendError ? (
         <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           {backendError}
         </Card>
@@ -778,7 +699,7 @@ export default function AttendancePage() {
           departmentComparison={activeDeptComparison}
           trendRange={trendRange}
           onTrendRangeChange={setTrendRange}
-          isDemoMode={usingDemo}
+          isDemoMode={false}
         />
       ) : null}
 
@@ -787,12 +708,12 @@ export default function AttendancePage() {
         records={activeRecords}
         departments={activeDepartments}
         employees={activeEmployees}
-        total={isDemoMode ? demoComputed.total : liveTotal}
-        page={isDemoMode ? demoComputed.safePage : page}
+        total={liveTotal}
+        page={page}
         pageSize={pageSize}
-        totalPages={isDemoMode ? demoComputed.totalPages : liveTotalPages}
+        totalPages={liveTotalPages}
         loading={loading}
-        isDemoMode={usingDemo}
+        isDemoMode={false}
         search={search}
         departmentFilter={departmentFilter}
         employeeFilter={employeeFilter}

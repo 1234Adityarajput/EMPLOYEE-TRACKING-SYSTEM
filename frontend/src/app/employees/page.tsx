@@ -96,16 +96,14 @@ function EmployeeManagementContent() {
   );
   const [toggleBusy, setToggleBusy] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   useEffect(() => {
     if (initialQuery) setSearch(initialQuery);
   }, [initialQuery]);
 
   const fetchLiveData = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     setBackendError(null);
     try {
@@ -141,8 +139,6 @@ function EmployeeManagementContent() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     search,
     departmentFilter,
     employmentTypeFilter,
@@ -670,13 +666,6 @@ function EmployeeManagementContent() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Employee Management
             </h1>
-            <Badge variant={isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"} dot>
-              {isDemoMode
-                ? "Preview Mode"
-                : canUseLiveApi
-                  ? "Live Workspace"
-                  : "Standby"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Manage employees, departments, work assignments and device
@@ -685,20 +674,10 @@ function EmployeeManagementContent() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {isDemoMode && canUseLiveApi ? (
-            <button
-              type="button"
-              onClick={() => setDemoMode(false)}
-              className="rounded-md border border-[#54856D]/30 bg-[#54856D]/10 px-3 py-2 text-xs font-medium text-[#3E6B55] hover:bg-[#54856D]/20"
-            >
-              Switch to Live Data
-            </button>
-          ) : null}
-
           <button
             type="button"
             onClick={() => void handleExportEmployees()}
-            disabled={!isDemoMode && !canUseLiveApi}
+            disabled={!canUseLiveApi}
             className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75 disabled:opacity-40"
           >
             <Download className="h-3.5 w-3.5" />
@@ -707,7 +686,7 @@ function EmployeeManagementContent() {
 
           <button
             type="button"
-            disabled={!isDemoMode && !canUseLiveApi}
+            disabled={!canUseLiveApi}
             onClick={() => {
               setFormMode("create");
               setEditingEmployee(null);
@@ -721,55 +700,7 @@ function EmployeeManagementContent() {
         </div>
       </div>
 
-      {/* Explicit Connection / Auth / Demo Mode Banner */}
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
-              <div className="text-xs">
-                <div className="font-semibold text-[#352C28]">
-                  {!backendOnline
-                    ? "Server Connection Unavailable"
-                    : !dbReady
-                      ? "Workspace Storage Not Ready"
-                      : "Administrator Sign-In Required"}
-                </div>
-                <p className="mt-1 max-w-2xl text-[#776B63]">
-                  {!backendOnline
-                    ? "Unable to reach the server to manage live employee records. You can switch to Preview Mode to explore the workflow."
-                    : !dbReady
-                      ? "Workspace storage is currently initializing or offline. Try refreshing, or enable Preview Mode."
-                      : "Sign in with an Admin or Manager account to view and manage live employee records."}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In / Admin Setup</span>
-                </button>
-              ) : null}
-
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3.5 py-2 text-xs font-medium text-[#7A5722] hover:bg-[#C59653]/25"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
-      {backendError && !isDemoMode ? (
+      {backendError ? (
         <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
@@ -786,13 +717,6 @@ function EmployeeManagementContent() {
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Retry</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded border border-amber-400/40 bg-[#C59653]/14 px-2.5 py-1 text-[#7A5722] hover:bg-[#C59653]/25"
-              >
-                Switch to Demo Mode
               </button>
             </div>
           </div>

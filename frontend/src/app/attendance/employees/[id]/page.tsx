@@ -271,13 +271,6 @@ export default function EmployeeAttendanceCalendarPage() {
                 Sign In
               </button>
             ) : null}
-            <button
-              type="button"
-              onClick={() => setDemoMode(true)}
-              className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28]"
-            >
-              Enable Demo Mode
-            </button>
           </div>
         </Card>
       </div>
@@ -296,9 +289,6 @@ export default function EmployeeAttendanceCalendarPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Attendance Dashboard</span>
         </Link>
-        <Badge variant={isDemoRecord ? "amber" : "emerald"} dot>
-          {isDemoRecord ? "SAMPLE ATTENDANCE CALENDAR" : "LIVE DATA"}
-        </Badge>
       </div>
 
       {/* Employee Summary Header */}

@@ -122,7 +122,6 @@ export function ScreenshotViewerModal({
           <span className="font-mono text-xs text-[#776B63]">
             {item.employee_code}
           </span>
-          {isDemoMode ? <Badge variant="amber">DEMO</Badge> : null}
           <span className="text-xs text-[#352C28]0">
             {currentIndex + 1} / {items.length}
           </span>

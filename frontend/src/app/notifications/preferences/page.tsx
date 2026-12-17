@@ -40,13 +40,11 @@ export default function NotificationPreferencesPage() {
   const [taskConfig, setTaskConfig] = useState<Record<string, boolean>>({});
   const [saving, setSaving] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
   const isPrivileged = currentUser?.role === "admin" || currentUser?.role === "manager";
 
   const fetchPref = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     try {
       const p = await phase12Service.getPreferences(authToken);
       setPref(p);
@@ -66,7 +64,7 @@ export default function NotificationPreferencesPage() {
         message: err instanceof Error ? err.message : undefined,
       });
     }
-  }, [authToken, backendOnline, dbReady, pushToast]);
+  }, [authToken, pushToast]);
 
   useEffect(() => {
     if (canUseLiveApi) void fetchPref();
@@ -126,19 +124,16 @@ export default function NotificationPreferencesPage() {
         <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[#352C28]">
-              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in to manage your notification preferences.</span>
             </div>
-            {backendOnline && dbReady ? (
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Sign In</span>
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>Sign In</span>
+            </button>
           </div>
         </Card>
       ) : (

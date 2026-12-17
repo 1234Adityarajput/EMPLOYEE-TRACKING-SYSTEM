@@ -201,7 +201,6 @@ export function DeviceDetailModal({
             <h3 className="text-sm font-semibold text-[#352C28]">
               {device.device_name}
             </h3>
-            {device.is_demo ? <Badge variant="amber">DEMO</Badge> : null}
           </div>
           <button
             type="button"
@@ -225,7 +224,7 @@ export function DeviceDetailModal({
                 ? new Date(device.last_seen_at).toLocaleString()
                 : "Never",
             ],
-            ["Origin", device.is_demo ? "Sample Record" : "Registered Device"],
+            ["Origin", "Registered Device"],
           ].map(([k, v]) => (
             <div
               key={k}

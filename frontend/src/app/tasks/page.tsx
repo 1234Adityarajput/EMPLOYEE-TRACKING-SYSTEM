@@ -32,12 +32,6 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { employeeApi } from "@/lib/employee-service";
-import {
-  buildDemoCalendar,
-  buildDemoTaskAnalytics,
-  buildDemoTaskDetail,
-  buildDemoWorkload,
-} from "@/lib/task-demo-data";
 import { taskService } from "@/lib/task-service";
 import type { DepartmentRead, EmployeeListItem } from "@/types/employee-management";
 import type {
@@ -97,10 +91,9 @@ export default function TasksAndProjectsPage() {
   const { pushToast } = useToast();
 
   const isPrivileged =
-    isDemoMode ||
     currentUser?.role === "admin" ||
     currentUser?.role === "manager";
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
 
   const [tab, setTab] = useState<WorkspaceTab>("tasks");
   const [taskView, setTaskView] = useState<TaskViewMode>("table");
@@ -222,7 +215,26 @@ export default function TasksAndProjectsPage() {
         setLiveAnalytics(analyticsRes);
         setLiveWorkload(workloadRes);
       } else {
-        setLiveAnalytics(buildDemoTaskAnalytics(myRes.items));
+        const items = myRes.items;
+        const dist: Record<string, number> = {
+          to_do: 0,
+          in_progress: 0,
+          awaiting_review: 0,
+          completed: 0,
+          blocked: 0,
+        };
+        for (const t of items) dist[t.status] = (dist[t.status] || 0) + 1;
+        setLiveAnalytics({
+          total_tasks: items.length,
+          pending_tasks: items.filter((t) => t.status === "to_do" || t.status === "blocked").length,
+          in_progress_tasks: items.filter((t) => t.status === "in_progress").length,
+          completed_tasks: items.filter((t) => t.status === "completed").length,
+          overdue_tasks: items.filter((t) => t.is_overdue && t.status !== "completed").length,
+          awaiting_review_tasks: items.filter((t) => t.status === "submitted" || t.status === "under_review").length,
+          status_distribution: dist,
+          daily_trend: [],
+          department_completion: [],
+        });
         setLiveWorkload([]);
       }
     } catch (err) {
@@ -301,55 +313,42 @@ export default function TasksAndProjectsPage() {
     sortOrder,
   ]);
 
-  const projects = showLive ? liveProjects : demoProjects;
-  const tasks = showLive ? liveTasks : filteredDemoTasks;
-  const departments = showLive ? liveDepartments : demoDepartments;
-  const employees = showLive ? liveEmployees : demoEmployees;
+  const projects = showLive ? liveProjects : [];
+  const tasks = showLive ? liveTasks : [];
+  const departments = showLive ? liveDepartments : [];
+  const employees = showLive ? liveEmployees : [];
 
   const analytics: TaskAnalyticsResponse = useMemo(() => {
     if (showLive && liveAnalytics) return liveAnalytics;
-    return buildDemoTaskAnalytics(demoTasks.filter((t) => !t.is_archived));
-  }, [showLive, liveAnalytics, demoTasks]);
+    return {
+      total_tasks: 0,
+      pending_tasks: 0,
+      in_progress_tasks: 0,
+      completed_tasks: 0,
+      overdue_tasks: 0,
+      awaiting_review_tasks: 0,
+      status_distribution: {},
+      daily_trend: [],
+      department_completion: [],
+    };
+  }, [showLive, liveAnalytics]);
 
   const myTasksSummary: MyTasksResponse = useMemo(() => {
     if (showLive && liveMyTasks) return liveMyTasks;
-    const today = new Date().toISOString().slice(0, 10);
-    const items = demoTasks.filter((t) => !t.is_archived);
     return {
-      total_assigned: items.length,
-      pending_count: items.filter((t) => t.status === "to_do").length,
-      in_progress_count: items.filter((t) => t.status === "in_progress").length,
-      due_today_count: items.filter(
-        (t) => t.due_date === today && t.status !== "completed"
-      ).length,
-      overdue_count: items.filter((t) => t.is_overdue && t.status !== "completed")
-        .length,
-      completed_count: items.filter((t) => t.status === "completed").length,
-      items,
+      total_assigned: 0,
+      pending_count: 0,
+      in_progress_count: 0,
+      due_today_count: 0,
+      overdue_count: 0,
+      completed_count: 0,
+      items: [],
     };
-  }, [showLive, liveMyTasks, demoTasks]);
+  }, [showLive, liveMyTasks]);
 
-  const calendarItems = useMemo(() => {
-    if (showLive) return liveCalendar;
-    return buildDemoCalendar(demoTasks, demoMilestones, demoProjects).filter(
-      (item) =>
-        (!calProjectFilter || item.project_id === calProjectFilter) &&
-        (!calEmployeeFilter || item.assigned_employee_id === calEmployeeFilter)
-    );
-  }, [
-    showLive,
-    liveCalendar,
-    demoTasks,
-    demoMilestones,
-    demoProjects,
-    calProjectFilter,
-    calEmployeeFilter,
-  ]);
+  const calendarItems = showLive ? liveCalendar : [];
 
-  const workloadItems = useMemo(() => {
-    if (showLive) return liveWorkload;
-    return buildDemoWorkload(demoTasks.filter((t) => !t.is_archived));
-  }, [showLive, liveWorkload, demoTasks]);
+  const workloadItems = showLive ? liveWorkload : [];
 
   const openTaskDrawer = useCallback(
     async (taskOrId: TaskSummaryRead | string) => {
@@ -370,12 +369,9 @@ export default function TasksAndProjectsPage() {
         } finally {
           setDrawerLoading(false);
         }
-      } else {
-        const found = demoTasks.find((t) => t.id === id);
-        if (found) setDrawerDetail(buildDemoTaskDetail(found));
       }
     },
-    [showLive, authToken, demoTasks, pushToast]
+    [showLive, authToken, pushToast]
   );
 
   // Handlers
@@ -758,9 +754,8 @@ export default function TasksAndProjectsPage() {
               Tasks & Project Management
             </h1>
             <p className="text-sm text-[#776B63]">
-              Sign in with your Workforce360 account to manage real projects,
-              task assignments, approvals, and time tracking — or launch Demo
-              Mode with clearly labeled sample records.
+              Sign in with your Workforce360 account to manage projects,
+              task assignments, approvals, and time tracking.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
@@ -768,14 +763,7 @@ export default function TasksAndProjectsPage() {
                 onClick={openAuthModal}
                 className="rounded-lg bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
-                Sign In for Live Data
-              </button>
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#C59653]/35 bg-[#C59653]/10 px-4 py-2 text-xs font-medium text-[#8C6429] hover:bg-[#C59653]/22"
-              >
-                <Sparkles className="h-3.5 w-3.5" /> Enter Demo Mode
+                Sign In
               </button>
             </div>
           </div>
@@ -793,15 +781,6 @@ export default function TasksAndProjectsPage() {
             <h1 className="text-xl font-semibold tracking-tight text-[#352C28]">
               Tasks & Projects
             </h1>
-            {isDemoMode ? (
-              <span className="rounded-md border border-[#C59653]/35 bg-[#C59653]/10 px-2 py-0.5 text-[11px] font-medium text-[#8C6429]">
-                DEMO MODE
-              </span>
-            ) : (
-              <span className="rounded-md border border-[#54856D]/35 bg-[#54856D]/10 px-2 py-0.5 text-[11px] font-medium text-[#3E6B55]">
-                LIVE DATA
-              </span>
-            )}
           </div>
           <p className="mt-1 text-xs text-[#776B63]">
             Assign deliverables, track project velocity, review submissions, and
@@ -844,22 +823,6 @@ export default function TasksAndProjectsPage() {
           )}
         </div>
       </div>
-
-      {isDemoMode && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-2.5 text-xs text-[#7A5722]">
-          <span>
-            Viewing sample tasks, projects, and workload analytics. Sign in for
-            live workspace records.
-          </span>
-          <button
-            type="button"
-            onClick={() => (authToken ? setDemoMode(false) : openAuthModal())}
-            className="rounded border border-amber-400/40 px-2.5 py-1 font-medium text-[#7A5722] hover:bg-[#C59653]/22"
-          >
-            {authToken ? "Switch to Live Data" : "Sign In for Live Data"}
-          </button>
-        </div>
-      )}
 
       {error && (
         <div className="rounded-xl border border-[#BB6666]/35 bg-[#BB6666]/10 px-4 py-3 text-xs text-[#9E4949]">
@@ -1880,14 +1843,7 @@ export default function TasksAndProjectsPage() {
           }
         }}
         onDownloadAttachment={async (taskId, attId, filename) => {
-          if (!showLive || !authToken) {
-            pushToast({
-              type: "info",
-              title: "Demo Mode",
-              message: "Switch to Live Mode to download stored files.",
-            });
-            return;
-          }
+          if (!showLive || !authToken) return;
           try {
             await taskService.downloadAttachment(
               authToken,
@@ -1917,12 +1873,6 @@ export default function TasksAndProjectsPage() {
               setDrawerDetail(fresh);
               await loadLiveWorkspace();
               pushToast({ type: "success", title: `Timer ${action}ed` });
-            } else {
-              pushToast({
-                type: "info",
-                title: "Demo Timer Action",
-                message: "Live task timers save entries directly to your workspace.",
-              });
             }
           } catch (err) {
             pushToast({

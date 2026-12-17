@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import type { AttendanceSummary } from "@/types/dashboard";
 
@@ -64,11 +63,6 @@ export function AttendanceOverview({
       <CardHeader
         title="Attendance Overview"
         subtitle="Scheduled shift compliance across remote & hybrid staff."
-        action={
-          <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
-            {badgeLabel}
-          </Badge>
-        }
       />
 
       <div className="flex flex-1 flex-col justify-between gap-5 p-5">

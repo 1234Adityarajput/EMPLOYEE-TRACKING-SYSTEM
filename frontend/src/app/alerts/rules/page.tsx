@@ -58,12 +58,10 @@ export default function AlertRulesPage() {
   const [deleteTarget, setDeleteTarget] = useState<AlertRuleRead | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [rRes, dRes] = await Promise.all([
@@ -81,7 +79,7 @@ export default function AlertRulesPage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, backendOnline, dbReady, pushToast]);
+  }, [authToken, pushToast]);
 
   useEffect(() => {
     if (canUseLiveApi) void fetchLive();
@@ -228,19 +226,16 @@ export default function AlertRulesPage() {
         <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-[#352C28]">
-              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in with Admin permissions to configure operational alert rules.</span>
             </div>
-            {backendOnline && dbReady ? (
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Sign In</span>
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>Sign In</span>
+            </button>
           </div>
         </Card>
       ) : null}

@@ -14,7 +14,6 @@ import {
 import { useSystemTelemetry } from "@/components/layout/AppShell";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import { buildDemoProjectDetail } from "@/lib/task-demo-data";
 import { taskService } from "@/lib/task-service";
 import type {
   ProjectAnalyticsResponse,
@@ -75,38 +74,9 @@ export default function ProjectDetailPage() {
       return;
     }
 
-    const demoProj = demoProjects.find((p) => p.id === projectId);
-    if (demoProj) {
-      const built = buildDemoProjectDetail(demoProj, demoTasks, demoMilestones);
-      setDetail(built);
-      setAnalytics({
-        project_id: demoProj.id,
-        project_name: demoProj.name,
-        total_tasks: demoProj.total_tasks,
-        completed_tasks: demoProj.completed_tasks,
-        pending_tasks: demoProj.pending_tasks,
-        overdue_tasks: demoProj.overdue_tasks,
-        awaiting_review_tasks: built.recent_tasks.filter(
-          (t) => t.status === "submitted" || t.status === "under_review"
-        ).length,
-        progress_percent: demoProj.progress_percent,
-        estimated_hours_total: built.recent_tasks.reduce(
-          (acc, t) => acc + t.estimated_hours,
-          0
-        ),
-        actual_hours_total: Number(
-          (
-            built.recent_tasks.reduce((acc, t) => acc + t.actual_seconds, 0) /
-            3600
-          ).toFixed(2)
-        ),
-        status_breakdown: {},
-      });
-    } else {
-      setError("Project not found.");
-    }
+    setError("Project not found.");
     setLoading(false);
-  }, [projectId, showLive, authToken, demoProjects, demoTasks, demoMilestones]);
+  }, [projectId, showLive, authToken]);
 
   useEffect(() => {
     void loadProject();

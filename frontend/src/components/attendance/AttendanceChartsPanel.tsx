@@ -93,11 +93,6 @@ export function AttendanceChartsPanel({
         <CardHeader
           title="Attendance Distribution"
           subtitle="Breakdown across Present, Absent, Late, On Leave & Half Day."
-          action={
-            <Badge variant={isDemoMode ? "amber" : "emerald"}>
-              {isDemoMode ? "DEMO" : "LIVE"}
-            </Badge>
-          }
         />
 
         <div className="flex flex-1 flex-col justify-between gap-4 p-5">
@@ -200,9 +195,6 @@ export function AttendanceChartsPanel({
           subtitle="Daily present, absent, late arrivals, and attendance percentage."
           action={
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "DEMO" : "LIVE"}
-              </Badge>
               <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
                 {(
                   [
@@ -389,11 +381,6 @@ export function AttendanceChartsPanel({
           <CardHeader
             title="Department-Wise Attendance Comparison"
             subtitle="Attendance rate across departments in the selected period."
-            action={
-              <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "DEMO" : "LIVE"}
-              </Badge>
-            }
           />
           <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
             {departmentComparison.map((dept) => (

@@ -26,12 +26,10 @@ export default function NotificationHistoryPage() {
   const [loading, setLoading] = useState(false);
   const [inspectItem, setInspectItem] = useState<NotificationRead12 | null>(null);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const res = await phase12Service.listHistory(authToken, {
@@ -57,8 +55,6 @@ export default function NotificationHistoryPage() {
     }
   }, [
     authToken,
-    backendOnline,
-    dbReady,
     currentUser?.role,
     dateRange,
     priorityFilter,
@@ -137,19 +133,16 @@ export default function NotificationHistoryPage() {
         <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[#352C28]">
-              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in to access authorized notification history.</span>
             </div>
-            {backendOnline && dbReady ? (
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Sign In</span>
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>Sign In</span>
+            </button>
           </div>
         </Card>
       ) : null}

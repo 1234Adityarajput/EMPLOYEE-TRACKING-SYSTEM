@@ -9,7 +9,6 @@ import {
   Power,
   RotateCcw,
 } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import type { ActivityEventType, RecentActivityEvent } from "@/types/dashboard";
 
@@ -76,9 +75,6 @@ export function RecentActivityTimeline({
         subtitle="Chronological workforce session & transparency events."
         action={
           <div className="flex items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
-              {badgeLabel}
-            </Badge>
             <select
               aria-label="Filter recent activity type"
               value={eventFilter}

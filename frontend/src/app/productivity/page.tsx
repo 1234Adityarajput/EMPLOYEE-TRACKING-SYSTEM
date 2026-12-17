@@ -28,10 +28,8 @@ import {
   type FilterOption,
 } from "@/components/analytics/AnalyticsFilterBar";
 import { useSystemTelemetry } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/ToastProvider";
-import { DEMO_ANALYTICS_OVERVIEW } from "@/lib/analytics-demo-data";
 import { analyticsService } from "@/lib/analytics-service";
 import { employeeApi } from "@/lib/employee-service";
 import { taskService } from "@/lib/task-service";
@@ -40,6 +38,35 @@ import type {
   AnalyticsOverviewResponse,
   KpiDeltaCard,
 } from "@/types/analytics-reporting";
+
+const EMPTY_ANALYTICS_OVERVIEW: AnalyticsOverviewResponse = {
+  date_range: "30d",
+  start_date: "",
+  end_date: "",
+  previous_start_date: "",
+  previous_end_date: "",
+  timezone: "UTC",
+  scope_label: "Workspace",
+  data_availability_note: "",
+  kpis: [],
+  time_distribution: [],
+  app_usage_distribution: [],
+  daily_trends: [],
+  weekly_trends: [],
+  monthly_trends: [],
+  department_comparisons: [],
+  rules: {
+    id: null,
+    name: "Default",
+    is_active: true,
+    include_unclassified_in_denominator: false,
+    exclude_idle_from_working_time: false,
+    exclude_breaks_from_working_time: true,
+    min_session_seconds_for_validity: 60,
+    default_daily_target_hours: 8,
+    formulas: {},
+  },
+};
 
 const KPI_ICON: Record<string, typeof Activity> = {
   total_working_hours: Clock,
@@ -102,10 +129,9 @@ function OverviewKpiCard({ item }: { item: KpiDeltaCard }) {
 }
 
 export default function ProductivityOverviewPage() {
-  const { authToken, currentUser, isDemoMode, openAuthModal } =
-    useSystemTelemetry();
+  const { authToken, currentUser } = useSystemTelemetry();
   const { pushToast } = useToast();
-  const showLive = Boolean(authToken && !isDemoMode);
+  const showLive = Boolean(authToken);
   const isAdmin = currentUser?.role === "admin";
 
   const [dateRange, setDateRange] = useState<AnalyticsDatePreset>("30d");
@@ -118,7 +144,7 @@ export default function ProductivityOverviewPage() {
   const [departments, setDepartments] = useState<FilterOption[]>([]);
   const [projects, setProjects] = useState<FilterOption[]>([]);
   const [data, setData] = useState<AnalyticsOverviewResponse>(
-    DEMO_ANALYTICS_OVERVIEW
+    EMPTY_ANALYTICS_OVERVIEW
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -131,7 +157,7 @@ export default function ProductivityOverviewPage() {
   const [ruleMinSessionSec, setRuleMinSessionSec] = useState(60);
 
   const loadFilters = useCallback(async () => {
-    if (!authToken || isDemoMode) return;
+    if (!authToken) return;
     try {
       const [deptRes, projRes] = await Promise.all([
         employeeApi.listDepartments(authToken, { page_size: 100 }),
@@ -146,11 +172,11 @@ export default function ProductivityOverviewPage() {
     } catch {
       // non-fatal filter preload
     }
-  }, [authToken, isDemoMode]);
+  }, [authToken]);
 
   const loadOverview = useCallback(async () => {
     if (!showLive || !authToken) {
-      setData(DEMO_ANALYTICS_OVERVIEW);
+      setData(EMPTY_ANALYTICS_OVERVIEW);
       setError(null);
       return;
     }
@@ -226,24 +252,6 @@ export default function ProductivityOverviewPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6">
-      {!showLive ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
-          <div className="flex items-center gap-2">
-            <Badge variant="amber">DEMO DATA</Badge>
-            <span>
-              Viewing sample analytics. Sign in as an administrator or manager to view live employee metrics.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            className="rounded-md bg-[#C99591] px-3 py-1.5 font-medium text-white hover:bg-[#B98283]"
-          >
-            Sign In for Live Analytics
-          </button>
-        </div>
-      ) : null}
-
       <AnalyticsFilterBar
         dateRange={dateRange}
         onDateRangeChange={setDateRange}

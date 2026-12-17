@@ -125,16 +125,7 @@ export function EmployeeManagementTable({
     <Card>
       <CardHeader
         title="Employee Directory"
-        subtitle={
-          isDemoMode
-            ? "Preview Mode: changes persist in browser session only."
-            : "Live organization directory."
-        }
-        action={
-          <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-            {isDemoMode ? "SAMPLE RECORDS" : "LIVE RECORDS"}
-          </Badge>
-        }
+        subtitle="Manage team records and directory details."
       />
 
       {/* Search & Filter Toolbar */}
@@ -267,11 +258,6 @@ export function EmployeeManagementTable({
                           >
                             {emp.full_name}
                           </Link>
-                          {emp.is_demo ? (
-                            <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
-                              DEMO
-                            </span>
-                          ) : null}
                         </div>
                         <div className="text-[10px] text-[#352C28]0">
                           {emp.devices_count} device

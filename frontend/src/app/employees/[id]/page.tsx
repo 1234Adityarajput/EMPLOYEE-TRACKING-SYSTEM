@@ -305,13 +305,6 @@ export default function EmployeeDetailProfilePage() {
                 Sign In as Admin
               </button>
             ) : null}
-            <button
-              type="button"
-              onClick={() => setDemoMode(true)}
-              className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-[#352C28] hover:bg-[#E8D9C7]/75"
-            >
-              Enable Demo Mode
-            </button>
           </div>
         </Card>
       </div>

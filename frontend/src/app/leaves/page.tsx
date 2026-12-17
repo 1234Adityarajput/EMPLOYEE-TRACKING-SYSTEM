@@ -111,12 +111,10 @@ export default function LeavesPage() {
   const [adminComments, setAdminComments] = useState("");
   const [deciding, setDeciding] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [lvApps, analyticsRes, typesRes, balRes, empRes] = await Promise.all([
@@ -140,13 +138,13 @@ export default function LeavesPage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, backendOnline, dbReady, statusFilter, balanceYear, pushToast]);
+  }, [authToken, statusFilter, balanceYear, pushToast]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLive();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLive]);
+  }, [canUseLiveApi, fetchLive]);
 
   const demoFiltered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -514,18 +512,6 @@ export default function LeavesPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Leave Management
             </h1>
-            <Badge
-              variant={
-                isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"
-              }
-              dot
-            >
-              {isDemoMode
-                ? "Preview Mode"
-                : canUseLiveApi
-                  ? "Live"
-                  : "Standby"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Review employee leave requests. Only approved leaves are reflected as
@@ -635,44 +621,6 @@ export default function LeavesPage() {
         ))}
       </div>
 
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
-              <div>
-                <div className="font-semibold text-[#352C28]">
-                  Server Connection or Sign-In Required
-                </div>
-                <p className="mt-1 text-[#776B63]">
-                  Sign in or enable Preview Mode to approve or reject leave
-                  requests.
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-2 text-xs font-medium text-[#7A5722]"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
       {tab === "requests" ? (
         <div className="space-y-6">
           {/* Leave Statistics Charts */}
@@ -683,9 +631,6 @@ export default function LeavesPage() {
                   <span className="font-semibold text-[#352C28]">
                     Monthly Leave Trends
                   </span>
-                  <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                    {isDemoMode ? "DEMO" : "LIVE"}
-                  </Badge>
                 </div>
                 {analytics.monthly_trends.length === 0 ? (
                   <p className="text-[#352C28]0">No monthly leave data yet.</p>

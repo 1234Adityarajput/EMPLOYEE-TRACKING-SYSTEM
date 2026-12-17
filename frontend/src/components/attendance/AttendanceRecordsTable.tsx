@@ -133,11 +133,6 @@ export function AttendanceRecordsTable({
         <CardHeader
           title="Attendance Records"
           subtitle="Calculated daily attendance with check-in/out, breaks, late arrival, and shift metadata."
-          action={
-            <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-              {isDemoMode ? "SAMPLE RECORDS" : "LIVE RECORDS"}
-            </Badge>
-          }
         />
 
         {/* Filter Bar */}
@@ -294,11 +289,6 @@ export function AttendanceRecordsTable({
                           >
                             {rec.employee_name}
                           </Link>
-                          {rec.is_demo ? (
-                            <span className="rounded bg-[#C59653]/14 px-1 py-0.5 text-[9px] font-semibold text-[#8C6429]">
-                              DEMO
-                            </span>
-                          ) : null}
                           {rec.is_overnight ? (
                             <span className="rounded bg-[#C99591]/15 px-1 py-0.5 text-[9px] font-semibold text-[#8A614A]">
                               NIGHT

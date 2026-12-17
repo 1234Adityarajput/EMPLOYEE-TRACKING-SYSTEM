@@ -148,12 +148,10 @@ export default function SchedulesAndShiftsPage() {
   const [assignNotes, setAssignNotes] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchLive = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [s, sa, sh, sha, emps, depts] = await Promise.all([
@@ -179,20 +177,16 @@ export default function SchedulesAndShiftsPage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, backendOnline, dbReady, showShiftHistory, pushToast]);
+  }, [authToken, showShiftHistory, pushToast]);
 
   useEffect(() => {
-    if (canUseLiveApi && !isDemoMode) {
+    if (canUseLiveApi) {
       void fetchLive();
     }
-  }, [canUseLiveApi, isDemoMode, fetchLive]);
+  }, [canUseLiveApi, fetchLive]);
 
-  const schedules = isDemoMode ? demoSchedules : canUseLiveApi ? liveSchedules : [];
-  const schedAssignments = isDemoMode
-    ? demoScheduleAssignments
-    : canUseLiveApi
-      ? liveSchedAssigns
-      : [];
+  const schedules = canUseLiveApi ? liveSchedules : [];
+  const schedAssignments = canUseLiveApi ? liveSchedAssigns : [];
   const shifts: Array<ShiftRead & Partial<ShiftRead11>> = isDemoMode
     ? demoShifts
     : canUseLiveApi
@@ -650,18 +644,6 @@ export default function SchedulesAndShiftsPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               Work Schedules & Shifts
             </h1>
-            <Badge
-              variant={
-                isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"
-              }
-              dot
-            >
-              {isDemoMode
-                ? "Preview Mode"
-                : canUseLiveApi
-                  ? "Live"
-                  : "Standby"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Configure team work schedules, grace periods, and overnight shifts
@@ -671,7 +653,7 @@ export default function SchedulesAndShiftsPage() {
 
         <button
           type="button"
-          disabled={!isDemoMode && !canUseLiveApi}
+          disabled={!canUseLiveApi}
           onClick={tab === "schedules" ? openNewSchedule : openNewShift}
           className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283] disabled:opacity-40"
         >
@@ -681,43 +663,6 @@ export default function SchedulesAndShiftsPage() {
           </span>
         </button>
       </div>
-
-      {!canUseLiveApi && !isDemoMode ? (
-        <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs">
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
-              <div>
-                <div className="font-semibold text-[#352C28]">
-                  Server Connection or Sign-In Required
-                </div>
-                <p className="mt-1 text-[#776B63]">
-                  Sign in or enable Preview Mode to manage schedules and shifts.
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {backendOnline && dbReady ? (
-                <button
-                  type="button"
-                  onClick={openAuthModal}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3 py-2 text-xs font-medium text-white"
-                >
-                  <KeyRound className="h-3.5 w-3.5" />
-                  <span>Sign In</span>
-                </button>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => setDemoMode(true)}
-                className="rounded-md border border-[#C59653]/35 bg-[#C59653]/14 px-3 py-2 text-xs font-medium text-[#7A5722]"
-              >
-                Use Explicit Demo Mode
-              </button>
-            </div>
-          </div>
-        </Card>
-      ) : null}
 
       {/* Tabs */}
       <div className="flex items-center gap-2 border-b border-[#E9DED2]">

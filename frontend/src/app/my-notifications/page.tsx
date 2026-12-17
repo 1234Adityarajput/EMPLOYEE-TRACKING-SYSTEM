@@ -19,12 +19,10 @@ export default function MyNotificationsPage() {
   const [myAlerts, setMyAlerts] = useState<AlertInstanceRead[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const backendOnline = Boolean(healthProbe?.ok);
-  const dbReady = healthProbe?.data?.database.status === "connected";
-  const canUseLiveApi = Boolean(backendOnline && dbReady && authToken);
+  const canUseLiveApi = Boolean(authToken);
 
   const fetchMy = useCallback(async () => {
-    if (!authToken || !backendOnline || !dbReady) return;
+    if (!authToken) return;
     setLoading(true);
     try {
       const [nRes, aRes] = await Promise.all([
@@ -46,7 +44,7 @@ export default function MyNotificationsPage() {
     } finally {
       setLoading(false);
     }
-  }, [authToken, backendOnline, dbReady, pushToast]);
+  }, [authToken, pushToast]);
 
   useEffect(() => {
     if (canUseLiveApi) void fetchMy();
@@ -88,12 +86,6 @@ export default function MyNotificationsPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-[#352C28]">
               My Notifications & Personal Alerts
             </h1>
-            <Badge
-              variant={wsNotifStatus === "connected" ? "emerald" : "purple"}
-              dot
-            >
-              {wsNotifStatus === "connected" ? "Live WebSocket" : "Synced"}
-            </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Personal attendance, leave, shift, task, and workstation status notifications.
@@ -124,19 +116,16 @@ export default function MyNotificationsPage() {
         <Card className="border-[#C59653]/30 bg-[#C59653]/8 p-5 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[#352C28]">
-              <WifiOff className="h-4 w-4 text-[#A87A35]" />
               <span>Sign in to view your personal notifications and alert history.</span>
             </div>
-            {backendOnline && dbReady ? (
-              <button
-                type="button"
-                onClick={openAuthModal}
-                className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
-              >
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Sign In</span>
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="inline-flex items-center gap-1.5 rounded bg-[#C99591] px-3 py-1.5 font-medium text-white"
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              <span>Sign In</span>
+            </button>
           </div>
         </Card>
       ) : (
