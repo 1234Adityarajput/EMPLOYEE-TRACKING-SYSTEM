@@ -71,7 +71,7 @@ def load_agent_config(env_path: Path | None = None) -> AgentConfig:
     if candidate_env.exists():
         load_dotenv(candidate_env, override=False)
 
-    api_url = os.getenv("WORKFORCE360_API_URL", "http://127.0.0.1:8000")
+    api_url = os.getenv("WORKFORCE360_API_URL", "https://employee-tracking-system-vzoy.onrender.com")
     api_v1_prefix = os.getenv("WORKFORCE360_API_V1_PREFIX", "/api/v1")
     environment = os.getenv("WORKFORCE360_AGENT_ENV", "development")
     timeout_raw = os.getenv("WORKFORCE360_REQUEST_TIMEOUT", "25.0")

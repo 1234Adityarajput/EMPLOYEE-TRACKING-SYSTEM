@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGINS: str = "https://employee-tracking-system-lake.vercel.app,http://localhost:3000,http://127.0.0.1:3000"
 
     # Live Monitoring & Heartbeat Thresholds
     HEARTBEAT_INTERVAL_SECONDS: int = 30
