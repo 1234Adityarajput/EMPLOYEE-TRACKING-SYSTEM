@@ -68,7 +68,7 @@ export default function EmployeeDetailAnalyticsPage() {
             Authentication Required for Employee Profile Analytics
           </h2>
           <p className="mt-2 text-xs text-[#776B63]">
-            Sign in to view database-driven timelines, application distribution, breaks, attendance, and project contributions.
+            Sign in to view employee timelines, application distribution, breaks, attendance, and project contributions.
           </p>
           <button
             type="button"

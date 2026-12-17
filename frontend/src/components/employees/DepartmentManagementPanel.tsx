@@ -131,7 +131,7 @@ export function DepartmentManagementPanel({
           action={
             <div className="flex items-center gap-2">
               <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-                {isDemoMode ? "DEMO DATA" : "LIVE POSTGRESQL"}
+                {isDemoMode ? "SAMPLE DATA" : "LIVE DATA"}
               </Badge>
               <button
                 type="button"

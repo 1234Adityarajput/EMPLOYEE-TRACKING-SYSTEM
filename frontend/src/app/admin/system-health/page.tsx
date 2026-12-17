@@ -54,15 +54,15 @@ export default function SystemHealthPage() {
 
   const services = health
     ? [
-        { label: "FastAPI Backend", status: health.api_status },
-        { label: `Database (${health.database_dialect})`, status: health.database_status },
+        { label: "Core Application Server", status: health.api_status },
+        { label: "Primary Data Store", status: health.database_status },
         {
-          label: `WebSocket Server (${health.active_ws_connections} clients)`,
+          label: `Real-Time Sync (${health.active_ws_connections} clients)`,
           status: health.websocket_status,
         },
         { label: "Background Jobs", status: health.background_jobs_status },
-        { label: "Private Storage Volume", status: health.storage_status },
-        { label: "SMTP Email Service", status: health.email_service_status },
+        { label: "File Storage Volume", status: health.storage_status },
+        { label: "Email Delivery Service", status: health.email_service_status },
         { label: "Windows Agent Sync", status: health.windows_agent_sync_status },
       ]
     : [];

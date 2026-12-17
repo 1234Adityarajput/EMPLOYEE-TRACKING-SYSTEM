@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AdminAuthModal } from "@/components/auth/AdminAuthModal";
 import type { LatencySample } from "@/components/charts/TelemetryChart";
 import { Sidebar } from "@/components/layout/Sidebar";
@@ -149,7 +149,9 @@ export function useSystemTelemetry(): SystemTelemetryContextValue {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const isLoginRoute = pathname === "/login";
+  const [authChecked, setAuthChecked] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -358,31 +360,51 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void refresh();
-    const storedToken = window.localStorage.getItem(TOKEN_STORAGE_KEY);
-    if (storedToken) {
-      void apiClient.getMe(storedToken).then((res) => {
-        if (res.ok && res.data) {
-          setAuthToken(storedToken);
-          setCurrentUser(res.data);
-        } else {
-          window.localStorage.removeItem(TOKEN_STORAGE_KEY);
-        }
-      });
-    }
   }, [refresh]);
+
+  useEffect(() => {
+    let active = true;
+    const storedToken = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!storedToken) {
+      setAuthChecked(true);
+      return;
+    }
+    void apiClient.getMe(storedToken).then((res) => {
+      if (!active) return;
+      if (res.ok && res.data) {
+        setAuthToken(storedToken);
+        setCurrentUser(res.data);
+      } else {
+        window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+      setAuthChecked(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (authChecked && !authToken && !isLoginRoute) {
+      router.replace("/login");
+    }
+  }, [authChecked, authToken, isLoginRoute, router]);
 
   const handleAuthenticated = useCallback((token: string, user: UserRead) => {
     window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
     setAuthToken(token);
     setCurrentUser(user);
     setIsDemoMode(false);
+    setAuthChecked(true);
   }, []);
 
   const signOut = useCallback(() => {
     window.localStorage.removeItem(TOKEN_STORAGE_KEY);
     setAuthToken(null);
     setCurrentUser(null);
-  }, []);
+    setIsDemoMode(false);
+    router.replace("/login");
+  }, [router]);
 
   const handleMarkNotificationRead = useCallback(
     (id: string) => {
@@ -461,6 +483,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     >
       {isLoginRoute ? (
         <div className="min-h-screen bg-[#F5EFE6] text-[#352C28]">{children}</div>
+      ) : !authChecked || !authToken ? (
+        <div className="flex min-h-screen items-center justify-center bg-[#F5EFE6] text-xs text-[#776B63]">
+          {!authChecked ? "Verifying session..." : "Redirecting to login..."}
+        </div>
       ) : (
         <div className="flex min-h-screen bg-[#F5EFE6] text-[#352C28]">
           <Sidebar

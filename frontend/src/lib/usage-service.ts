@@ -36,7 +36,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI usage analytics service.",
+      "Unable to reach usage analytics service.",
       0,
       "NETWORK_UNREACHABLE"
     );

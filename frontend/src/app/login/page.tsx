@@ -86,7 +86,7 @@ export default function LoginPage() {
 
         {/* Connectivity Pill */}
         <div className="flex items-center justify-between rounded-lg border border-[#E9DED2] bg-[#FAF7F2] shadow-[0_12px_32px_-14px_rgba(73,58,52,0.12)] px-3.5 py-2 text-[11px]">
-          <span className="text-[#776B63]">Backend & Neon PostgreSQL</span>
+          <span className="text-[#776B63]">System Status</span>
           {!healthProbe ? (
             <span className="text-[#776B63]">Checking connectivity...</span>
           ) : apiOnline && dbStatus === "connected" ? (
@@ -94,7 +94,7 @@ export default function LoginPage() {
               Connected ({healthProbe.latencyMs}ms)
             </span>
           ) : (
-            <span className="font-medium text-[#BB6666]">Backend Unreachable</span>
+            <span className="font-medium text-[#BB6666]">Service Unreachable</span>
           )}
         </div>
 
@@ -278,11 +278,9 @@ export default function LoginPage() {
 
             <div className="mt-4 flex items-center justify-between border-t border-[#E9DED2] pt-3 text-[11px] text-[#A59A91]">
               <span className="inline-flex items-center gap-1">
-                <Lock className="h-3 w-3" /> JWT + Argon2id Secured
+                <Lock className="h-3 w-3" /> Encrypted Session
               </span>
-              <Link href="/" className="font-medium text-[#B88B72] hover:text-[#493A34]">
-                Back to Dashboard
-              </Link>
+              <span>Authentication Required</span>
             </div>
           </div>
         )}

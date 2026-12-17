@@ -110,7 +110,7 @@ export default function EmployeeDetailProfilePage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to load employee profile from FastAPI."
+          : "Unable to load employee profile."
       );
     } finally {
       setLoading(false);
@@ -523,7 +523,7 @@ export default function EmployeeDetailProfilePage() {
         <Card>
           <CardHeader
             title="Attendance Summary"
-            subtitle="Employee shift attendance metrics (sample preview until Phase 4 telemetry APIs)."
+            subtitle="Employee shift attendance metrics (sample preview)."
             action={<Badge variant="amber">DEMO TELEMETRY PREVIEW</Badge>}
           />
           <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -772,7 +772,7 @@ export default function EmployeeDetailProfilePage() {
         <Card>
           <CardHeader
             title="Recent Account & Device Activity"
-            subtitle="Login history, work sessions, breaks, and device events (demo preview)."
+            subtitle="Login history, work sessions, breaks, and device events (sample preview)."
             action={<Badge variant="amber">DEMO TELEMETRY PREVIEW</Badge>}
           />
           <div className="divide-y divide-[#E9DED2] px-5 py-2 text-xs">
@@ -794,7 +794,7 @@ export default function EmployeeDetailProfilePage() {
               ],
               [
                 "Device Activity",
-                "Endpoint heartbeat verified by FastAPI health handshake",
+                "Endpoint heartbeat verified",
                 "Yesterday, 06:04 PM",
               ],
             ].map(([kind, detail, when]) => (

@@ -101,7 +101,7 @@ export default function EmployeeUsageDetailPage() {
                 {appData ? appData.employee_name : "Employee Usage Timeline"}
               </h1>
               <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
+                {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
               </Badge>
             </div>
             {appData ? (

@@ -327,7 +327,7 @@ export default function ApplicationUsagePage() {
       pushToast({
         type: "info",
         title: "Demo Mode Active",
-        message: "Switch to Live Database mode to persist classification rules.",
+        message: "Switch to Live Mode to save classification rules.",
       });
       return;
     }
@@ -392,7 +392,7 @@ export default function ApplicationUsagePage() {
             {isDemoMode ? (
               <Badge variant="amber">DEMO MODE</Badge>
             ) : (
-              <Badge variant="emerald">LIVE DATABASE</Badge>
+              <Badge variant="emerald">LIVE DATA</Badge>
             )}
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
@@ -415,7 +415,7 @@ export default function ApplicationUsagePage() {
             className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
-            {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
+            {isDemoMode ? "Switch to Live Mode" : "Preview Sample Data"}
           </button>
 
           <button
@@ -448,7 +448,7 @@ export default function ApplicationUsagePage() {
                 className="inline-flex items-center gap-1.5 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
                 <KeyRound className="h-3.5 w-3.5" />
-                Sign In to Live Backend
+                Sign In for Live Data
               </button>
               <button
                 type="button"

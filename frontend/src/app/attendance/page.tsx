@@ -503,10 +503,10 @@ export default function AttendancePage() {
               dot
             >
               {isDemoMode
-                ? "Explicit Demo Mode"
+                ? "Preview Mode"
                 : canUseLiveApi
-                  ? "PostgreSQL Live"
-                  : "Backend Standby"}
+                  ? "Live Data"
+                  : "Standby"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
@@ -580,13 +580,12 @@ export default function AttendancePage() {
               <div className="text-xs">
                 <div className="font-semibold text-[#352C28]">
                   {!backendOnline || !dbReady
-                    ? "FastAPI / PostgreSQL Connection Required"
+                    ? "Server Connection Required"
                     : "Admin Sign-In Required"}
                 </div>
                 <p className="mt-1 max-w-2xl text-[#776B63]">
-                  Connect to your FastAPI + PostgreSQL backend or explicitly
-                  enable Demo Mode to inspect attendance metrics, trends, and
-                  calendars.
+                  Connect to the server or enable Preview Mode to inspect
+                  attendance metrics, trends, and calendars.
                 </p>
               </div>
             </div>

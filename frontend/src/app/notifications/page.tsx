@@ -285,14 +285,14 @@ export default function NotificationsDashboardPage() {
                 ? "DEMO MODE"
                 : canUseLiveApi
                   ? wsNotifStatus === "connected"
-                    ? "WebSocket Live"
-                    : "PostgreSQL Live"
+                    ? "Real-Time Live"
+                    : "Live"
                   : "Sign-In Required"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
             Centralized notification KPIs, real-time analytics, email templates,
-            and SMTP delivery history.
+            and email delivery history.
           </p>
         </div>
 
@@ -335,10 +335,10 @@ export default function NotificationsDashboardPage() {
               <WifiOff className="mt-0.5 h-5 w-5 text-[#A87A35]" />
               <div>
                 <div className="font-semibold text-[#352C28]">
-                  Connect to FastAPI + PostgreSQL for Live Notifications
+                  Sign In for Live Notifications
                 </div>
                 <p className="mt-1 text-[#776B63]">
-                  Real notifications, WebSocket streaming, and SMTP email delivery logs
+                  Live notifications, real-time alerts, and email delivery logs
                   require an authenticated session.
                 </p>
               </div>

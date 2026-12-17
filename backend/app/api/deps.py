@@ -5,7 +5,7 @@ import jwt
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
@@ -39,15 +39,33 @@ def get_current_user(
     except (jwt.PyJWTError, ValueError) as exc:
         raise AuthenticationError("Invalid or expired authentication token.") from exc
 
-    try:
-        user = db.scalar(select(User).where(User.id == user_id))
-        if user is not None and token_jti:
+    def _load_user_and_session():
+        if token_jti:
             from app.models.phase13_admin_security import UserSession
 
-            sess = db.scalar(
-                select(UserSession).where(UserSession.session_jti == str(token_jti))
-            )
-            if sess is not None and not sess.is_active:
+            return db.execute(
+                select(User, UserSession.is_active)
+                .outerjoin(
+                    UserSession,
+                    UserSession.session_jti == str(token_jti),
+                )
+                .where(User.id == user_id)
+            ).first()
+        u_obj = db.scalar(select(User).where(User.id == user_id))
+        return (u_obj, None) if u_obj is not None else None
+
+    try:
+        try:
+            row = _load_user_and_session()
+        except OperationalError:
+            db.rollback()
+            db.invalidate()
+            row = _load_user_and_session()
+        if row is None:
+            user = None
+        else:
+            user, sess_active = row
+            if sess_active is False:
                 raise AuthenticationError("Session has been revoked or signed out.")
     except AuthenticationError:
         raise

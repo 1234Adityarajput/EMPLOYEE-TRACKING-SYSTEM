@@ -165,7 +165,7 @@ export default function NotificationPreferencesPage() {
               <label className="flex items-center justify-between rounded border border-[#E9DED2] bg-[#F5EFE6]/75 p-3">
                 <div>
                   <div className="font-medium text-[#352C28]">Email Notifications</div>
-                  <div className="text-[#352C28]0">Delivered via configured backend SMTP</div>
+                  <div className="text-[#352C28]0">Delivered via configured organization email server</div>
                 </div>
                 <input
                   type="checkbox"

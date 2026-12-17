@@ -283,30 +283,30 @@ export function Topbar({
         {/* Help Center Link */}
         <Link
           href="/connectivity"
-          title="Platform Help & API Diagnostics"
-          aria-label="Platform Help & API Diagnostics"
+          title="System Status & Help"
+          aria-label="System Status & Help"
           className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#E9DED2] bg-white text-[#776B63] transition-colors hover:border-[#D5B9A9] hover:bg-[#E8D9C7]/45 hover:text-[#352C28] sm:inline-flex"
         >
           <span className="text-xs font-semibold">?</span>
         </Link>
 
-        {/* Live Backend Status Pill */}
+        {/* Live System Status Pill */}
         <Link
           href="/connectivity"
           className="hidden sm:inline-flex"
-          title="Inspect live FastAPI & PostgreSQL health"
+          title="View live system connection status"
         >
           <Badge
             variant={!healthProbe ? "neutral" : apiOnline ? "emerald" : "rose"}
             dot
           >
             {!healthProbe
-              ? "API..."
+              ? "Checking..."
               : apiOnline
                 ? dbReady
-                  ? `API + DB (${healthProbe.latencyMs}ms)`
-                  : `API Up · DB Off`
-                : "API Offline"}
+                  ? `Online (${healthProbe.latencyMs}ms)`
+                  : `Degraded`
+                : "Offline"}
           </Badge>
         </Link>
 
@@ -344,7 +344,7 @@ export function Topbar({
                         wsNotifStatus === "connected" ? "emerald" : "purple"
                       }
                     >
-                      {wsNotifStatus === "connected" ? "LIVE WS" : "LIVE SYNC"}
+                      {wsNotifStatus === "connected" ? "LIVE" : "SYNCING"}
                     </Badge>
                   ) : (
                     <Badge variant="neutral">SIGN IN</Badge>
@@ -511,12 +511,12 @@ export function Topbar({
                   <UserCircle2 className="h-4 w-4 text-[#B88B72]" />
                   <div className="min-w-0">
                     <div className="truncate font-heading text-xs font-semibold text-[#352C28]">
-                      {currentUser ? currentUser.full_name : "Unauthenticated Session"}
+                      {currentUser ? currentUser.full_name : "Guest Session"}
                     </div>
                     <div className="truncate text-[11px] text-[#A59A91]">
                       {currentUser
                         ? `${currentUser.email} (${currentUser.role})`
-                        : "Sign in to edit PostgreSQL records"}
+                        : "Sign in to manage workspace records"}
                     </div>
                   </div>
                 </div>
@@ -568,7 +568,7 @@ export function Topbar({
                   className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-left text-[#352C28] hover:bg-[#E8D9C7]/50"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-                  <span>Probe Backend API</span>
+                  <span>Refresh Connection</span>
                 </button>
                 <Link
                   href="/settings"

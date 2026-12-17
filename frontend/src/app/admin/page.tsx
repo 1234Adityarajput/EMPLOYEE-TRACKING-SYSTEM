@@ -37,7 +37,7 @@ function BarListChart({
       <h3 className="text-sm font-semibold text-[#352C28]">{title}</h3>
       {items.length === 0 ? (
         <div className="mt-4 rounded-lg border border-dashed border-[#E9DED2] p-6 text-center text-xs text-[#352C28]0">
-          No database records yet.
+          No records available yet.
         </div>
       ) : (
         <div className="mt-4 space-y-3">

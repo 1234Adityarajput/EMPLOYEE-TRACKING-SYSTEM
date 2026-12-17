@@ -1,4 +1,6 @@
+import asyncio
 import math
+import time
 import uuid
 from datetime import UTC, datetime
 
@@ -51,8 +53,16 @@ router = APIRouter(prefix="/monitoring", tags=["Live Monitoring"])
 ws_router = APIRouter(tags=["Live Monitoring WebSocket"])
 
 
-async def _run_sweep_and_broadcast(db: Session) -> list[dict]:
-    changes = sweep_expired_heartbeats(db)
+_last_auto_sweep_ts: float = 0.0
+
+
+async def _run_sweep_and_broadcast(db: Session, *, force: bool = True) -> list[dict]:
+    global _last_auto_sweep_ts
+    now_mono = time.monotonic()
+    if not force and (now_mono - _last_auto_sweep_ts) < 30.0:
+        return []
+    changes = await asyncio.to_thread(sweep_expired_heartbeats, db)
+    _last_auto_sweep_ts = time.monotonic()
     for change in changes:
         await ws_manager.broadcast("device_status_changed", change)
         await ws_manager.broadcast("employee_status_updated", change)
@@ -69,8 +79,8 @@ async def get_monitoring_overview(
     db: Session = Depends(get_db),
 ) -> MonitoringKpiOverview:
     try:
-        await _run_sweep_and_broadcast(db)
-        return build_monitoring_overview(db)
+        await _run_sweep_and_broadcast(db, force=False)
+        return await asyncio.to_thread(build_monitoring_overview, db)
     except SQLAlchemyError as exc:
         raise DatabaseUnavailableError(
             "Unable to query live monitoring overview.",
@@ -96,6 +106,98 @@ async def trigger_offline_sweep(
         ) from exc
 
 
+def _query_monitoring_board_sync(
+    db: Session,
+    *,
+    now: datetime,
+    search: str | None,
+    department_id: uuid.UUID | None,
+    status_filter: LiveWorkStatus | None,
+    device_status: EmployeeDeviceConnectionStatus | None,
+    sort_by: str,
+    sort_order: str,
+    page: int,
+    page_size: int,
+) -> LiveEmployeeBoardResponse:
+    employees = db.scalars(
+        select(Employee)
+        .where(Employee.is_account_active.is_(True))
+        .options(
+            selectinload(Employee.department),
+            selectinload(Employee.work_configuration),
+            selectinload(Employee.devices),
+        )
+    ).all()
+
+    live_rows = db.scalars(
+        select(EmployeeLiveStatus).options(
+            selectinload(EmployeeLiveStatus.current_session),
+            selectinload(EmployeeLiveStatus.current_device),
+        )
+    ).all()
+    live_map = {r.employee_id: r for r in live_rows}
+
+    board: list[LiveEmployeeBoardItem] = [
+        build_live_board_item(emp, live_map.get(emp.id), now)
+        for emp in employees
+    ]
+
+    if search and search.strip():
+        q = search.strip().lower()
+        board = [
+            item
+            for item in board
+            if q in item.full_name.lower()
+            or q in item.employee_code.lower()
+            or q in item.department_name.lower()
+        ]
+    if department_id is not None:
+        board = [item for item in board if item.department_id == department_id]
+    if status_filter is not None:
+        board = [item for item in board if item.status == status_filter]
+    if device_status is not None:
+        board = [
+            item
+            for item in board
+            if item.device is not None
+            and item.device.connection_status == device_status
+        ]
+
+    reverse = sort_order == "desc"
+    if sort_by == "full_name":
+        board.sort(key=lambda x: x.full_name.lower(), reverse=reverse)
+    elif sort_by == "session_started_at":
+        board.sort(
+            key=lambda x: x.session_started_at.timestamp()
+            if x.session_started_at
+            else 0.0,
+            reverse=reverse,
+        )
+    elif sort_by == "last_activity_at":
+        board.sort(
+            key=lambda x: x.last_activity_at.timestamp()
+            if x.last_activity_at
+            else 0.0,
+            reverse=reverse,
+        )
+    else:
+        board.sort(key=lambda x: x.active_seconds, reverse=reverse)
+
+    total = len(board)
+    total_pages = max(1, math.ceil(total / page_size))
+    start = (page - 1) * page_size
+    paged = board[start : start + page_size]
+    overview = build_monitoring_overview(db, now)
+    return LiveEmployeeBoardResponse(
+        items=paged,
+        overview=overview,
+        total=total,
+        page=page,
+        page_size=page_size,
+        total_pages=total_pages,
+    )
+
+
 @router.get(
     "/employees",
     response_model=LiveEmployeeBoardResponse,
@@ -118,91 +220,25 @@ async def list_live_monitoring_employees(
 ) -> LiveEmployeeBoardResponse:
     now = datetime.now(UTC)
     try:
-        await _run_sweep_and_broadcast(db)
-
-        employees = db.scalars(
-            select(Employee)
-            .where(Employee.is_account_active.is_(True))
-            .options(
-                selectinload(Employee.department),
-                selectinload(Employee.work_configuration),
-                selectinload(Employee.devices),
-            )
-        ).all()
-
-        live_rows = db.scalars(
-            select(EmployeeLiveStatus).options(
-                selectinload(EmployeeLiveStatus.current_session),
-                selectinload(EmployeeLiveStatus.current_device),
-            )
-        ).all()
-        live_map = {r.employee_id: r for r in live_rows}
-
-        board: list[LiveEmployeeBoardItem] = [
-            build_live_board_item(emp, live_map.get(emp.id), now)
-            for emp in employees
-        ]
-
-        if search and search.strip():
-            q = search.strip().lower()
-            board = [
-                item
-                for item in board
-                if q in item.full_name.lower()
-                or q in item.employee_code.lower()
-                or q in item.department_name.lower()
-            ]
-        if department_id is not None:
-            board = [item for item in board if item.department_id == department_id]
-        if status_filter is not None:
-            board = [item for item in board if item.status == status_filter]
-        if device_status is not None:
-            board = [
-                item
-                for item in board
-                if item.device is not None
-                and item.device.connection_status == device_status
-            ]
-
-        reverse = sort_order == "desc"
-        if sort_by == "full_name":
-            board.sort(key=lambda x: x.full_name.lower(), reverse=reverse)
-        elif sort_by == "session_started_at":
-            board.sort(
-                key=lambda x: x.session_started_at.timestamp()
-                if x.session_started_at
-                else 0.0,
-                reverse=reverse,
-            )
-        elif sort_by == "last_activity_at":
-            board.sort(
-                key=lambda x: x.last_activity_at.timestamp()
-                if x.last_activity_at
-                else 0.0,
-                reverse=reverse,
-            )
-        else:
-            board.sort(key=lambda x: x.active_seconds, reverse=reverse)
-
-        total = len(board)
-        total_pages = max(1, math.ceil(total / page_size))
-        start = (page - 1) * page_size
-        paged = board[start : start + page_size]
-        overview = build_monitoring_overview(db, now)
+        await _run_sweep_and_broadcast(db, force=False)
+        return await asyncio.to_thread(
+            _query_monitoring_board_sync,
+            db,
+            now=now,
+            search=search,
+            department_id=department_id,
+            status_filter=status_filter,
+            device_status=device_status,
+            sort_by=sort_by,
+            sort_order=sort_order,
+            page=page,
+            page_size=page_size,
+        )
     except SQLAlchemyError as exc:
         raise DatabaseUnavailableError(
             "Unable to load live monitoring board.",
             details=str(exc.__class__.__name__),
         ) from exc
-
-    return LiveEmployeeBoardResponse(
-        items=paged,
-        overview=overview,
-        total=total,
-        page=page,
-        page_size=page_size,
-        total_pages=total_pages,
-    )
 
 
 @router.get(
@@ -417,7 +453,7 @@ async def monitoring_websocket(websocket: WebSocket) -> None:
         if auth_header.lower().startswith("bearer "):
             token = auth_header[7:].strip()
 
-    user = _authenticate_ws_admin(token)
+    user = await asyncio.to_thread(_authenticate_ws_admin, token)
     if user is None:
         await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
         return

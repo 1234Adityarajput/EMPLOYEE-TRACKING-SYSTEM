@@ -10,6 +10,15 @@ from app.core.config import get_settings
 
 _engine: Engine | None = None
 _session_factory: sessionmaker[Session] | None = None
+_init_flags: set[str] = set()
+
+
+def is_init_done(flag: str) -> bool:
+    return flag in _init_flags
+
+
+def mark_init_done(flag: str) -> None:
+    _init_flags.add(flag)
 
 
 def get_engine() -> Engine:
@@ -25,7 +34,13 @@ def get_engine() -> Engine:
         if not is_sqlite:
             engine_kwargs["pool_size"] = settings.DB_POOL_SIZE
             engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
-            engine_kwargs["pool_recycle"] = 300
+            engine_kwargs["pool_recycle"] = 180
+            if "psycopg" in settings.DATABASE_URL:
+                # Disable server-side prepared statements for PgBouncer / Neon pooler stability
+                engine_kwargs["connect_args"] = {
+                    "prepare_threshold": None,
+                    "connect_timeout": 10,
+                }
         _engine = create_engine(settings.DATABASE_URL, **engine_kwargs)
     return _engine
 
@@ -50,6 +65,7 @@ def reset_db_state() -> None:
         _engine.dispose()
     _engine = None
     _session_factory = None
+    _init_flags.clear()
 
 
 def get_db() -> Generator[Session, None, None]:

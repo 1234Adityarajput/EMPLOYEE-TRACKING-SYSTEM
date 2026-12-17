@@ -24,15 +24,26 @@ from app.services.reporting_service import run_due_scheduled_reports
 logger = logging.getLogger(__name__)
 
 
+def _run_heartbeat_sweep_sync() -> list[dict]:
+    session_factory = get_session_factory()
+    with session_factory() as db:
+        changes = sweep_expired_heartbeats(db)
+        scan_operational_alerts(db)
+    return changes
+
+
+def _run_scheduled_reports_sync() -> None:
+    session_factory = get_session_factory()
+    with session_factory() as db:
+        run_due_scheduled_reports(db)
+
+
 async def _heartbeat_sweep_loop() -> None:
     """Periodically check for expired device heartbeats and broadcast offline updates."""
     while True:
         await asyncio.sleep(60)
         try:
-            session_factory = get_session_factory()
-            with session_factory() as db:
-                changes = sweep_expired_heartbeats(db)
-                scan_operational_alerts(db)
+            changes = await asyncio.to_thread(_run_heartbeat_sweep_sync)
             for change in changes:
                 await ws_manager.broadcast("device_status_changed", change)
                 await ws_manager.broadcast("employee_status_updated", change)
@@ -45,9 +56,7 @@ async def _scheduled_reports_loop() -> None:
     while True:
         await asyncio.sleep(120)
         try:
-            session_factory = get_session_factory()
-            with session_factory() as db:
-                run_due_scheduled_reports(db)
+            await asyncio.to_thread(_run_scheduled_reports_sync)
         except Exception:
             logger.debug("Scheduled report sweep skipped during DB unavailability.")
 

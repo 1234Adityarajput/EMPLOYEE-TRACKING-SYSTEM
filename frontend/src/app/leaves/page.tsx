@@ -521,10 +521,10 @@ export default function LeavesPage() {
               dot
             >
               {isDemoMode
-                ? "Explicit Demo Mode"
+                ? "Preview Mode"
                 : canUseLiveApi
-                  ? "PostgreSQL Live"
-                  : "Backend Standby"}
+                  ? "Live"
+                  : "Standby"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
@@ -642,11 +642,11 @@ export default function LeavesPage() {
               <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
                 <div className="font-semibold text-[#352C28]">
-                  Backend Connection or Sign-In Required
+                  Server Connection or Sign-In Required
                 </div>
                 <p className="mt-1 text-[#776B63]">
-                  Sign in with FastAPI + PostgreSQL or enable Demo Mode to
-                  approve/reject leave requests.
+                  Sign in or enable Preview Mode to approve or reject leave
+                  requests.
                 </p>
               </div>
             </div>
@@ -962,7 +962,7 @@ export default function LeavesPage() {
           />
           {isDemoMode ? (
             <div className="p-6 text-xs text-[#8C6429]">
-              Leave type policy editing requires live PostgreSQL connection.
+              Leave type policy editing requires live workspace mode.
               Default types: Casual, Sick, Earned, Paid, Unpaid, Emergency,
               Other.
             </div>
@@ -1053,7 +1053,7 @@ export default function LeavesPage() {
           />
           {isDemoMode ? (
             <div className="p-6 text-xs text-[#8C6429]">
-              Switch to PostgreSQL Live mode to inspect synchronized employee
+              Switch to Live mode to inspect synchronized employee
               leave ledger balances.
             </div>
           ) : (

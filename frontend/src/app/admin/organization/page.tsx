@@ -100,7 +100,7 @@ export default function OrganizationSettingsPage() {
             Organization Settings
           </h1>
           <p className="mt-1 text-xs text-[#776B63]">
-            Company identity, default work schedule, regional formatting, device approval requirement, and security thresholds persisted in PostgreSQL.
+            Company identity, default work schedule, regional formatting, device approval requirement, and security thresholds.
           </p>
         </div>
         <button

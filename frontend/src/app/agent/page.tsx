@@ -9,7 +9,7 @@ const PLANNED_CAPABILITIES = [
   {
     title: "Employee Sign-In & Device Binding",
     detail:
-      "Authenticates via FastAPI JWT and registers machine fingerprint + OS metadata into the devices table.",
+      "Authenticates employee sessions securely and registers workstation hardware and OS details.",
     icon: Lock,
   },
   {
@@ -25,9 +25,9 @@ const PLANNED_CAPABILITIES = [
     icon: Eye,
   },
   {
-    title: "SQLite Offline Queue & Sync",
+    title: "Offline Queue & Automatic Sync",
     detail:
-      "Buffers telemetry locally in SQLite during network drops and reconciles cleanly when FastAPI reconnects.",
+      "Buffers activity locally during network drops and reconciles cleanly when connectivity returns.",
     icon: HardDrive,
   },
 ];
@@ -37,16 +37,15 @@ export default function DesktopAgentBridgePage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <Badge variant="purple">PySide6 Windows Client</Badge>
-          <Badge variant="amber">Foundation Mode · Tracking Inactive</Badge>
+          <Badge variant="purple">Windows Desktop Client</Badge>
+          <Badge variant="amber">Standby Mode</Badge>
         </div>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#352C28]">
           Desktop Agent Integration Bridge
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-[#776B63]">
-          Architectural contract between the Windows PySide6 desktop agent and
-          the FastAPI backend. In this foundation release, only the desktop shell,
-          SQLite queue setup, and health probe are active.
+          Integration overview between the Windows desktop agent and the central
+          workspace platform, including offline buffering and health checks.
         </p>
       </div>
 
@@ -77,11 +76,11 @@ export default function DesktopAgentBridgePage() {
 
       <Card>
         <CardHeader
-          title="Device Check-In Schema Preview"
-          subtitle="Sample payload structure for Phase 2 desktop agent sync — clearly isolated from live monitoring."
+          title="Device Check-In Preview"
+          subtitle="Sample payload structure for desktop agent synchronization."
           action={
             <Badge variant="amber" dot>
-              SIMULATED DEMO DATA
+              SAMPLE DATA
             </Badge>
           }
         />
@@ -89,7 +88,7 @@ export default function DesktopAgentBridgePage() {
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#E9DED2] bg-[#F5EFE6]/75 text-[#776B63]">
-                <th className="px-5 py-3 font-medium">Simulated Device</th>
+                <th className="px-5 py-3 font-medium">Sample Device</th>
                 <th className="px-4 py-3 font-medium">OS Profile</th>
                 <th className="px-4 py-3 font-medium">Session State</th>
                 <th className="px-4 py-3 font-medium">Visible Awareness</th>
@@ -120,7 +119,7 @@ export default function DesktopAgentBridgePage() {
                     {row.visibleNotice}
                   </td>
                   <td className="px-5 py-3.5">
-                    <Badge variant="amber">{row.dataSource}</Badge>
+                    <Badge variant="amber">SAMPLE</Badge>
                   </td>
                 </tr>
               ))}

@@ -231,7 +231,7 @@ export default function ProductivityOverviewPage() {
           <div className="flex items-center gap-2">
             <Badge variant="amber">DEMO DATA</Badge>
             <span>
-              Viewing isolated demo analytics. Sign in as an administrator or manager to query real PostgreSQL employee metrics.
+              Viewing sample analytics. Sign in as an administrator or manager to view live employee metrics.
             </span>
           </div>
           <button

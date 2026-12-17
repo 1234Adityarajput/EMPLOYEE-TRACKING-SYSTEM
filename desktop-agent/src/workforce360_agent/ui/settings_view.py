@@ -52,10 +52,10 @@ class SettingsView(QWidget):
         grid.setContentsMargins(16, 14, 16, 14)
         grid.setSpacing(8)
 
-        grid.addWidget(QLabel("BACKEND API"), 0, 0)
+        grid.addWidget(QLabel("WORKSPACE SERVER"), 0, 0)
         self._api_lbl = QLabel(self._config.api_base)
         grid.addWidget(self._api_lbl, 0, 1)
-        probe_btn = QPushButton("Test Backend")
+        probe_btn = QPushButton("Test Connection")
         probe_btn.setObjectName("SecondaryButton")
         probe_btn.clicked.connect(self.health_check_requested.emit)
         grid.addWidget(probe_btn, 0, 2)
@@ -79,7 +79,7 @@ class SettingsView(QWidget):
         self._dev_lbl = QLabel(f"{self._identity.hostname} ({self._identity.os_name} {self._identity.os_version})")
         grid.addWidget(self._dev_lbl, 2, 1, 1, 2)
 
-        grid.addWidget(QLabel("LOCAL DB & LOGS"), 3, 0)
+        grid.addWidget(QLabel("LOCAL CACHE & LOGS"), 3, 0)
         grid.addWidget(QLabel(f"{self._config.local_db_path}  |  Log: {get_agent_log_path()}"), 3, 1, 1, 2)
         layout.addWidget(info_card)
 
@@ -146,7 +146,7 @@ class SettingsView(QWidget):
             ans = QMessageBox.question(
                 self,
                 "Active Work Session",
-                "Logging out will disconnect this desktop agent while your backend session remains open unless stopped first. Continue logout?",
+                "Logging out will disconnect this desktop app while your active work session remains open unless stopped first. Continue logout?",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
             )

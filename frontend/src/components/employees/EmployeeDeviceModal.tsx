@@ -225,7 +225,7 @@ export function DeviceDetailModal({
                 ? new Date(device.last_seen_at).toLocaleString()
                 : "Never",
             ],
-            ["Origin", device.is_demo ? "Demo Preview Fixture" : "Registered Endpoint"],
+            ["Origin", device.is_demo ? "Sample Record" : "Registered Device"],
           ].map(([k, v]) => (
             <div
               key={k}

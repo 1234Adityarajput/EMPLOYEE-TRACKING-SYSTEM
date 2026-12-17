@@ -358,7 +358,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     icon: Lock,
     section: "system",
     breadcrumb: "Administration / Security Settings & Sessions",
-    description: "Manage active JWT sessions, inspect login/lockout history, and update credentials.",
+    description: "Manage active user sessions, inspect login/lockout history, and update credentials.",
   },
   {
     href: "/admin/audit-logs",
@@ -382,7 +382,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     icon: HardDrive,
     section: "system",
     breadcrumb: "Administration / Storage Management",
-    description: "Monitor screenshot, report, Windows installer, backup, and database storage usage.",
+    description: "Monitor screenshot, report, Windows installer, backup, and storage usage.",
   },
   {
     href: "/admin/system-health",
@@ -390,7 +390,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     icon: Activity,
     section: "system",
     breadcrumb: "Administration / System Health",
-    description: "Real-time API, PostgreSQL/SQLite, WebSocket, SMTP, agent sync, and security log telemetry.",
+    description: "Real-time service, storage, sync, email, agent heartbeat, and security log status.",
   },
   {
     href: "/admin/backups",
@@ -398,7 +398,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     icon: Archive,
     section: "system",
     breadcrumb: "Administration / Backup & Recovery",
-    description: "Create verified SHA-256 database backups and execute authorized restoration.",
+    description: "Create verified SHA-256 system backups and execute authorized restoration.",
   },
   {
     href: "/settings",
@@ -410,27 +410,27 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
   },
   {
     href: "/connectivity",
-    label: "API Diagnostics",
+    label: "System Status",
     icon: Activity,
     section: "foundation",
-    breadcrumb: "Foundation / API Diagnostics",
-    description: "Live FastAPI health probes and JWT/RBAC verification suite.",
+    breadcrumb: "System / Diagnostics",
+    description: "Live service health checks and access control verification.",
   },
   {
     href: "/agent",
     label: "Agent Bridge",
     icon: Laptop,
     section: "foundation",
-    breadcrumb: "Foundation / Desktop Agent Bridge",
-    description: "PySide6 Windows desktop agent protocol and offline SQLite contract.",
+    breadcrumb: "System / Desktop Agent",
+    description: "Windows desktop agent protocol and offline sync behavior.",
   },
   {
     href: "/security",
     label: "Security Posture",
     icon: ShieldCheck,
     section: "foundation",
-    breadcrumb: "Foundation / Security Posture",
-    description: "Environment posture, Argon2id hashing, and CORS policy verification.",
+    breadcrumb: "System / Security Posture",
+    description: "Environment security posture, credential protection, and access policy.",
   },
 ];
 

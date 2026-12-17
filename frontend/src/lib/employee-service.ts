@@ -27,13 +27,17 @@ export class EmployeeApiError extends Error {
 async function apiRequest<T>(
   path: string,
   token: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  timeoutMs = 20000
 ): Promise<T> {
   const url = buildApiUrl(path);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
   try {
     response = await fetch(url, {
       ...options,
+      signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
@@ -41,12 +45,17 @@ async function apiRequest<T>(
       },
       cache: "no-store",
     });
-  } catch {
+  } catch (err) {
+    const isAbort = err instanceof Error && err.name === "AbortError";
     throw new EmployeeApiError(
-      "Unable to reach the FastAPI backend server.",
+      isAbort
+        ? "Request timed out while waiting for directory response."
+        : "Unable to reach the employee directory service.",
       0,
-      "NETWORK_UNREACHABLE"
+      isAbort ? "REQUEST_TIMEOUT" : "NETWORK_UNREACHABLE"
     );
+  } finally {
+    clearTimeout(timer);
   }
 
   let parsed: unknown = null;

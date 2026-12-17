@@ -107,7 +107,7 @@ export default function SecurityAndSessionsPage() {
             Security Settings, Active Sessions & Login History
           </h1>
           <p className="mt-1 text-xs text-[#776B63]">
-            Inspect active JWT sessions, revoke access immediately, review failed login & lockout events, and rotate credentials.
+            Inspect active user sessions, revoke access immediately, review failed login & lockout events, and rotate credentials.
           </p>
         </div>
         <div className="flex items-center gap-2">

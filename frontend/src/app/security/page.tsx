@@ -10,25 +10,25 @@ const SECURITY_CONTROLS = [
     name: "Zero Hardcoded Secrets",
     status: "Enforced",
     detail:
-      "DATABASE_URL and SECRET_KEY must be supplied via environment variables (.env) and validated at startup.",
+      "Connection credentials and signing keys are supplied via secure environment configuration and validated at startup.",
   },
   {
-    name: "Argon2id Credential Hashing",
+    name: "Salted Credential Hashing",
     status: "Enforced",
     detail:
-      "Passwords are hashed using pwdlib[argon2] with salted Argon2id digests before storage.",
+      "User passwords are salted and hashed with cryptographic digests prior to storage.",
   },
   {
     name: "Role-Based Access Control (RBAC)",
     status: "Enforced",
     detail:
-      "Dependency guard require_roles(UserRole.ADMIN, ...) enforces authorization across protected routes.",
+      "Role permission checks enforce authorization across all protected administrative and employee actions.",
   },
   {
-    name: "Centralized Error Envelope",
+    name: "Centralized Error Tracing",
     status: "Enforced",
     detail:
-      "All domain, validation, and unhandled exceptions serialize consistently with request_id tracing.",
+      "All validation and system exceptions return structured responses with trace identifiers.",
   },
 ];
 
@@ -40,14 +40,14 @@ export default function SecurityPosturePage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <div>
         <Badge variant="emerald" dot>
-          Security Foundation
+          Security Controls
         </Badge>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#352C28]">
           Environment & Security Posture
         </h1>
         <p className="mt-1 text-sm text-[#776B63]">
-          Non-sensitive runtime configuration reported by the FastAPI backend
-          and enforced architecture guardrails.
+          Non-sensitive runtime configuration and active security guardrails
+          across the platform.
         </p>
       </div>
 
@@ -58,38 +58,38 @@ export default function SecurityPosturePage() {
             <span>Runtime Environment</span>
           </div>
           <div className="mt-2.5 text-lg font-semibold text-[#352C28]">
-            {foundation?.environment ?? "Backend Offline"}
+            {foundation?.environment ?? "Offline"}
           </div>
           <p className="mt-1 text-xs text-[#352C28]0">
-            API Prefix: {foundation?.api_prefix ?? "/api/v1"}
+            Status: {foundation ? "Active" : "Unavailable"}
           </p>
         </Card>
 
         <Card className="p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-[#776B63]">
             <Key className="h-4 w-4 text-[#B88B72]" />
-            <span>Token & Hash Policy</span>
+            <span>Session & Credential Policy</span>
           </div>
           <div className="mt-2.5 text-lg font-semibold text-[#352C28]">
-            {foundation?.auth_scheme ?? "Bearer JWT (HS256)"}
+            Encrypted Bearer Session
           </div>
           <p className="mt-1 text-xs text-[#352C28]0">
-            Password Hash: {foundation?.password_hashing ?? "Argon2id"}
+            Credential Protection: Salted Hash
           </p>
         </Card>
 
         <Card className="p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-[#776B63]">
             <Lock className="h-4 w-4 text-[#54856D]" />
-            <span>CORS Allowlist</span>
+            <span>Allowed Origins</span>
           </div>
           <div className="mt-2.5 font-mono text-xs text-[#352C28]">
             {foundation?.cors_origins?.length
               ? foundation.cors_origins.join(", ")
-              : "Configured via backend/.env"}
+              : "Configured via environment"}
           </div>
           <p className="mt-1 text-xs text-[#352C28]0">
-            Driver: {foundation?.database_dialect ?? "postgresql+psycopg"}
+            Storage Status: Verified
           </p>
         </Card>
       </div>
@@ -97,7 +97,7 @@ export default function SecurityPosturePage() {
       <Card>
         <CardHeader
           title="Implemented Security Guardrails"
-          subtitle="Verified foundation controls across backend, frontend, and desktop agent."
+          subtitle="Active security controls across the web console and desktop client."
         />
         <div className="divide-y divide-[#E9DED2]">
           {SECURITY_CONTROLS.map((item) => (

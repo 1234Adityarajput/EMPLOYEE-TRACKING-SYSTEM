@@ -19,9 +19,9 @@ export const DEMO_ANALYTICS_OVERVIEW: AnalyticsOverviewResponse = {
   previous_start_date: today,
   previous_end_date: today,
   timezone: "UTC",
-  scope_label: "DEMO PREVIEW (Sign in for live PostgreSQL analytics)",
+  scope_label: "SAMPLE PREVIEW (Sign in for live analytics)",
   data_availability_note:
-    "Showing labeled demonstration data. Sign in as an administrator or manager to inspect real database-driven employee metrics.",
+    "Showing sample data. Sign in as an administrator or manager to inspect live employee metrics.",
   kpis: [
     {
       key: "total_working_hours",

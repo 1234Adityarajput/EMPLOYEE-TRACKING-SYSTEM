@@ -65,7 +65,7 @@ export function AttendanceOverview({
         title="Attendance Overview"
         subtitle="Scheduled shift compliance across remote & hybrid staff."
         action={
-          <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"}>
+          <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
             {badgeLabel}
           </Badge>
         }

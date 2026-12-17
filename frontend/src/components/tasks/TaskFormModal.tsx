@@ -177,7 +177,7 @@ export function TaskFormModal({
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Implement backend webhook signature verification"
+              placeholder="e.g. Review Q4 vendor compliance checklist"
               className="w-full rounded-lg border border-[#E9DED2] bg-white px-3 py-2 text-sm text-[#352C28] focus:border-purple-500 focus:outline-none"
               required
             />

@@ -40,13 +40,17 @@ import type {
 async function apiReq<T>(
   path: string,
   token: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  timeoutMs = 20000
 ): Promise<T> {
   const url = buildApiUrl(path);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res: Response;
   try {
     res = await fetch(url, {
       ...options,
+      signal: controller.signal,
       headers: {
         ...(options.body instanceof FormData
           ? {}
@@ -56,12 +60,17 @@ async function apiReq<T>(
       },
       cache: "no-store",
     });
-  } catch {
+  } catch (err) {
+    const isAbort = err instanceof Error && err.name === "AbortError";
     throw new EmployeeApiError(
-      "Unable to reach FastAPI System Administration service.",
+      isAbort
+        ? "Request timed out while waiting for server response."
+        : "Unable to reach System Administration service.",
       0,
-      "NETWORK_UNREACHABLE"
+      isAbort ? "REQUEST_TIMEOUT" : "NETWORK_UNREACHABLE"
     );
+  } finally {
+    clearTimeout(timer);
   }
   let parsed: unknown = null;
   try {

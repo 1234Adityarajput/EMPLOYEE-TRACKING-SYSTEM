@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
           label: "Currently Working",
           value: String(liveOverview.active_work_sessions),
           subtitle: `${liveOverview.active_pct.toFixed(0)}% active session ratio`,
-          trend: "Live DB",
+          trend: "Live",
           trendPositive: true,
           icon: Laptop,
           accent: "sage" as const,
@@ -469,7 +469,7 @@ export default function AdminDashboardPage() {
               Executive Workforce Command
             </span>
             <Badge variant={useLiveBackend ? "emerald" : "amber"} dot>
-              {useLiveBackend ? "LIVE POSTGRESQL TELEMETRY" : "DEMO PREVIEW MODE"}
+              {useLiveBackend ? "LIVE WORKSPACE" : "PREVIEW MODE"}
             </Badge>
           </div>
           <h2 className="font-heading mt-1.5 text-2xl font-bold tracking-tight text-[#352C28] sm:text-3xl">
@@ -515,7 +515,7 @@ export default function AdminDashboardPage() {
               onClick={openAuthModal}
               className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#C99591] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#B98283]"
             >
-              <span>Connect Live DB</span>
+              <span>Sign In</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           ) : null}
@@ -625,13 +625,13 @@ export default function AdminDashboardPage() {
             timeframe={timeframe}
             onTimeframeChange={setTimeframe}
             seriesByTimeframe={chartSeries}
-            badgeLabel={useLiveBackend ? "LIVE DB" : "DEMO DATA"}
+            badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
           />
         </div>
         {effectiveAttendance ? (
           <AttendanceOverview
             summary={effectiveAttendance}
-            badgeLabel={useLiveBackend ? "LIVE DB" : "DEMO DATA"}
+            badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
           />
         ) : null}
       </div>
@@ -640,11 +640,11 @@ export default function AdminDashboardPage() {
       <LiveWorkforceTable
         employees={tableEmployees}
         initialPageSize={6}
-        badgeLabel={useLiveBackend ? "LIVE DB" : "DEMO DATA"}
+        badgeLabel={useLiveBackend ? "LIVE" : "SAMPLE"}
         subtitle={
           useLiveBackend
-            ? "Live employee work sessions, foreground application indicators, and Windows endpoint synchronization."
-            : "Demo workforce preview — sign in to inspect live PostgreSQL employee telemetry."
+            ? "Live employee work sessions, active applications, and desktop synchronization."
+            : "Sample workforce preview — sign in to inspect live employee activity."
         }
       />
 
@@ -652,12 +652,12 @@ export default function AdminDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <AppUsageSummary
           apps={demoApps}
-          badgeLabel={useLiveBackend ? "DEMO SUMMARY" : "DEMO DATA"}
+          badgeLabel={useLiveBackend ? "SUMMARY" : "SAMPLE"}
         />
         <RecentActivityTimeline
           events={effectiveEvents}
           badgeLabel={
-            useLiveBackend && liveBoard.length > 0 ? "LIVE DB" : "DEMO DATA"
+            useLiveBackend && liveBoard.length > 0 ? "LIVE" : "SAMPLE"
           }
         />
       </div>

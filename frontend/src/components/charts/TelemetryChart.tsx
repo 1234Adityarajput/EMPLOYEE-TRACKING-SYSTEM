@@ -60,7 +60,7 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
           y,
           label: item.label,
           primaryValue: `${item.activeRatioPct}% active`,
-          secondaryLabel: `${item.idleRatioPct}% idle · Simulated baseline`,
+          secondaryLabel: `${item.idleRatioPct}% idle · Sample baseline`,
           ok: true,
         };
       });
@@ -81,16 +81,16 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
   return (
     <Card>
       <CardHeader
-        title="Connectivity & Telemetry Monitor"
+        title="Connectivity & Activity Monitor"
         subtitle={
           isLive
-            ? "Real-time round-trip probe latency measured between Next.js and FastAPI."
-            : "Simulated hourly active/idle baseline preview for Phase 2 WFH rollout."
+            ? "Real-time round-trip response latency measured by the system."
+            : "Sample hourly active/idle baseline preview for remote rollout."
         }
         action={
           <div className="flex items-center gap-2">
             <Badge variant={isLive ? "emerald" : "amber"} dot>
-              {isLive ? "LIVE BACKEND DATA" : "SIMULATED SAMPLE"}
+              {isLive ? "LIVE DATA" : "SAMPLE PREVIEW"}
             </Badge>
             <div className="inline-flex rounded-[9px] border border-[#E9DED2] bg-[#F5EFE6] p-0.5 text-xs">
               <button
@@ -119,7 +119,7 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
                     : "text-[#776B63] hover:text-[#352C28]"
                 }`}
               >
-                Simulated WFH Preview
+                Sample WFH Preview
               </button>
             </div>
           </div>
@@ -136,8 +136,8 @@ export function TelemetryChart({ latencySamples }: TelemetryChartProps) {
           </div>
           <span className="font-mono text-[#A59A91]">
             {isLive
-              ? `${latencySamples.length} live probe(s) recorded`
-              : "8 simulated hourly buckets (Phase 2 preview)"}
+              ? `${latencySamples.length} live check(s) recorded`
+              : "8 sample hourly buckets"}
           </span>
         </div>
 

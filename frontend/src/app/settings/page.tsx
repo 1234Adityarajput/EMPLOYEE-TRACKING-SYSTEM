@@ -70,7 +70,7 @@ export default function SettingsPage() {
           <Card>
             <CardHeader
               title="WFH Monitoring & Transparency Policy"
-              subtitle="Persisted directly to versioned PostgreSQL monitoring policies."
+              subtitle="Applied directly to your organization's monitoring policies."
               action={<Badge variant="purple">Admin Policy</Badge>}
             />
             <form onSubmit={handleSave} className="space-y-5 p-5 text-xs">
@@ -180,7 +180,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader
             title="System Administration Hub"
-            subtitle="Direct links to full Phase 13 controls."
+            subtitle="Direct links to full system administration controls."
           />
           <div className="space-y-2.5 p-5 text-xs">
             {[

@@ -297,7 +297,7 @@ export default function EmployeeAttendanceCalendarPage() {
           <span>Back to Attendance Dashboard</span>
         </Link>
         <Badge variant={isDemoRecord ? "amber" : "emerald"} dot>
-          {isDemoRecord ? "DEMO ATTENDANCE CALENDAR" : "LIVE POSTGRESQL"}
+          {isDemoRecord ? "SAMPLE ATTENDANCE CALENDAR" : "LIVE DATA"}
         </Badge>
       </div>
 

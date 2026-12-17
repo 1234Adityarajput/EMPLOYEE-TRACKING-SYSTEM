@@ -135,7 +135,7 @@ export function AttendanceRecordsTable({
           subtitle="Calculated daily attendance with check-in/out, breaks, late arrival, and shift metadata."
           action={
             <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-              {isDemoMode ? "DEMO RECORDS" : "LIVE POSTGRESQL"}
+              {isDemoMode ? "SAMPLE RECORDS" : "LIVE RECORDS"}
             </Badge>
           }
         />

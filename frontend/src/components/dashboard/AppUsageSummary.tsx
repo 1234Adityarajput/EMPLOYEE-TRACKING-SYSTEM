@@ -44,7 +44,7 @@ export function AppUsageSummary({
         subtitle="Foreground software indicators ranked by cumulative duration."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"}>
+            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
               {badgeLabel}
             </Badge>
             <select

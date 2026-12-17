@@ -134,7 +134,7 @@ function EmployeeManagementContent() {
       if (err instanceof EmployeeApiError) {
         setBackendError(err.message);
       } else {
-        setBackendError("Failed to fetch employee data from FastAPI.");
+        setBackendError("Failed to fetch employee data from server.");
       }
     } finally {
       setLoading(false);
@@ -417,7 +417,7 @@ function EmployeeManagementContent() {
     }
 
     if (!authToken) {
-      throw new Error("Sign in as Admin/Manager to save to PostgreSQL.");
+      throw new Error("Sign in as Admin/Manager to save records.");
     }
 
     if (formMode === "create") {
@@ -425,7 +425,7 @@ function EmployeeManagementContent() {
       pushToast({
         type: "success",
         title: "Employee created",
-        message: `${created.full_name} (${created.employee_code}) saved to PostgreSQL.`,
+        message: `${created.full_name} (${created.employee_code}) saved.`,
       });
     } else if (editingEmployee) {
       const updated = await employeeApi.updateEmployee(
@@ -531,7 +531,7 @@ function EmployeeManagementContent() {
         pushToast({
           type: "error",
           title: "Cannot export",
-          message: "Sign in to export live database records or switch to Demo Mode.",
+          message: "Sign in to export live records or switch to Preview Mode.",
         });
         return;
       }
@@ -672,10 +672,10 @@ function EmployeeManagementContent() {
             </h1>
             <Badge variant={isDemoMode ? "amber" : canUseLiveApi ? "emerald" : "neutral"} dot>
               {isDemoMode
-                ? "Explicit Demo Mode"
+                ? "Preview Mode"
                 : canUseLiveApi
-                  ? "PostgreSQL Connected"
-                  : "Backend Standby"}
+                  ? "Live Workspace"
+                  : "Standby"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
@@ -691,7 +691,7 @@ function EmployeeManagementContent() {
               onClick={() => setDemoMode(false)}
               className="rounded-md border border-[#54856D]/30 bg-[#54856D]/10 px-3 py-2 text-xs font-medium text-[#3E6B55] hover:bg-[#54856D]/20"
             >
-              Switch to Live PostgreSQL
+              Switch to Live Data
             </button>
           ) : null}
 
@@ -730,17 +730,17 @@ function EmployeeManagementContent() {
               <div className="text-xs">
                 <div className="font-semibold text-[#352C28]">
                   {!backendOnline
-                    ? "FastAPI Backend Is Unavailable"
+                    ? "Server Connection Unavailable"
                     : !dbReady
-                      ? "PostgreSQL Database Is Not Connected / Migrated"
+                      ? "Workspace Storage Not Ready"
                       : "Administrator Sign-In Required"}
                 </div>
                 <p className="mt-1 max-w-2xl text-[#776B63]">
                   {!backendOnline
-                    ? "Start the FastAPI backend on port 8000 to manage real PostgreSQL records, or explicitly activate Demo Mode to test the full UI workflow."
+                    ? "Unable to reach the server to manage live employee records. You can switch to Preview Mode to explore the workflow."
                     : !dbReady
-                      ? "Ensure PostgreSQL is running and Alembic migrations (alembic upgrade head) are applied, or enable Demo Mode."
-                      : "Sign in with an Admin or Manager account to read and modify live PostgreSQL employee records."}
+                      ? "Workspace storage is currently initializing or offline. Try refreshing, or enable Preview Mode."
+                      : "Sign in with an Admin or Manager account to view and manage live employee records."}
                 </p>
               </div>
             </div>
@@ -773,7 +773,7 @@ function EmployeeManagementContent() {
         <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
-              <strong>Backend Error:</strong> {backendError}
+              <strong>Request Error:</strong> {backendError}
               {currentUser?.role === "employee"
                 ? " (Admin or Manager role required.)"
                 : ""}

@@ -38,7 +38,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI Attendance & Leave service.",
+      "Unable to reach Attendance & Leave service.",
       0,
       "NETWORK_UNREACHABLE"
     );

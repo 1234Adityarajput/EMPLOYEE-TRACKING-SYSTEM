@@ -21,7 +21,7 @@ function makeDemoSvgFrame(title: string, app: string, timeLabel: string): string
     <rect x="280" y="178" width="490" height="12" rx="4" fill="#27272a"/>
     <rect x="280" y="202" width="380" height="12" rx="4" fill="#54856D" opacity="0.4"/>
     <text x="593" y="340" text-anchor="middle" fill="#a1a1aa" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600">${title}</text>
-    <text x="593" y="370" text-anchor="middle" fill="#776B63" font-family="monospace" font-size="13">SIMULATED DEMO SCREENSHOT — NOT A LIVE WORKSTATION CAPTURE</text>
+    <text x="593" y="370" text-anchor="middle" fill="#776B63" font-family="monospace" font-size="13">SAMPLE PREVIEW SCREENSHOT</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
@@ -51,7 +51,7 @@ export const DEMO_SCREENSHOT_ITEMS: ScreenshotItemRead[] = [
     retention_expires_at: exp,
     is_privacy_paused: false,
     created_at: new Date(now - 900_000).toISOString(),
-    demo_image_url: makeDemoSvgFrame("Aarav Mehta · Backend API Refactor", "Visual Studio Code", "14:10 UTC"),
+    demo_image_url: makeDemoSvgFrame("Aarav Mehta · Platform Refactor", "Visual Studio Code", "14:10 UTC"),
   },
   {
     id: "demo-shot-2",

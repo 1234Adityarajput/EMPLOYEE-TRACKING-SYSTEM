@@ -33,7 +33,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI Notification & Alert service.",
+      "Unable to reach Notification & Alert service.",
       0,
       "NETWORK_UNREACHABLE"
     );

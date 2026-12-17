@@ -328,28 +328,32 @@ def _smtp_is_configured() -> bool:
 
 
 def ensure_default_alert_rules(db: Session) -> list[AlertRule]:
-    existing_codes = set(db.scalars(select(AlertRule.code)).all())
-    added = False
-    for spec in DEFAULT_ALERT_RULES:
-        if spec["code"] not in existing_codes:
-            db.add(
-                AlertRule(
-                    code=spec["code"],
-                    name=spec["name"],
-                    event_category=spec["event_category"],
-                    trigger_condition=spec["trigger_condition"],
-                    threshold_value=spec["threshold_value"],
-                    threshold_unit=spec["threshold_unit"],
-                    severity=spec["severity"],
-                    recipient_roles_json=spec["recipient_roles_json"],
-                    cooldown_minutes=spec["cooldown_minutes"],
-                    is_enabled=True,
-                    is_system_default=True,
+    from app.db.session import is_init_done, mark_init_done
+
+    if not is_init_done("alert_rules_ensured"):
+        existing_codes = set(db.scalars(select(AlertRule.code)).all())
+        added = False
+        for spec in DEFAULT_ALERT_RULES:
+            if spec["code"] not in existing_codes:
+                db.add(
+                    AlertRule(
+                        code=spec["code"],
+                        name=spec["name"],
+                        event_category=spec["event_category"],
+                        trigger_condition=spec["trigger_condition"],
+                        threshold_value=spec["threshold_value"],
+                        threshold_unit=spec["threshold_unit"],
+                        severity=spec["severity"],
+                        recipient_roles_json=spec["recipient_roles_json"],
+                        cooldown_minutes=spec["cooldown_minutes"],
+                        is_enabled=True,
+                        is_system_default=True,
+                    )
                 )
-            )
-            added = True
-    if added:
-        db.commit()
+                added = True
+        if added:
+            db.commit()
+        mark_init_done("alert_rules_ensured")
     return list(
         db.scalars(
             select(AlertRule)

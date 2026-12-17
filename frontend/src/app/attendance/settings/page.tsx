@@ -179,7 +179,7 @@ export default function AttendanceSettingsPage() {
             Sign In Required for Attendance Rules Configuration
           </h2>
           <p className="mt-2 text-xs text-[#776B63]">
-            Configure organization, department, and shift-level attendance policies and weekly offs in PostgreSQL.
+            Configure organization, department, and shift-level attendance policies and weekly offs.
           </p>
           <button
             type="button"
@@ -198,7 +198,7 @@ export default function AttendanceSettingsPage() {
       <Card>
         <CardHeader
           title="Attendance Rules & Policy Configuration"
-          subtitle="Precedence: Shift Policy > Department Policy > Organization Policy. Applied consistently by the backend calculation engine."
+          subtitle="Precedence: Shift Policy > Department Policy > Organization Policy. Applied consistently across all attendance calculations."
         />
         <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-1 text-xs">

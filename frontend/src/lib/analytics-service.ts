@@ -83,7 +83,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI Analytics & Reporting service.",
+      "Unable to reach Analytics & Reporting service.",
       0,
       "NETWORK_UNREACHABLE"
     );

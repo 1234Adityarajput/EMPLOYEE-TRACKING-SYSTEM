@@ -255,7 +255,7 @@ class MainWindow(QMainWindow):
             self._tray.update_status(state.work_status, state.offline_mode)
 
     def _on_health_checked(self, result: HealthCheckResult) -> None:
-        detail = result.database_status if result.ok else (result.error_message or result.service_status)
+        detail = "Online" if result.ok else (result.error_message or "Offline")
         self._login_view.set_backend_status(result.ok, detail)
 
     def _on_notify_user(self, title: str, message: str) -> None:

@@ -172,7 +172,7 @@ export default function ScheduledReportsPage() {
           <span className="text-[#776B63]">
             {smtpConfigured
               ? "Scheduled reports will automatically deliver email attachments via configured SMTP server."
-              : "Email delivery is never simulated. Configure SMTP_HOST and SMTP_FROM_EMAIL in backend/.env to enable email delivery; reports are still archived in Report History."}
+              : "Email delivery is inactive because SMTP settings are not configured yet; reports will still be archived in Report History."}
           </span>
         </div>
       </div>

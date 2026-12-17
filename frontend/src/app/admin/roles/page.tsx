@@ -116,7 +116,7 @@ export default function RolesAndPermissionsPage() {
             Role & Permission Matrix (RBAC)
           </h1>
           <p className="mt-1 text-xs text-[#776B63]">
-            Configure granular 16-module × 7-action permissions enforced server-side on every backend API endpoint.
+            Configure granular 16-module × 7-action permissions enforced across the platform.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function RolesAndPermissionsPage() {
                 <p className="text-xs text-[#776B63]">
                   {selectedRole?.is_super_admin
                     ? "Super Admin retains full immutable access across all system modules."
-                    : "Toggle individual capability cells and save to enforce on backend routes."}
+                    : "Toggle individual capability cells and save to apply across the organization."}
                 </p>
               </div>
               {selectedRole && !selectedRole.is_super_admin && (

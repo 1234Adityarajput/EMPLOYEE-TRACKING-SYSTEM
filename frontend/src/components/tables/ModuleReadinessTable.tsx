@@ -12,9 +12,9 @@ interface ModuleReadinessTableProps {
 }
 
 const LAYER_LABELS: Record<ModuleLayer, string> = {
-  backend: "Backend",
-  database: "Database",
-  frontend: "Frontend",
+  backend: "Core Services",
+  database: "Data Store",
+  frontend: "Web Console",
   "desktop-agent": "Desktop Agent",
 };
 
@@ -42,11 +42,11 @@ export function ModuleReadinessTable({
   return (
     <Card>
       <CardHeader
-        title="Platform Architecture & Module Readiness"
+        title="Platform Modules & Readiness"
         subtitle={
           isFallback
-            ? "Offline blueprint catalog (connect FastAPI backend to load live module inventory)."
-            : "Live capability registry served from GET /api/v1/system/foundation."
+            ? "Offline module catalog (connect to the server to load live module inventory)."
+            : "Live capability registry."
         }
         action={
           <div className="flex flex-wrap items-center gap-2">
@@ -68,9 +68,9 @@ export function ModuleReadinessTable({
               }
               className="h-7.5 rounded-md border border-[#E9DED2] bg-white px-2.5 text-xs text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
             >
-              <option value="all">All Stages</option>
-              <option value="foundation_ready">Foundation Ready</option>
-              <option value="planned_phase_2">Planned Phase 2</option>
+              <option value="all">All Statuses</option>
+              <option value="foundation_ready">Active</option>
+              <option value="planned_phase_2">Upcoming</option>
             </select>
           </div>
         }
@@ -123,7 +123,7 @@ export function ModuleReadinessTable({
                     </td>
                     <td className="px-4 py-3.5">
                       <Badge variant={isReady ? "emerald" : "purple"} dot>
-                        {isReady ? "Foundation Ready" : "Phase 2 Planned"}
+                        {isReady ? "Active" : "Upcoming"}
                       </Badge>
                     </td>
                     <td className="max-w-md px-5 py-3.5 text-[#776B63]">
@@ -144,8 +144,8 @@ export function ModuleReadinessTable({
               <span className="font-semibold text-[#352C28]">{selected.name}</span>
               <Badge variant={selected.stage === "foundation_ready" ? "emerald" : "purple"}>
                 {selected.stage === "foundation_ready"
-                  ? "Implemented in Foundation"
-                  : "Scheduled for Next Phase"}
+                  ? "Enabled"
+                  : "Scheduled"}
               </Badge>
             </div>
             <p className="mt-1 text-[#776B63]">{selected.description}</p>

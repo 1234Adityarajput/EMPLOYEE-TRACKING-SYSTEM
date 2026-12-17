@@ -18,10 +18,10 @@ export default function ConnectivityPage() {
   const { refresh } = useSystemTelemetry();
   const [runningSuite, setRunningSuite] = useState(false);
   const [diagnostics, setDiagnostics] = useState<DiagnosticRow[]>([
-    { endpoint: "/api/v1/health", label: "System & DB Health", result: null },
-    { endpoint: "/api/v1/health/live", label: "Process Liveness", result: null },
-    { endpoint: "/api/v1/health/ready", label: "PostgreSQL Readiness", result: null },
-    { endpoint: "/api/v1/system/foundation", label: "Foundation Metadata", result: null },
+    { endpoint: "/api/v1/health", label: "System Health", result: null },
+    { endpoint: "/api/v1/health/live", label: "Service Liveness", result: null },
+    { endpoint: "/api/v1/health/ready", label: "Storage Readiness", result: null },
+    { endpoint: "/api/v1/system/foundation", label: "System Metadata", result: null },
   ]);
 
   // Auth & RBAC live tester state
@@ -43,10 +43,10 @@ export default function ConnectivityPage() {
       apiClient.getSystemFoundation(),
     ]);
     setDiagnostics([
-      { endpoint: "/api/v1/health", label: "System & DB Health", result: h },
-      { endpoint: "/api/v1/health/live", label: "Process Liveness", result: l },
-      { endpoint: "/api/v1/health/ready", label: "PostgreSQL Readiness", result: r },
-      { endpoint: "/api/v1/system/foundation", label: "Foundation Metadata", result: f },
+      { endpoint: "/api/v1/health", label: "System Health", result: h },
+      { endpoint: "/api/v1/health/live", label: "Service Liveness", result: l },
+      { endpoint: "/api/v1/health/ready", label: "Storage Readiness", result: r },
+      { endpoint: "/api/v1/system/foundation", label: "System Metadata", result: f },
     ]);
     await refresh();
     setRunningSuite(false);
@@ -96,11 +96,11 @@ export default function ConnectivityPage() {
             Live Integration Suite
           </Badge>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#352C28]">
-            API & Authentication Diagnostics
+            System & Authentication Diagnostics
           </h1>
           <p className="mt-1 text-sm text-[#776B63]">
-            Execute live HTTP probes from the Next.js frontend against FastAPI
-            endpoints, PostgreSQL readiness, and JWT/RBAC verification.
+            Verify live service connectivity, storage readiness, and user access
+            permissions.
           </p>
         </div>
 
@@ -111,15 +111,15 @@ export default function ConnectivityPage() {
           className="inline-flex items-center gap-2 rounded-md bg-[#C99591] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#B98283] disabled:opacity-50"
         >
           <Play className="h-3.5 w-3.5" />
-          <span>{runningSuite ? "Running Probes..." : "Run All Endpoint Probes"}</span>
+          <span>{runningSuite ? "Running Checks..." : "Run System Checks"}</span>
         </button>
       </div>
 
-      {/* Endpoint Probes */}
+      {/* Service Checks */}
       <Card>
         <CardHeader
-          title="Frontend-to-Backend Endpoint Matrix"
-          subtitle="Measures CORS, HTTP status, X-Request-ID propagation, and response latency."
+          title="Service Connectivity Matrix"
+          subtitle="Measures response status, request tracing, and latency."
         />
         <div className="divide-y divide-[#E9DED2]">
           {diagnostics.map((row) => {
@@ -189,8 +189,8 @@ export default function ConnectivityPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader
-            title="Authentication & RBAC Live Tester"
-            subtitle="Test Argon2id registration, JWT login, /auth/me, and role guards."
+            title="Authentication & Access Tester"
+            subtitle="Verify account registration, sign-in, session lookup, and role permissions."
             action={
               <div className="inline-flex rounded-md border border-[#E9DED2] bg-white p-0.5 text-xs">
                 <button
@@ -290,8 +290,8 @@ export default function ConnectivityPage() {
                   {authBusy
                     ? "Submitting..."
                     : authMode === "register"
-                      ? "Create Employee & Issue JWT"
-                      : "Sign In & Issue JWT"}
+                      ? "Create Employee Account"
+                      : "Sign In"}
                 </span>
               </button>
 
@@ -301,7 +301,7 @@ export default function ConnectivityPage() {
                 onClick={() => void handleCheckMe()}
                 className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] transition-colors hover:bg-[#E8D9C7]/75 disabled:opacity-40"
               >
-                Verify /auth/me
+                Verify Session
               </button>
 
               <button
@@ -310,7 +310,7 @@ export default function ConnectivityPage() {
                 onClick={() => void handleCheckAdminRbac()}
                 className="rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] transition-colors hover:bg-[#E8D9C7]/75 disabled:opacity-40"
               >
-                Test Admin RBAC Guard
+                Verify Admin Access
               </button>
             </div>
           </form>
@@ -318,15 +318,15 @@ export default function ConnectivityPage() {
 
         <Card className="flex flex-col">
           <CardHeader
-            title="Live Auth & Error Inspector"
-            subtitle="Shows JWT issuance or centralized PostgreSQL/validation error responses."
+            title="Session & Error Inspector"
+            subtitle="Displays session verification and validation responses."
             action={
               token ? (
                 <Badge variant="emerald" dot>
-                  JWT Active in Session
+                  Active Session
                 </Badge>
               ) : (
-                <Badge variant="neutral">No Token</Badge>
+                <Badge variant="neutral">Signed Out</Badge>
               )
             }
           />
@@ -359,11 +359,10 @@ export default function ConnectivityPage() {
               <div className="flex h-full min-h-48 flex-col items-center justify-center rounded-md border border-dashed border-[#E9DED2] bg-[#F5EFE6]/65 p-6 text-center">
                 <ShieldAlert className="h-6 w-6 text-[#A59A91]" />
                 <p className="mt-2 text-xs font-medium text-[#352C28]">
-                  No authentication probe executed yet
+                  No check executed yet
                 </p>
                 <p className="mt-1 max-w-xs text-[11px] text-[#352C28]0">
-                  Ensure PostgreSQL is configured and Alembic migrations have
-                  been applied, then submit the form to test JWT & RBAC.
+                  Submit the form to test user authentication and role permissions.
                 </p>
               </div>
             )}

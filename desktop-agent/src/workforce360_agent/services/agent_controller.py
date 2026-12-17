@@ -152,6 +152,9 @@ class AgentController(QObject):
         self._policy_refresh_elapsed = 0
         self._active_task_segment_seconds = 0
         self._task_segment_started_at: str | None = None
+        self._unflushed_active_seconds = 0
+        self._unflushed_idle_seconds = 0
+        self._last_synced_screenshot_note: str | None = None
         self._sync_in_flight = False
         self._was_offline = False
         self._refreshing_token = False
@@ -164,7 +167,11 @@ class AgentController(QObject):
 
     def _run_bg(self, fn: Callable[[], Any], on_done: Callable[[Any], None] | None = None) -> None:
         def worker() -> None:
-            result = fn()
+            try:
+                result = fn()
+            except Exception as exc:
+                logger.exception("Background agent task failed: %s", exc)
+                result = exc
             self._bg_result.emit((on_done, result))
 
         t = threading.Thread(target=worker, daemon=True)
@@ -375,9 +382,9 @@ class AgentController(QObject):
                 reg_payload: dict[str, Any]
                 try:
                     dev_status = self._client.get_device_status(self.state.device_identifier)
-                    approval_st = str(dev_status.get("approval_status") or "not_registered")
+                    approval_st = str(dev_status.get("approval_status") or "not_registered").lower()
                     if approval_st == "not_registered" or (
-                        approval_st == "active" and not self._client.get_device_credential()
+                        approval_st in ("active", "approved") and not self._client.get_device_credential()
                     ):
                         reg_payload = self._client.register_windows_device(
                             device_identifier=self.state.device_identifier,
@@ -398,9 +405,12 @@ class AgentController(QObject):
 
                 policy = self._client.get_policy()
                 active = self._client.get_active_session()
-                breaks = self._client.get_breaks(
-                    active["id"] if isinstance(active, dict) else None
-                )
+                try:
+                    breaks = self._client.get_breaks(
+                        active["id"] if isinstance(active, dict) else None
+                    )
+                except AgentApiError:
+                    breaks = []
                 try:
                     tasks = self._client.get_agent_tasks()
                 except AgentApiError:
@@ -426,9 +436,9 @@ class AgentController(QObject):
                 out["error"] = exc
             return out
 
-        def done(res: dict[str, Any]) -> None:
-            if not res.get("ok"):
-                err: AgentApiError | None = res.get("error")
+        def done(res: dict[str, Any] | Exception) -> None:
+            if isinstance(res, Exception) or not res.get("ok"):
+                err: AgentApiError | None = res if isinstance(res, AgentApiError) else res.get("error") if isinstance(res, dict) else None
                 if err and err.is_auth_expired:
                     self._handle_expired_token()
                     return
@@ -453,14 +463,23 @@ class AgentController(QObject):
 
             reg_payload = res["device"] or {}
             dev_obj = reg_payload.get("device") if isinstance(reg_payload.get("device"), dict) else reg_payload
-            approval_st = str(
-                dev_obj.get("effective_status")
+            raw_approval = (
+                reg_payload.get("approval_status")
                 or dev_obj.get("approval_status")
                 or dev_obj.get("registration_status")
+                or dev_obj.get("effective_status")
                 or reg_payload.get("effective_status")
-                or reg_payload.get("approval_status")
                 or "active"
-            ).lower()
+            )
+            approval_st = str(raw_approval).lower()
+            if approval_st in ("approved", "offline", "update_required"):
+                reg_status_val = str(
+                    dev_obj.get("registration_status")
+                    or reg_payload.get("approval_status")
+                    or "active"
+                ).lower()
+                if approval_st == "approved" or reg_status_val in ("active", "approved"):
+                    approval_st = "active"
             if approval_st == "pending":
                 approval_st = "pending_approval"
             self.state.device_approval_status = approval_st
@@ -565,21 +584,34 @@ class AgentController(QObject):
                 self.state.breaks_history = self._store.list_recent_breaks()
 
             self._emit_state()
+            if self.state.device_registered:
+                self._send_heartbeat()
             self.trigger_sync_now()
 
         self._run_bg(work, done)
 
     def _apply_backend_session(self, session: dict[str, Any]) -> None:
-        self.state.session_id = session.get("id")
+        new_id = session.get("id")
+        same_session = self.state.session_id is not None and self.state.session_id == new_id
+        status = session.get("status", "ended")
+        server_active = int(session.get("active_seconds", 0))
+        server_idle = int(session.get("idle_seconds", 0))
+        server_break = int(session.get("break_seconds", 0))
+        self.state.session_id = new_id
         self.state.session_started_at = session.get("started_at")
-        self.state.active_seconds = int(session.get("active_seconds", 0))
-        self.state.idle_seconds = int(session.get("idle_seconds", 0))
-        self.state.break_seconds = int(session.get("break_seconds", 0))
+        if same_session and status in ("active", "on_break"):
+            self.state.active_seconds = max(self.state.active_seconds, server_active)
+            self.state.idle_seconds = max(self.state.idle_seconds, server_idle)
+            self.state.break_seconds = max(self.state.break_seconds, server_break)
+        else:
+            self.state.active_seconds = server_active
+            self.state.idle_seconds = server_idle
+            self.state.break_seconds = server_break
         self.state.session_seconds = max(
             int(session.get("total_duration_seconds", 0)),
+            self.state.session_seconds if same_session and status in ("active", "on_break") else 0,
             self.state.active_seconds + self.state.idle_seconds + self.state.break_seconds,
         )
-        status = session.get("status", "ended")
         if status == "on_break":
             self.state.work_status = "on_break"
         elif status == "active":
@@ -634,7 +666,7 @@ class AgentController(QObject):
                     self._mark_offline()
                     self._emit_notification(
                         "Cannot Start Work Offline",
-                        "Connect to the backend to start an authorized work session.",
+                        "Connect to the server to start an authorized work session.",
                     )
                 else:
                     self.notify_user.emit("Start Work Failed", err.message)
@@ -645,6 +677,8 @@ class AgentController(QObject):
             self._app_tracker.reset()
             self._heartbeat_elapsed = 0
             self._screenshot_elapsed = 0
+            self._unflushed_active_seconds = 0
+            self._unflushed_idle_seconds = 0
             self._apply_backend_session(res["session"])
             self.state.last_screenshot_status = (
                 "Visible capture active" if self.state.screenshots_enabled else "Disabled by policy"
@@ -654,6 +688,8 @@ class AgentController(QObject):
                 f"Tracking active on {self.state.device_name}.",
             )
             self._emit_state()
+            if self.state.device_registered:
+                self._send_heartbeat()
 
         self._run_bg(work, done)
 
@@ -662,6 +698,7 @@ class AgentController(QObject):
             return
         sid = self.state.session_id
         self._flush_current_app_segment()
+        self._flush_activity_deltas(force=True)
         self._stop_and_clear_task_timer(emit=False)
 
         def work() -> dict[str, Any]:
@@ -692,7 +729,7 @@ class AgentController(QObject):
                     self.state.last_error_message = None
                     self._emit_notification(
                         "Session Synced",
-                        "No open backend session remained; local session closed.",
+                        "No open server session remained; local session closed.",
                     )
                 else:
                     self.state.last_error_message = f"Stop Work failed: {err.message}"
@@ -1214,9 +1251,11 @@ class AgentController(QObject):
                 )
                 if idle_res.is_idle:
                     self.state.idle_seconds += 1
+                    self._unflushed_idle_seconds += 1
                     self.state.work_status = "idle"
                 else:
                     self.state.active_seconds += 1
+                    self._unflushed_active_seconds += 1
                     self.state.work_status = "active"
                     if self.state.active_task_id and self.state.active_task_status == "running":
                         self.state.active_task_seconds += 1
@@ -1226,12 +1265,21 @@ class AgentController(QObject):
                     if idle_res.is_idle:
                         # Flush active segments cleanly before entering idle so idle is never counted as productive app time
                         self._flush_current_app_segment()
-                    ev_type = "USER_IDLE" if idle_res.is_idle else "USER_ACTIVE"
-                    self._send_or_queue_activity(
-                        event_type=ev_type,
-                        duration_seconds=idle_res.previous_state_duration_seconds,
-                        idle_seconds=idle_res.os_idle_seconds if idle_res.is_idle else 0,
-                    )
+                        self._flush_activity_deltas(force=True, flush_active=True, flush_idle=False)
+                        self._send_or_queue_activity(
+                            event_type="USER_IDLE",
+                            duration_seconds=0,
+                            idle_seconds=idle_res.os_idle_seconds,
+                        )
+                    else:
+                        self._flush_activity_deltas(force=True, flush_active=False, flush_idle=True)
+                        self._send_or_queue_activity(
+                            event_type="USER_ACTIVE",
+                            duration_seconds=0,
+                            idle_seconds=0,
+                        )
+                elif self._unflushed_active_seconds >= 60 or self._unflushed_idle_seconds >= 60:
+                    self._flush_activity_deltas(force=True)
 
             self._app_poll_elapsed += 1
             if self._app_poll_elapsed >= 5:
@@ -1279,7 +1327,12 @@ class AgentController(QObject):
         hb_interval = max(10, self.state.heartbeat_interval_seconds)
         if self._heartbeat_elapsed >= hb_interval:
             self._heartbeat_elapsed = 0
-            if self.state.device_registered:
+            can_heartbeat = self.state.device_registered or (
+                self.state.session_id is not None
+                and self.state.device_approval_status
+                not in ("pending_approval", "revoked", "disabled", "rejected")
+            )
+            if can_heartbeat:
                 self._send_heartbeat()
 
         self._sync_elapsed += 1
@@ -1295,6 +1348,30 @@ class AgentController(QObject):
 
         if self.state.session_id is not None and self.state.work_status != "not_started":
             self._emit_state()
+
+    def _flush_activity_deltas(
+        self,
+        *,
+        force: bool = False,
+        flush_active: bool = True,
+        flush_idle: bool = True,
+    ) -> None:
+        if flush_active and self._unflushed_active_seconds > 0 and (force or self._unflushed_active_seconds >= 60):
+            dur = self._unflushed_active_seconds
+            self._unflushed_active_seconds = 0
+            self._send_or_queue_activity(
+                event_type="USER_ACTIVE",
+                duration_seconds=dur,
+                idle_seconds=0,
+            )
+        if flush_idle and self._unflushed_idle_seconds > 0 and (force or self._unflushed_idle_seconds >= 60):
+            dur = self._unflushed_idle_seconds
+            self._unflushed_idle_seconds = 0
+            self._send_or_queue_activity(
+                event_type="USER_IDLE",
+                duration_seconds=dur,
+                idle_seconds=dur,
+            )
 
     def _flush_current_app_segment(self) -> None:
         seg = self._app_tracker.flush()
@@ -1534,19 +1611,22 @@ class AgentController(QObject):
             except AgentApiError as exc:
                 return exc
 
-        def done(err: AgentApiError | None) -> None:
+        def done(err: AgentApiError | Exception | None) -> None:
             if err is None:
                 self._mark_online()
                 self.state.last_screenshot_status = (
                     f"Captured & uploaded ({datetime.now().strftime('%H:%M:%S')})"
                 )
-            elif err.is_auth_expired:
+            elif isinstance(err, AgentApiError) and err.is_auth_expired:
+                self.state.last_screenshot_status = "Queued for sync (refreshing session)"
                 self._handle_expired_token()
-            elif err.is_network_error:
+            elif isinstance(err, AgentApiError) and err.is_network_error:
                 self._mark_offline()
                 self.state.last_screenshot_status = "Queued offline for sync"
-            else:
+            elif isinstance(err, AgentApiError):
                 self.state.last_screenshot_status = f"Upload warning: {err.message}"
+            else:
+                self.state.last_screenshot_status = "Queued offline for sync"
             self._emit_state()
 
         self._run_bg(work, done)
@@ -1672,24 +1752,48 @@ class AgentController(QObject):
 
         shots = self._store.list_unsynced_screenshots(limit=10)
         for shot in shots:
+            if shot.get("sync_status") == "requires_review":
+                continue
             shot_path = Path(shot["file_path"])
             if not shot_path.exists():
-                self._store.mark_screenshot_synced(shot["client_event_id"])
-                continue
-            self._client.upload_screenshot(
-                file_path=shot_path,
-                device_identifier=self.state.device_identifier,
-                session_id=shot["session_id"],
-                captured_at=shot["captured_at"],
-                active_application=shot.get("active_application"),
-                client_event_id=shot["client_event_id"],
-            )
-            self._store.mark_screenshot_synced(shot["client_event_id"])
+                alt_path = self._config.screenshot_staging_dir / shot_path.name
+                if alt_path.exists():
+                    shot_path = alt_path
+                else:
+                    self._store.mark_screenshot_synced(shot["client_event_id"])
+                    continue
+            cid_shot = shot["client_event_id"]
+            self._store.mark_queue_status("pending_screenshots", "client_event_id", [cid_shot], "uploading")
             try:
-                shot_path.unlink(missing_ok=True)
-            except OSError:
-                pass
-            synced_total += 1
+                self._client.upload_screenshot(
+                    file_path=shot_path,
+                    device_identifier=self.state.device_identifier,
+                    session_id=shot["session_id"],
+                    captured_at=shot["captured_at"],
+                    active_application=shot.get("active_application"),
+                    client_event_id=cid_shot,
+                )
+                self._store.mark_screenshot_synced(cid_shot)
+                self._last_synced_screenshot_note = (
+                    f"Captured & uploaded ({datetime.now().strftime('%H:%M:%S')})"
+                )
+                try:
+                    shot_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                synced_total += 1
+            except AgentApiError as exc:
+                is_permanent_4xx = bool(
+                    exc.status_code and 400 <= exc.status_code < 500 and not exc.is_auth_expired
+                )
+                next_st = "requires_review" if is_permanent_4xx else "failed"
+                self._store.mark_queue_status(
+                    "pending_screenshots", "client_event_id", [cid_shot], next_st, exc.message
+                )
+                self._last_synced_screenshot_note = f"Upload warning: {exc.message}"
+                if is_permanent_4xx:
+                    continue
+                raise
 
         task_entries = [
             t
@@ -1726,16 +1830,24 @@ class AgentController(QObject):
             return
         self._sync_in_flight = True
 
-        def work() -> tuple[int, AgentApiError | None]:
+        def work() -> tuple[int, AgentApiError | Exception | None]:
             try:
                 count = self._sync_buffered_items_blocking()
                 return count, None
             except AgentApiError as exc:
                 return 0, exc
+            except Exception as exc:
+                return 0, exc
 
-        def done(res: tuple[int, AgentApiError | None]) -> None:
+        def done(res: tuple[int, AgentApiError | Exception | None] | Exception) -> None:
             self._sync_in_flight = False
+            if isinstance(res, Exception):
+                self._emit_state()
+                return
             count, err = res
+            if self._last_synced_screenshot_note:
+                self.state.last_screenshot_status = self._last_synced_screenshot_note
+                self._last_synced_screenshot_note = None
             if err is None:
                 self._mark_online()
                 if count > 0:
@@ -1743,9 +1855,9 @@ class AgentController(QObject):
                         "Events Synchronized",
                         f"Uploaded {count} queued tracking event(s).",
                     )
-            elif err.is_auth_expired:
+            elif isinstance(err, AgentApiError) and err.is_auth_expired:
                 self._handle_expired_token()
-            elif err.is_network_error:
+            elif isinstance(err, AgentApiError) and err.is_network_error:
                 self._mark_offline()
             self._emit_state()
 

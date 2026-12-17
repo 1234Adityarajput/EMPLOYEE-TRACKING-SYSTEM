@@ -29,8 +29,8 @@ class Settings(BaseSettings):
         description="PostgreSQL SQLAlchemy connection URI loaded from environment.",
     )
     DB_ECHO: bool = False
-    DB_POOL_SIZE: int = 5
-    DB_MAX_OVERFLOW: int = 10
+    DB_POOL_SIZE: int = 15
+    DB_MAX_OVERFLOW: int = 20
 
     SECRET_KEY: str = Field(
         ...,

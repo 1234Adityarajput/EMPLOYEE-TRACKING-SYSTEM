@@ -208,7 +208,7 @@ export default function ScreenshotsPage() {
       pushToast({
         type: "info",
         title: "Demo Mode",
-        message: "Switch to Live Database mode to download authenticated workstation captures.",
+        message: "Switch to Live Mode to download workstation captures.",
       });
       return;
     }
@@ -318,7 +318,7 @@ export default function ScreenshotsPage() {
               Screenshot Monitoring
             </h1>
             <Badge variant={isDemoMode ? "amber" : "emerald"}>
-              {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
+              {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
             </Badge>
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
@@ -333,7 +333,7 @@ export default function ScreenshotsPage() {
             className="inline-flex items-center gap-1.5 rounded-md border border-[#E9DED2] bg-[#E8D9C7]/55 px-3 py-2 text-xs font-medium text-[#352C28] hover:bg-[#E8D9C7]/75"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#A87A35]" />
-            {isDemoMode ? "Switch to Live API" : "Preview Demo Data"}
+            {isDemoMode ? "Switch to Live Mode" : "Preview Sample Data"}
           </button>
           <button
             type="button"
@@ -531,7 +531,7 @@ export default function ScreenshotsPage() {
             title="Captured Screenshots"
             subtitle={
               isDemoMode
-                ? "Simulated demo frames — switch to Live API for real workstation captures."
+                ? "Sample frames — switch to Live Mode for real workstation captures."
                 : `${totalCount} verified capture(s) matching filters`
             }
             action={

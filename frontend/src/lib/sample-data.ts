@@ -34,7 +34,7 @@ export const SIMULATED_AGENT_PREVIEW_ROWS: SimulatedAgentContractRow[] = [
   {
     deviceAlias: "DEMO-WIN11-ENG-01",
     osProfile: "Windows 11 Pro (x64)",
-    agentVersion: "0.1.0-foundation",
+    agentVersion: "1.0.0",
     sessionState: "active",
     visibleNotice: "Tray badge + disclosure banner active",
     dataSource: "SIMULATED_DEMO",
@@ -42,7 +42,7 @@ export const SIMULATED_AGENT_PREVIEW_ROWS: SimulatedAgentContractRow[] = [
   {
     deviceAlias: "DEMO-WIN11-OPS-04",
     osProfile: "Windows 11 Enterprise (x64)",
-    agentVersion: "0.1.0-foundation",
+    agentVersion: "1.0.0",
     sessionState: "on_break",
     visibleNotice: "Break pause active (capture suspended)",
     dataSource: "SIMULATED_DEMO",
@@ -50,9 +50,9 @@ export const SIMULATED_AGENT_PREVIEW_ROWS: SimulatedAgentContractRow[] = [
   {
     deviceAlias: "DEMO-WIN10-FIN-02",
     osProfile: "Windows 10 Pro (x64)",
-    agentVersion: "0.1.0-foundation",
+    agentVersion: "1.0.0",
     sessionState: "offline_buffered",
-    visibleNotice: "SQLite queue buffering pending sync",
+    visibleNotice: "Local offline queue buffering pending sync",
     dataSource: "SIMULATED_DEMO",
   },
 ];

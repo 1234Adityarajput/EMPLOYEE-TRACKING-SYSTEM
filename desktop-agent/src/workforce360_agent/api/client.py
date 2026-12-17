@@ -161,13 +161,13 @@ class BackendClient:
                     delay *= 2
                     continue
                 raise AgentApiError(
-                    f"Backend unreachable ({exc.__class__.__name__}).",
+                    f"Server unreachable ({exc.__class__.__name__}).",
                     code="NETWORK_UNAVAILABLE",
                     is_network_error=True,
                 ) from exc
 
         raise AgentApiError(
-            f"Backend request failed: {last_exc}",
+            f"Server request failed: {last_exc}",
             code="NETWORK_UNAVAILABLE",
             is_network_error=True,
         )
@@ -596,7 +596,7 @@ class BackendClient:
             raise
         except (httpx.TimeoutException, httpx.ConnectError, httpx.RequestError) as exc:
             raise AgentApiError(
-                f"Backend unreachable ({exc.__class__.__name__}).",
+                f"Server unreachable ({exc.__class__.__name__}).",
                 code="NETWORK_UNAVAILABLE",
                 is_network_error=True,
             ) from exc

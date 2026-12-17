@@ -15,17 +15,17 @@ export function DataSourceBanner() {
       <div className="flex flex-wrap items-center gap-2.5">
         <Badge variant={isDemoMode ? "amber" : currentUser ? "emerald" : "purple"} dot>
           {isDemoMode
-            ? "DEMO MODE ACTIVE"
+            ? "PREVIEW MODE"
             : currentUser
-              ? "LIVE TELEMETRY CONNECTED"
+              ? "LIVE DATA"
               : "OPERATIONAL OVERVIEW"}
         </Badge>
         <span className="text-[#776B63]">
           {isDemoMode
-            ? "Isolated deterministic sample dataset displayed for presentation."
+            ? "Sample dataset displayed for preview."
             : currentUser
-              ? "Synchronized with live PostgreSQL & Windows Desktop Agent telemetry."
-              : "Sign in to load organization-specific PostgreSQL metrics and real-time feeds."}
+              ? "Synchronized with live workspace and desktop agent activity."
+              : "Sign in to load your organization's live metrics and activity."}
         </span>
       </div>
 
@@ -37,12 +37,12 @@ export function DataSourceBanner() {
           <Database className="h-3 w-3 text-[#B88B72]" />
           <span>
             {!healthProbe
-              ? "Probing Live API..."
+              ? "Checking Connection..."
               : apiOnline
                 ? dbReady
-                  ? "Live API + PostgreSQL Connected"
-                  : "Live API Up · Migration Pending"
-                : "Live FastAPI Offline"}
+                  ? "System Online"
+                  : "Sync Pending"
+                : "System Offline"}
           </span>
           <Info className="h-3 w-3 text-[#A59A91]" />
         </Link>

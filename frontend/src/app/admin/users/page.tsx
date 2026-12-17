@@ -382,7 +382,7 @@ export default function AdminUsersPage() {
               Reset Password — {resetTarget.full_name}
             </h3>
             <p className="text-[#776B63]">
-              All active JWT sessions for {resetTarget.email} will be immediately invalidated.
+              All active sessions for {resetTarget.email} will be immediately invalidated.
             </p>
             <input
               required

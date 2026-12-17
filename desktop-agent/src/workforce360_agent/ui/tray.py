@@ -40,7 +40,7 @@ class AgentTrayIcon(QSystemTrayIcon):
         show_action = QAction("Open Workforce360 Agent", menu)
         show_action.triggered.connect(self.open_requested.emit)
 
-        probe_action = QAction("Test Backend Connectivity", menu)
+        probe_action = QAction("Test Server Connectivity", menu)
         probe_action.triggered.connect(self.health_check_requested.emit)
 
         quit_action = QAction("Exit Agent", menu)

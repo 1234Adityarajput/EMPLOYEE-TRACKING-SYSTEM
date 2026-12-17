@@ -44,7 +44,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach the FastAPI backend server.",
+      "Unable to reach the attendance service.",
       0,
       "NETWORK_UNREACHABLE"
     );

@@ -160,7 +160,7 @@ export default function AdvancedReportBuilderPage() {
       {!showLive ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
-            <Badge variant="amber">AUTH REQUIRED</Badge> Backend PDF, Excel XLSX, and CSV report generation requires signing in.
+            <Badge variant="amber">AUTH REQUIRED</Badge> PDF, Excel XLSX, and CSV report generation requires signing in.
           </span>
           <button
             type="button"
@@ -200,7 +200,7 @@ export default function AdvancedReportBuilderPage() {
       <Card>
         <CardHeader
           title="Advanced Report Builder"
-          subtitle="Configure category, scope filters, grouping, metrics, and generate backend PDF, Excel XLSX, or CSV exports."
+          subtitle="Configure category, scope filters, grouping, metrics, and generate PDF, Excel XLSX, or CSV exports."
         />
         <div className="space-y-5 p-5">
           {/* Category Grid */}

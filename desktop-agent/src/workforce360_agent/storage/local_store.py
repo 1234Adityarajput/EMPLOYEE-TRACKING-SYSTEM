@@ -402,7 +402,7 @@ class LocalStore:
         with self._connect() as conn:
             rows = conn.execute(
                 """
-                SELECT id, client_event_id, session_id, file_path, captured_at, active_application
+                SELECT id, client_event_id, session_id, file_path, captured_at, active_application, sync_status
                 FROM pending_screenshots
                 WHERE synced = 0
                 ORDER BY id ASC

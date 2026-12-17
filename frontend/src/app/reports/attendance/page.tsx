@@ -105,7 +105,7 @@ export default function AttendanceAnalyticsReportsPage() {
       {!showLive ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to inspect database attendance rules (temporary agent disconnects are never inferred as absences).
+            <Badge variant="amber">SAMPLE DATA</Badge> Sign in to inspect live attendance rules (temporary disconnects are never marked as absences).
           </span>
           <button
             type="button"

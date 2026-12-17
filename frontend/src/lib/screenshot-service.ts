@@ -30,7 +30,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI screenshot service.",
+      "Unable to reach screenshot service.",
       0,
       "NETWORK_UNREACHABLE"
     );

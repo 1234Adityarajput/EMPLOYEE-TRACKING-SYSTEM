@@ -149,7 +149,7 @@ export default function BackupManagementPage() {
             {backups.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-4 py-8 text-center text-[#352C28]0">
-                  No verified database backups created yet.
+                  No verified backups created yet.
                 </td>
               </tr>
             ) : (

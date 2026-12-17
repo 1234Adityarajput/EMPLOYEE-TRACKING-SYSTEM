@@ -76,7 +76,7 @@ export function RecentActivityTimeline({
         subtitle="Chronological workforce session & transparency events."
         action={
           <div className="flex items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"}>
+            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"}>
               {badgeLabel}
             </Badge>
             <select

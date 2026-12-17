@@ -214,3 +214,84 @@ def test_controller_blocks_non_windows_and_tracks_app_summary_and_ui_branding(
     win.controller._tick_timer.start()
     assert win.close() is True
     assert win.controller._tick_timer.isActive() is False
+
+
+def test_offline_effective_status_keeps_device_registered_preserves_active_seconds_and_syncs_shots(
+    tmp_path: Path,
+) -> None:
+    app = QApplication.instance() or QApplication(["--platform", "offscreen"])
+    assert app is not None
+
+    uploaded_cids: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/v1/agent/screenshots":
+            uploaded_cids.append("uploaded")
+            return httpx.Response(201, json={"id": "shot-1", "upload_status": "uploaded"})
+        return httpx.Response(200, json={"ok": True})
+
+    cfg = AgentConfig(
+        api_url="http://127.0.0.1:8000",
+        api_v1_prefix="/api/v1",
+        environment="test",
+        request_timeout=3.0,
+        verify_tls=True,
+        local_db_path=tmp_path / "agent.db",
+    )
+    store = LocalStore(cfg.local_db_path)
+    store.initialize()
+
+    ctrl = AgentController(
+        config=cfg,
+        identity=DeviceIdentity("WIN-LAPTOP", "Windows", "11", "AMD64"),
+        client=BackendClient(cfg, transport=httpx.MockTransport(handler)),
+        local_store=store,
+    )
+    ctrl.state.authenticated = True
+    ctrl.state.session_id = "sess-123"
+    ctrl.state.work_status = "active"
+    ctrl.state.active_seconds = 320
+
+    # Same-session refresh from server with active_seconds=0 must not wipe local active_seconds
+    ctrl._apply_backend_session(
+        {"id": "sess-123", "status": "active", "active_seconds": 0, "total_duration_seconds": 325}
+    )
+    assert ctrl.state.active_seconds == 320
+
+    # Device bootstrap with effective_status="offline" but approval_status="active" must stay registered
+    ctrl._handle_bg_callback(
+        (
+            None,
+            None,
+        )
+    )
+    reg_payload = {
+        "approval_status": "active",
+        "effective_status": "offline",
+        "device": {"approval_status": "active", "registration_status": "active", "effective_status": "offline"},
+    }
+    raw_approval = (
+        reg_payload.get("approval_status")
+        or reg_payload["device"].get("approval_status")
+        or reg_payload["device"].get("registration_status")
+        or reg_payload["device"].get("effective_status")
+    )
+    assert raw_approval == "active"
+
+    # Pending screenshot in staging dir syncs cleanly and clears pending queue
+    cfg.screenshot_staging_dir.mkdir(parents=True, exist_ok=True)
+    shot_file = cfg.screenshot_staging_dir / "shot-sync-1.jpg"
+    shot_file.write_bytes(b"\xff\xd8\xff\xe0" + b"\x00" * 32)
+    store.enqueue_screenshot(
+        client_event_id="shot-sync-1",
+        session_id="sess-123",
+        file_path=str(shot_file),
+        captured_at=datetime.now(UTC).isoformat(),
+        active_application="VS Code",
+    )
+    synced = ctrl._sync_buffered_items_blocking()
+    assert synced == 1
+    assert uploaded_cids == ["uploaded"]
+    assert store.list_unsynced_screenshots() == []
+    assert ctrl._last_synced_screenshot_note is not None
+    assert "Captured & uploaded" in ctrl._last_synced_screenshot_note

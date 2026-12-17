@@ -463,7 +463,7 @@ export const DEMO_RECENT_ACTIVITY: RecentActivityEvent[] = [
     employeeCode: "EMP-1029",
     department: "Finance",
     timestampLabel: "41 mins ago",
-    detail: "Authenticated via JWT desktop handshake (London remote).",
+    detail: "Authenticated via desktop sign-in (London remote).",
   },
   {
     id: "evt-6",
@@ -498,7 +498,7 @@ export const DEMO_NOTIFICATIONS: NotificationItem[] = [
   {
     id: "notif-3",
     title: "2 workstations offline during shift",
-    description: "PySide6 agent queued local events pending network recovery.",
+    description: "Desktop client queued local events pending network recovery.",
     severity: "critical",
     timestampLabel: "52m ago",
     read: true,
@@ -691,7 +691,7 @@ export const DEMO_ALERTS: AlertItem[] = [
     severity: "critical",
     createdAt: "Today, 11:04 AM",
     resolved: true,
-    detail: "Device reconnected and flushed 14 buffered events to FastAPI.",
+    detail: "Device reconnected and synced 14 buffered events.",
   },
 ];
 

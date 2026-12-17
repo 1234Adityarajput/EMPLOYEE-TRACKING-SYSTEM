@@ -303,10 +303,10 @@ export default function HolidaysPage() {
               dot
             >
               {isDemoMode
-                ? "Explicit Demo Mode"
+                ? "Preview Mode"
                 : canUseLiveApi
-                  ? "PostgreSQL Live"
-                  : "Backend Standby"}
+                  ? "Live"
+                  : "Standby"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[#776B63]">
@@ -362,11 +362,10 @@ export default function HolidaysPage() {
               <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#A87A35]" />
               <div>
                 <div className="font-semibold text-[#352C28]">
-                  Backend Connection or Sign-In Required
+                  Server Connection or Sign-In Required
                 </div>
                 <p className="mt-1 text-[#776B63]">
-                  Sign in with FastAPI + PostgreSQL or enable Demo Mode to
-                  manage holidays.
+                  Sign in or enable Preview Mode to manage holidays.
                 </p>
               </div>
             </div>

@@ -108,7 +108,7 @@ export function AnalyticsFilterBar({
             </Badge>
           ) : (
             <Badge variant="emerald" dot>
-              {scopeLabel || "LIVE DATABASE"}
+              {scopeLabel || "LIVE DATA"}
             </Badge>
           )}
           {onRefresh ? (

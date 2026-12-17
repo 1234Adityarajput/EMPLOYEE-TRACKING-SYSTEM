@@ -127,12 +127,12 @@ export function EmployeeManagementTable({
         title="Employee Directory"
         subtitle={
           isDemoMode
-            ? "Explicit Demo Mode: changes persist in browser session only."
-            : "Live PostgreSQL directory synchronized via FastAPI."
+            ? "Preview Mode: changes persist in browser session only."
+            : "Live organization directory."
         }
         action={
           <Badge variant={isDemoMode ? "amber" : "emerald"} dot>
-            {isDemoMode ? "DEMO RECORDS" : "LIVE POSTGRESQL"}
+            {isDemoMode ? "SAMPLE RECORDS" : "LIVE RECORDS"}
           </Badge>
         }
       />

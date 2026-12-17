@@ -49,7 +49,7 @@ export default function StorageManagementPage() {
             Storage Management & Quota Telemetry
           </h1>
           <p className="mt-1 text-xs text-[#776B63]">
-            Live disk & database footprint across screenshots (private storage only), reports, Windows installers, and verified backups.
+            Live disk & storage footprint across screenshots, reports, Windows installers, and verified backups.
           </p>
         </div>
         <button
@@ -88,7 +88,7 @@ export default function StorageManagementPage() {
             icon: FileSpreadsheet,
           },
           {
-            label: "Database & Backups",
+            label: "Workspace Data & Backups",
             value: formatBytes(data?.database_storage_bytes),
             sub: `Backups: ${formatBytes(data?.backup_storage_bytes)}`,
             icon: Database,

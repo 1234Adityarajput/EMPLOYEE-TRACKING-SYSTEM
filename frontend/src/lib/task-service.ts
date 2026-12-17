@@ -46,7 +46,7 @@ async function apiReq<T>(
     });
   } catch {
     throw new EmployeeApiError(
-      "Unable to reach FastAPI tasks & projects service.",
+      "Unable to reach tasks & projects service.",
       0,
       "NETWORK_UNREACHABLE"
     );

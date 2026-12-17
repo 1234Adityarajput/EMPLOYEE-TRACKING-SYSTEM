@@ -250,9 +250,9 @@ export default function AlertsPage() {
               dot
             >
               {isDemoMode
-                ? "DEMO DATA"
+                ? "SAMPLE DATA"
                 : canUseLiveApi
-                  ? "PostgreSQL Live"
+                  ? "Live"
                   : "Sign-In Required"}
             </Badge>
           </div>
@@ -294,8 +294,8 @@ export default function AlertsPage() {
                   Admin or Manager Authentication Required
                 </div>
                 <p className="mt-1 text-[#776B63]">
-                  Connect to your FastAPI backend to inspect live operational alerts
-                  or explicitly enable Demo Mode.
+                  Connect to the server to inspect live operational alerts
+                  or enable Preview Mode.
                 </p>
               </div>
             </div>
@@ -325,8 +325,8 @@ export default function AlertsPage() {
       {isDemoMode ? (
         <Card>
           <CardHeader
-            title="Demo Operational Threshold Alerts"
-            subtitle="Simulated alerts isolated from live PostgreSQL."
+            title="Sample Operational Threshold Alerts"
+            subtitle="Sample alerts isolated from live workspace data."
             action={
               <div className="flex items-center gap-2">
                 <Badge variant="amber">DEMO DATA</Badge>

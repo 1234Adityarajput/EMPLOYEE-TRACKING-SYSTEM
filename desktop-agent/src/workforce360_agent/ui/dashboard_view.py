@@ -462,7 +462,7 @@ class DashboardView(QWidget):
             )
             self._conn_status_pill.setObjectName("StatusPillError")
         else:
-            self._conn_status_pill.setText("Backend Connected")
+            self._conn_status_pill.setText("Connected")
             self._conn_status_pill.setObjectName("StatusPillOk")
 
         for w in (self._work_status_pill, self._conn_status_pill, self._tracking_banner):

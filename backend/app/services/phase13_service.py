@@ -337,7 +337,11 @@ def user_has_permission(db: Session, user: User, module: str, action: str) -> bo
         return False
     if user.is_super_admin:
         return True
-    ensure_roles_and_permissions(db)
+    from app.db.session import is_init_done, mark_init_done
+
+    if not is_init_done("roles_ensured"):
+        ensure_roles_and_permissions(db)
+        mark_init_done("roles_ensured")
     role_obj: Role | None = None
     if user.role_id is not None:
         role_obj = db.scalar(
@@ -1673,7 +1677,11 @@ def update_role_permissions(
 
 def get_system_admin_overview(db: Session) -> SystemAdminOverviewResponse:
     devices = list(
-        db.scalars(select(EmployeeDevice).options(selectinload(EmployeeDevice.employee))).all()
+        db.scalars(
+            select(EmployeeDevice).options(
+                selectinload(EmployeeDevice.employee).selectinload(Employee.department)
+            )
+        ).all()
     )
     now_utc = datetime.now(UTC)
     active = sum(
@@ -1705,9 +1713,16 @@ def get_system_admin_overview(db: Session) -> SystemAdminOverviewResponse:
         dname = d.employee.department.name if d.employee and d.employee.department else "Unassigned"
         dept_counts[dname] = dept_counts.get(dname, 0) + 1
 
-    releases_cnt = int(db.scalar(select(func.count()).select_from(AgentRelease)) or 0)
-    sec_alerts_cnt = int(db.scalar(select(func.count()).select_from(SecurityEvent)) or 0)
-    users_cnt = int(db.scalar(select(func.count()).select_from(User)) or 0)
+    counts_row = db.execute(
+        select(
+            select(func.count()).select_from(AgentRelease).scalar_subquery(),
+            select(func.count()).select_from(SecurityEvent).scalar_subquery(),
+            select(func.count()).select_from(User).scalar_subquery(),
+        )
+    ).one()
+    releases_cnt = int(counts_row[0] or 0)
+    sec_alerts_cnt = int(counts_row[1] or 0)
+    users_cnt = int(counts_row[2] or 0)
 
     # 14-day registrations & security events trends
     s_day = now_utc.date() - timedelta(days=13)

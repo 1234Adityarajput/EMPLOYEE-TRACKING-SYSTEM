@@ -74,6 +74,7 @@ export default function LiveMonitoringPage() {
   const [liveTotal, setLiveTotal] = useState(0);
   const [liveTotalPages, setLiveTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [boardError, setBoardError] = useState<string | null>(null);
   const [wsState, setWsState] = useState<WsConnectionState>("disconnected");
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
@@ -94,6 +95,7 @@ export default function LiveMonitoringPage() {
 
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wsRefreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reconnectAttemptsRef = useRef(0);
 
   const backendOnline = Boolean(healthProbe?.ok);
@@ -103,6 +105,7 @@ export default function LiveMonitoringPage() {
   const fetchLiveBoard = useCallback(async () => {
     if (!authToken || !backendOnline || !dbReady) return;
     setLoading(true);
+    setBoardError(null);
     try {
       const [boardRes, deptRes] = await Promise.all([
         monitoringApi.listEmployees(authToken, {
@@ -115,19 +118,23 @@ export default function LiveMonitoringPage() {
           page,
           page_size: pageSize,
         }),
-        employeeApi.listDepartments(authToken, { page_size: 100 }),
+        employeeApi.listDepartments(authToken, { page_size: 100 }).catch(() => null),
       ]);
       setLiveItems(boardRes.items);
       setLiveOverview(boardRes.overview);
       setLiveTotal(boardRes.total);
       setLiveTotalPages(boardRes.total_pages);
-      setLiveDepartments(deptRes.items);
+      if (deptRes) {
+        setLiveDepartments(deptRes.items);
+      }
       setLastSyncedAt(boardRes.overview.last_synced_at);
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "Unable to load live monitoring data.";
+      setBoardError(msg);
       pushToast({
         type: "error",
         title: "Failed to load live monitoring",
-        message: err instanceof Error ? err.message : undefined,
+        message: msg,
       });
     } finally {
       setLoading(false);
@@ -175,7 +182,6 @@ export default function LiveMonitoringPage() {
         }
         reconnectAttemptsRef.current = 0;
         setWsState("connected");
-        setLastSyncedAt(new Date().toISOString());
         pingInterval = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: "ping" }));
@@ -186,14 +192,17 @@ export default function LiveMonitoringPage() {
       ws.onmessage = (evt) => {
         try {
           const msg = JSON.parse(evt.data) as MonitoringWsMessage;
-          setLastSyncedAt(msg.timestamp || new Date().toISOString());
           if (
             msg.event === "employee_status_updated" ||
             msg.event === "work_session_updated" ||
             msg.event === "heartbeat_received" ||
             msg.event === "device_status_changed"
           ) {
-            void fetchLiveBoard();
+            setLastSyncedAt(msg.timestamp || new Date().toISOString());
+            if (wsRefreshTimerRef.current) clearTimeout(wsRefreshTimerRef.current);
+            wsRefreshTimerRef.current = setTimeout(() => {
+              void fetchLiveBoard();
+            }, 500);
             if (
               selectedEmployeeId &&
               msg.data?.employee_id === selectedEmployeeId
@@ -233,6 +242,7 @@ export default function LiveMonitoringPage() {
       cancelled = true;
       if (pingInterval) clearInterval(pingInterval);
       if (reconnectTimerRef.current) clearTimeout(reconnectTimerRef.current);
+      if (wsRefreshTimerRef.current) clearTimeout(wsRefreshTimerRef.current);
       if (wsRef.current) {
         wsRef.current.close();
         wsRef.current = null;
@@ -490,14 +500,12 @@ export default function LiveMonitoringPage() {
               <div>
                 <div className="font-semibold text-[#352C28]">
                   {!backendOnline || !dbReady
-                    ? "Live Monitoring Backend Unavailable"
-                    : "Administrator Sign-In Required for WebSocket Stream"}
+                    ? "Live Monitoring Unavailable"
+                    : "Administrator Sign-In Required"}
                 </div>
                 <p className="mt-1 max-w-2xl text-[#776B63]">
-                  Connect FastAPI + PostgreSQL and sign in as an Administrator
-                  to subscribe to real desktop agent WebSocket events, or
-                  explicitly enable Demo Mode for a deterministic presentation
-                  stream.
+                  Sign in as an Administrator to view live desktop activity updates,
+                  or enable Preview Mode to view sample activity.
                 </p>
               </div>
             </div>
@@ -524,6 +532,23 @@ export default function LiveMonitoringPage() {
                 Use Explicit Demo Mode
               </button>
             </div>
+          </div>
+        </Card>
+      ) : null}
+
+      {boardError && !isDemoMode ? (
+        <Card className="border-[#BB6666]/35 bg-[#BB6666]/10 p-4 text-xs text-[#8C3B3B]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>
+              <strong>Live Monitoring Error:</strong> {boardError}
+            </span>
+            <button
+              type="button"
+              onClick={() => void fetchLiveBoard()}
+              className="rounded-md border border-[#BB6666]/40 bg-white px-3 py-1 font-medium text-[#8C3B3B] hover:bg-[#FAF7F2]"
+            >
+              Retry
+            </button>
           </div>
         </Card>
       ) : null}

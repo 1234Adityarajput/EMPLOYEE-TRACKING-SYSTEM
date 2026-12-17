@@ -48,7 +48,7 @@ export function AdminAuthNotice({
           <div>
             <h2 className="text-sm font-semibold text-[#7A5722]">{title}</h2>
             <p className="mt-1 text-xs text-[#352C28]">
-              Sign in with an authorized administrator or manager account to load live PostgreSQL records and enforce backend RBAC permissions.
+              Sign in with an authorized administrator or manager account to load live organization records and manage permissions.
             </p>
           </div>
         </div>

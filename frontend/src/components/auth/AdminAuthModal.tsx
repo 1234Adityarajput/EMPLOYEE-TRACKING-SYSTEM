@@ -65,7 +65,7 @@ export function AdminAuthModal({
             </div>
             <h3 className="font-heading text-sm font-semibold text-[#352C28]">
               {mode === "login"
-                ? "Sign In to FastAPI Backend"
+                ? "Sign In to Workforce360"
                 : "Initialize First Admin Account"}
             </h3>
           </div>

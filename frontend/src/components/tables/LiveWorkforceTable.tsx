@@ -102,7 +102,7 @@ export function LiveWorkforceTable({
         subtitle={subtitle}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={badgeLabel === "LIVE DB" ? "emerald" : "amber"} dot>
+            <Badge variant={badgeLabel === "LIVE" ? "emerald" : "amber"} dot>
               {badgeLabel}
             </Badge>
             <div className="relative">

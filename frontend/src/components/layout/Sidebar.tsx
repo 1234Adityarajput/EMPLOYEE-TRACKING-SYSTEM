@@ -25,7 +25,7 @@ const SECTION_LABELS: Record<NavItem["section"], string> = {
   operations: "Workforce Operations",
   analytics: "Productivity & Reports",
   system: "Administration & Policy",
-  foundation: "Platform & Agent Bridge",
+  foundation: "System & Diagnostics",
 };
 
 const SECTION_ORDER: NavItem["section"][] = [
@@ -241,7 +241,7 @@ export function Sidebar({
                     {currentUser
                       ? `${currentUser.role.replace(/_/g, " ")}`
                       : isDemoMode
-                        ? "Demo Preview Session"
+                        ? "Preview Session"
                         : "Authentication Required"}
                   </div>
                 </div>
@@ -263,12 +263,12 @@ export function Sidebar({
                   className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#C99591] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#B98283]"
                 >
                   <LogIn className="h-3.5 w-3.5" />
-                  <span>Sign In to Backend</span>
+                  <span>Sign In</span>
                 </button>
               ) : (
                 <div className="mt-2 flex items-center justify-between border-t border-[#5C4941] pt-2 text-[10px] text-[#D5B9A9]">
                   <span>Enterprise Suite v1.0</span>
-                  <span className="font-mono text-[#B88B72]">TLS + JWT</span>
+                  <span className="font-mono text-[#B88B72]">Encrypted</span>
                 </div>
               )}
             </div>
@@ -279,7 +279,7 @@ export function Sidebar({
               title={
                 currentUser
                   ? `${currentUser.full_name} (${currentUser.role})`
-                  : "Sign In to Backend"
+                  : "Sign In"
               }
               className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-[#B88B72]/50 bg-[#5A4840] text-xs font-semibold text-[#FAF7F2]"
             >

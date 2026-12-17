@@ -344,7 +344,7 @@ export function buildDemoTaskDetail(task: TaskSummaryRead): TaskDetailResponse {
   return {
     task,
     description:
-      "Simulated DEMO task details. Sign in with a live backend account to inspect real PostgreSQL task comments, attachments, and desktop-agent time entries.",
+      "Sample task details. Sign in with a live workspace account to inspect live task comments, attachments, and desktop time entries.",
     additional_instructions:
       "Verify deterministic test coverage before submitting for review.",
     work_notes:
@@ -385,7 +385,7 @@ export function buildDemoTaskDetail(task: TaskSummaryRead): TaskDetailResponse {
         ended_at: new Date(Date.now() - 1800_000).toISOString(),
         duration_seconds: 3600,
         is_paused: false,
-        notes: "Simulated desktop timer segment (DEMO)",
+        notes: "Sample desktop timer segment",
       },
     ],
     status_history: [
@@ -395,7 +395,7 @@ export function buildDemoTaskDetail(task: TaskSummaryRead): TaskDetailResponse {
         from_status: "to_do",
         to_status: task.status,
         changed_by_name: "Workforce360 Demo",
-        comment: "Simulated workflow transition",
+        comment: "Status updated",
         changed_at: new Date(Date.now() - 3600_000).toISOString(),
       },
     ],

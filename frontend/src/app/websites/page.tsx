@@ -177,7 +177,7 @@ export default function WebsiteUsagePage() {
               Website Domain Usage Monitoring
             </h1>
             <Badge variant={isDemoMode ? "amber" : "emerald"}>
-              {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
+              {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
             </Badge>
           </div>
           <p className="mt-0.5 text-xs text-[#776B63]">
@@ -502,7 +502,7 @@ export default function WebsiteUsagePage() {
               pushToast({
                 type: "info",
                 title: "Demo Mode",
-                message: "Switch to Live Database mode to persist rules.",
+                message: "Switch to Live Mode to save rules.",
               });
               return;
             }

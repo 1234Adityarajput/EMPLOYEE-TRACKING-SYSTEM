@@ -94,7 +94,7 @@ export default function EmployeeScreenshotTimelinePage() {
                 {data ? data.employee_name : "Employee Screenshot Timeline"}
               </h1>
               <Badge variant={isDemoMode ? "amber" : "emerald"}>
-                {isDemoMode ? "DEMO MODE" : "LIVE DATABASE"}
+                {isDemoMode ? "SAMPLE MODE" : "LIVE DATA"}
               </Badge>
             </div>
             {data ? (

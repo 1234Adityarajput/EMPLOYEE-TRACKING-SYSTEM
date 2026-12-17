@@ -768,7 +768,7 @@ export default function TasksAndProjectsPage() {
                 onClick={openAuthModal}
                 className="rounded-lg bg-[#C99591] px-4 py-2 text-xs font-medium text-white hover:bg-[#B98283]"
               >
-                Sign In to Live Backend
+                Sign In for Live Data
               </button>
               <button
                 type="button"
@@ -799,7 +799,7 @@ export default function TasksAndProjectsPage() {
               </span>
             ) : (
               <span className="rounded-md border border-[#54856D]/35 bg-[#54856D]/10 px-2 py-0.5 text-[11px] font-medium text-[#3E6B55]">
-                LIVE DATABASE
+                LIVE DATA
               </span>
             )}
           </div>
@@ -848,8 +848,8 @@ export default function TasksAndProjectsPage() {
       {isDemoMode && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-2.5 text-xs text-[#7A5722]">
           <span>
-            Viewing simulated <strong>DEMO</strong> tasks, projects, and workload
-            analytics. No live PostgreSQL records are shown here.
+            Viewing sample tasks, projects, and workload analytics. Sign in for
+            live workspace records.
           </span>
           <button
             type="button"
@@ -1884,7 +1884,7 @@ export default function TasksAndProjectsPage() {
             pushToast({
               type: "info",
               title: "Demo Mode",
-              message: "Switch to Live Backend to download stored files.",
+              message: "Switch to Live Mode to download stored files.",
             });
             return;
           }
@@ -1921,7 +1921,7 @@ export default function TasksAndProjectsPage() {
               pushToast({
                 type: "info",
                 title: "Demo Timer Action",
-                message: "Live task timers persist entries in PostgreSQL.",
+                message: "Live task timers save entries directly to your workspace.",
               });
             }
           } catch (err) {

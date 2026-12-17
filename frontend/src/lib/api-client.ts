@@ -73,8 +73,8 @@ async function requestWithProbe<T>(
       requestId: null,
       errorCode: isAbort ? "REQUEST_TIMEOUT" : "NETWORK_UNREACHABLE",
       errorMessage: isAbort
-        ? `Backend did not respond within ${timeoutMs}ms (${url}).`
-        : `Unable to reach backend at ${url}. Ensure FastAPI is running and CORS permits this origin.`,
+        ? `Server did not respond within ${timeoutMs}ms.`
+        : `Unable to reach the server. Please ensure the service is running.`,
       checkedAt: new Date().toISOString(),
     };
   } finally {

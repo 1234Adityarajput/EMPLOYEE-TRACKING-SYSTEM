@@ -122,7 +122,7 @@ export default function ApplicationWebsiteReportsPage() {
       {!showLive ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#C59653]/30 bg-[#C59653]/10 px-4 py-3 text-xs text-[#7A5722]">
           <span>
-            <Badge variant="amber">DEMO DATA</Badge> Sign in to view real application & website classifications from PostgreSQL.
+            <Badge variant="amber">SAMPLE DATA</Badge> Sign in to view live application & website classifications.
           </span>
           <button
             type="button"
