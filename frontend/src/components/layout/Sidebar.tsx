@@ -102,9 +102,6 @@ export function Sidebar({
                 <div className="font-heading text-sm font-semibold tracking-tight text-[#FAF7F2]">
                   Workforce360
                 </div>
-                <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#D5B9A9]">
-                  Champagne Royale
-                </div>
               </div>
             ) : null}
           </Link>

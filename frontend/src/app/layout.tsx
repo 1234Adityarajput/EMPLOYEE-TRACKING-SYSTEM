@@ -17,7 +17,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Workforce360 | Champagne Royale Enterprise Suite",
+  title: "Workforce360 | Enterprise Suite",
   description:
     "Workforce360 Enterprise Workforce Management, Live Telemetry, Attendance & Analytics Platform.",
 };
