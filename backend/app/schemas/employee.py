@@ -81,6 +81,7 @@ class EmployeeCreate(BaseModel):
 
     # Account Information (no plaintext/hashed passwords exposed)
     login_email: EmailStr | None = None
+    password: str | None = Field(default=None, min_length=8, max_length=128)
     is_account_active: bool = True
 
 
@@ -103,6 +104,7 @@ class EmployeeUpdate(BaseModel):
 
     work_configuration: WorkConfigurationBase | None = None
     login_email: EmailStr | None = None
+    password: str | None = Field(default=None, min_length=8, max_length=128)
     is_account_active: bool | None = None
 
 

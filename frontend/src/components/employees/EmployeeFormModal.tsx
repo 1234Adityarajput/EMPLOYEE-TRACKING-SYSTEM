@@ -74,6 +74,7 @@ export function EmployeeFormModal({
     useState<TrackingPolicy>("standard");
 
   const [loginEmail, setLoginEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isAccountActive, setIsAccountActive] = useState(true);
 
   const [submitting, setSubmitting] = useState(false);
@@ -110,6 +111,7 @@ export function EmployeeFormModal({
         initialEmployee.work_configuration?.tracking_policy ?? "standard"
       );
       setLoginEmail(initialEmployee.login_email);
+      setPassword("");
       setIsAccountActive(initialEmployee.is_account_active);
     } else {
       setFirstName("");
@@ -131,6 +133,7 @@ export function EmployeeFormModal({
       setTimezone("UTC");
       setTrackingPolicy("standard");
       setLoginEmail("");
+      setPassword("");
       setIsAccountActive(true);
     }
   }, [open, mode, initialEmployee, departments]);
@@ -163,6 +166,15 @@ export function EmployeeFormModal({
       setFormError("Employee ID and Designation are required.");
       return;
     }
+    const trimmedPassword = password.trim();
+    if (mode === "create" && trimmedPassword.length < 8) {
+      setFormError("Password must be at least 8 characters.");
+      return;
+    }
+    if (mode === "edit" && trimmedPassword.length > 0 && trimmedPassword.length < 8) {
+      setFormError("New password must be at least 8 characters.");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -188,6 +200,7 @@ export function EmployeeFormModal({
           tracking_policy: trackingPolicy,
         },
         login_email: resolvedLoginEmail,
+        ...(trimmedPassword ? { password: trimmedPassword } : {}),
         is_account_active: isAccountActive,
       });
       onClose();
@@ -584,7 +597,29 @@ export function EmployeeFormModal({
                 />
               </div>
 
-              <div className="flex items-end">
+              <div>
+                <label className="mb-1 block font-medium text-[#352C28]">
+                  Password{" "}
+                  {mode === "create" && (
+                    <span className="text-[#BB6666]">*</span>
+                  )}
+                </label>
+                <input
+                  type="password"
+                  required={mode === "create"}
+                  minLength={8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === "create"
+                      ? "Min 8 characters (agent login)"
+                      : "Leave blank to keep current password"
+                  }
+                  className="w-full rounded-md border border-[#E9DED2] bg-white px-3 py-2 text-[#352C28] focus:border-[#D5B9A9] focus:outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
                 <label className="flex w-full cursor-pointer items-center justify-between rounded-md border border-[#E9DED2] bg-white px-3 py-2">
                   <span className="font-medium text-[#352C28]">
                     Account Active

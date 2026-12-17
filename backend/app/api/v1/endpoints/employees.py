@@ -17,6 +17,7 @@ from app.core.exceptions import (
     DatabaseUnavailableError,
     NotFoundError,
 )
+from app.core.security import hash_password
 from app.db.session import get_db
 from app.models.department import Department
 from app.models.employee import (
@@ -44,6 +45,7 @@ from app.schemas.employee import (
     EmployeeUpdate,
     WorkConfigurationRead,
 )
+from app.services.phase13_service import ensure_roles_and_permissions
 
 router = APIRouter(prefix="/employees", tags=["Employees"])
 
@@ -334,6 +336,71 @@ def export_employees_csv(
     )
 
 
+def _provision_employee_user(
+    db: Session,
+    *,
+    login_email: str,
+    full_name: str,
+    password: str | None,
+    department_id: uuid.UUID,
+    is_active: bool,
+    current_user: User | None = None,
+    exclude_employee_id: uuid.UUID | None = None,
+) -> User | None:
+    """Resolve, create, or update the linked employee login account."""
+    if current_user is not None:
+        if password is not None:
+            current_user.hashed_password = hash_password(password)
+            current_user.password_updated_at = datetime.now(UTC)
+            current_user.full_name = full_name
+            current_user.is_active = is_active
+        return current_user
+
+    existing_user = db.scalar(select(User).where(User.email == login_email))
+    if existing_user is not None:
+        owner_stmt = select(Employee).where(Employee.user_id == existing_user.id)
+        if exclude_employee_id is not None:
+            owner_stmt = owner_stmt.where(Employee.id != exclude_employee_id)
+        if db.scalar(owner_stmt):
+            raise ConflictError(
+                message=f"Login account '{login_email}' is already assigned to another employee.",
+                code="DUPLICATE_LOGIN_ACCOUNT",
+            )
+        if password is not None:
+            if existing_user.role != UserRole.EMPLOYEE:
+                raise ConflictError(
+                    message=f"Email '{login_email}' belongs to a privileged account.",
+                    code="EMAIL_BELONGS_TO_PRIVILEGED_ACCOUNT",
+                )
+            existing_user.hashed_password = hash_password(password)
+            existing_user.password_updated_at = datetime.now(UTC)
+            existing_user.full_name = full_name
+            existing_user.is_active = is_active
+        return existing_user
+
+    if password is None:
+        return None
+
+    roles, _ = ensure_roles_and_permissions(db)
+    emp_role = next((r for r in roles if r.code == "employee"), None)
+    dept_name = db.scalar(
+        select(Department.name).where(Department.id == department_id)
+    )
+    new_user = User(
+        email=login_email,
+        full_name=full_name,
+        hashed_password=hash_password(password),
+        role=UserRole.EMPLOYEE,
+        role_id=emp_role.id if emp_role else None,
+        department=dept_name,
+        is_active=is_active,
+        password_updated_at=datetime.now(UTC),
+    )
+    db.add(new_user)
+    db.flush()
+    return new_user
+
+
 @router.post(
     "",
     response_model=EmployeeDetailRead,
@@ -396,7 +463,15 @@ def create_employee(
             if not manager_name:
                 manager_name = f"{manager.first_name} {manager.last_name}".strip()
 
-        linked_user = db.scalar(select(User).where(User.email == normalized_login))
+        full_name = f"{payload.first_name.strip()} {payload.last_name.strip()}".strip()
+        linked_user = _provision_employee_user(
+            db,
+            login_email=normalized_login,
+            full_name=full_name,
+            password=payload.password,
+            department_id=payload.department_id,
+            is_active=payload.is_account_active,
+        )
 
         employee = Employee(
             user_id=linked_user.id if linked_user else None,
@@ -557,6 +632,16 @@ def update_employee(
                     message=f"Login email '{login_email}' is already in use.",
                     code="DUPLICATE_LOGIN_EMAIL",
                 )
+            if emp.user is not None and emp.user.email != login_email:
+                other_user = db.scalar(
+                    select(User).where(User.email == login_email, User.id != emp.user.id)
+                )
+                if other_user is not None:
+                    raise ConflictError(
+                        message=f"Login email '{login_email}' is already in use.",
+                        code="DUPLICATE_LOGIN_EMAIL",
+                    )
+                emp.user.email = login_email
             emp.login_email = login_email
 
         if payload.department_id is not None:
@@ -607,6 +692,21 @@ def update_employee(
             emp.is_account_active = payload.is_account_active
             if emp.user is not None:
                 emp.user.is_active = payload.is_account_active
+
+        if payload.password is not None:
+            full_name = f"{emp.first_name} {emp.last_name}".strip()
+            linked_user = _provision_employee_user(
+                db,
+                login_email=emp.login_email,
+                full_name=full_name,
+                password=payload.password,
+                department_id=emp.department_id,
+                is_active=emp.is_account_active,
+                current_user=emp.user,
+                exclude_employee_id=employee_id,
+            )
+            if linked_user is not None and emp.user_id != linked_user.id:
+                emp.user_id = linked_user.id
 
         if payload.work_configuration is not None:
             if emp.work_configuration is None:

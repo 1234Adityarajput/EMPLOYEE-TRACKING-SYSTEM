@@ -119,6 +119,7 @@ export interface EmployeeCreatePayload {
   employment_status: EmploymentStatus;
   work_configuration: WorkConfigurationPayload;
   login_email?: string;
+  password?: string;
   is_account_active: boolean;
 }
 

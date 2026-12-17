@@ -226,3 +226,65 @@ def test_rbac_blocks_standard_employee_from_employee_management(
         headers={"Authorization": f"Bearer {token}"},
     )
     assert res.status_code == 403
+
+
+def test_create_and_update_employee_provisions_login_account(
+    client: TestClient,
+) -> None:
+    headers = _bootstrap_admin_headers(client)
+
+    dept_res = client.post(
+        "/api/v1/departments",
+        headers=headers,
+        json={"name": "Support", "status": "active"},
+    )
+    assert dept_res.status_code == 201
+    dept_id = dept_res.json()["id"]
+
+    emp_res = client.post(
+        "/api/v1/employees",
+        headers=headers,
+        json={
+            "employee_code": "EMP-4001",
+            "first_name": "Neha",
+            "last_name": "Verma",
+            "email": "neha.verma@example.com",
+            "login_email": "neha.login@example.com",
+            "password": "AgentLogin!123",
+            "designation": "Support Specialist",
+            "department_id": dept_id,
+            "joining_date": "2026-02-01",
+            "work_location": "remote",
+            "is_account_active": True,
+        },
+    )
+    assert emp_res.status_code == 201
+    emp_data = emp_res.json()
+    emp_id = emp_data["id"]
+    assert emp_data["login_email"] == "neha.login@example.com"
+
+    login_res = client.post(
+        "/api/v1/auth/login",
+        json={"email": "neha.login@example.com", "password": "AgentLogin!123"},
+    )
+    assert login_res.status_code == 200
+    assert login_res.json()["user"]["role"] == "employee"
+
+    patch_res = client.patch(
+        f"/api/v1/employees/{emp_id}",
+        headers=headers,
+        json={"password": "NewAgentPass!456"},
+    )
+    assert patch_res.status_code == 200
+
+    old_login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "neha.login@example.com", "password": "AgentLogin!123"},
+    )
+    assert old_login.status_code == 401
+
+    new_login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "neha.login@example.com", "password": "NewAgentPass!456"},
+    )
+    assert new_login.status_code == 200

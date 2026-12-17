@@ -181,11 +181,13 @@ export default function TasksAndProjectsPage() {
           page,
           page_size: taskView === "kanban" ? 100 : 12,
         }),
-        taskService.getMyTasks(authToken),
-        taskService.getCalendar(authToken, {
-          project_id: calProjectFilter || undefined,
-          employee_id: calEmployeeFilter || undefined,
-        }),
+        taskService.getMyTasks(authToken).catch(() => null),
+        taskService
+          .getCalendar(authToken, {
+            project_id: calProjectFilter || undefined,
+            employee_id: calEmployeeFilter || undefined,
+          })
+          .catch(() => []),
         employeeApi.listDepartments(authToken, { page_size: 100 }),
         isPrivileged
           ? employeeApi.listEmployees(authToken, { page_size: 100 })
@@ -215,7 +217,7 @@ export default function TasksAndProjectsPage() {
         setLiveAnalytics(analyticsRes);
         setLiveWorkload(workloadRes);
       } else {
-        const items = myRes.items;
+        const items = myRes?.items ?? [];
         const dist: Record<string, number> = {
           to_do: 0,
           in_progress: 0,
